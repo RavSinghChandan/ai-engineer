@@ -630,6 +630,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'BrianPugh/cyclopts',
+      logo: 'cyclopts-logo.png',
+      org: 'BrianPugh',
+      stars: '1.3k★',
+      title: 'Report an invalid Decimal or Fraction value as a coercion error',
+      desc: 'A Decimal option given something that is not a number (--price=abc) showed a traceback: Decimal("abc") raises decimal.InvalidOperation and Fraction("3/0") raises ZeroDivisionError, and neither is a ValueError, so the scalar conversion let them escape instead of reporting a CoercionError as it does for an invalid int. Both are ArithmeticError, like the OverflowError already handled there, so the CLI now exits with code 2 and names the token and the type. Merged by BrianPugh.',
+      pr: 'https://github.com/BrianPugh/cyclopts/pull/1097',
+      merged: 'Nov 2026',
+    },
+    {
+      repo: 'camelot-dev/camelot',
+      logo: 'camelot-logo.png',
+      org: 'camelot-dev',
+      stars: '3.9k★',
+      title: 'Place text without width in a column without width',
+      desc: 'The stream parser raised ZeroDivisionError in get_table_index() when every glyph on a page had no width, because the only column then had no width and the overlap of a text line is divided by it (pypdf test file issue3156.pdf). A text line that lies on a column without width now counts as covering it, as calculate_assignment_error() already does, so the table is returned with an accuracy of 100. Merged by bosd.',
+      pr: 'https://github.com/camelot-dev/camelot/pull/888',
+      merged: 'Nov 2026',
+    },
+    {
       repo: 'camelot-dev/camelot',
       logo: 'camelot-logo.png',
       org: 'camelot-dev',
