@@ -630,6 +630,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'lmcinnes/umap',
+      logo: 'umap-logo.png',
+      org: 'lmcinnes',
+      stars: '8.3k★',
+      title: 'Accept scipy sparse arrays as input',
+      desc: 'fit, transform and update kept a csr_array, csc_array or coo_array as it was, and the sparse code then failed in numba with a TypingError, while the same data as a csr_matrix worked. The validated sparse input is now converted to a csr_matrix at the three check_array(accept_sparse="csr") sites, so dense and csr_matrix input take the same path as before. Merged by lmcinnes.',
+      pr: 'https://github.com/lmcinnes/umap/pull/1369',
+      merged: 'Nov 2026',
+    },
+    {
       repo: 'BrianPugh/cyclopts',
       logo: 'cyclopts-logo.png',
       org: 'BrianPugh',
