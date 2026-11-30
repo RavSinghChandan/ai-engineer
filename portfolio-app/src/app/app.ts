@@ -630,6 +630,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '371★',
+      title: 'Move the viewBox of a nested svg to the corner of its viewport',
+      desc: 'The x and y of the viewBox of a nested <svg> were ignored, so a viewBox of "10 10 30 30" drew its content shifted by 10 in both directions and out of its viewport. The content is now moved by minus x and y, for every preserveAspectRatio, checked against Chrome. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/581',
+      merged: 'Nov 2026',
+    },
+    {
+      repo: 'py-pdf/pypdf',
+      logo: 'pypdf-logo.svg',
+      org: 'py-pdf',
+      stars: '10.3k★',
+      title: 'Scale every viewport of a page and accept an empty /VP in scale()',
+      desc: 'PageObject.scale() read only the first entry of /VP. An empty array, written by some real PDF tools, raised IndexError, an indirect viewport raised TypeError, and the boxes of other viewports kept the old coordinates. Every viewport is now scaled and unusable entries are skipped. Merged by stefan6419846.',
+      pr: 'https://github.com/py-pdf/pypdf/pull/4491',
+      merged: 'Nov 2026',
+    },
+    {
       repo: 'py-pdf/pypdf',
       logo: 'pypdf-logo.svg',
       org: 'py-pdf',
