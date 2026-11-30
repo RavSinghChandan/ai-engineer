@@ -630,6 +630,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'py-pdf/pypdf',
+      logo: 'pypdf-logo.svg',
+      org: 'py-pdf',
+      stars: '10.3k★',
+      title: 'Read a null /AcroForm or /Annots as missing in update_page_form_field_values() and xfa',
+      desc: 'PdfWriter.update_page_form_field_values() and PdfReader.xfa failed with TypeError: NullObject is not iterable when a PDF had a null /AcroForm or /Annots. A null entry, or a reference to the null object, is now read as missing, so each gives the same error, warning or None as a file without the entry. Merged by stefan6419846.',
+      pr: 'https://github.com/py-pdf/pypdf/pull/4548',
+      merged: 'Nov 2026',
+    },
+    {
       repo: 'narwhals-dev/narwhals',
       logo: 'narwhals-logo.svg',
       org: 'narwhals-dev',
