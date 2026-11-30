@@ -630,6 +630,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'narwhals-dev/narwhals',
+      logo: 'narwhals-logo.svg',
+      org: 'narwhals-dev',
+      stars: '1.8k★',
+      title: 'Return typed empty columns from Series.hist with no bins',
+      desc: 'Series.hist() with bin_count=0, or with one bin edge or none, returned zero rows with the wrong dtypes: Float64 for the count on pandas-like backends and Unknown on PyArrow. The empty result now has the same Float64 breakpoint and Int64 count columns as a result with data. Merged by MarcoGorelli.',
+      pr: 'https://github.com/narwhals-dev/narwhals/pull/4214',
+      merged: 'Nov 2026',
+    },
+    {
+      repo: 'narwhals-dev/narwhals',
+      logo: 'narwhals-logo.svg',
+      org: 'narwhals-dev',
+      stars: '1.8k★',
+      title: 'Return True from Series.is_sorted on PyArrow for fewer than two values',
+      desc: 'On the PyArrow backend, Series.is_sorted() returned None instead of a bool for a series of zero or one values, because there is nothing to compare. Polars and pandas return True. PyArrow now returns True as well, and longer series are unchanged. Merged by MarcoGorelli.',
+      pr: 'https://github.com/narwhals-dev/narwhals/pull/4242',
+      merged: 'Nov 2026',
+    },
+    {
       repo: 'mindee/doctr',
       logo: 'doctr-logo.png',
       org: 'mindee',
