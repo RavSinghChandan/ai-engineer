@@ -630,6 +630,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'BrianPugh/cyclopts',
+      logo: 'cyclopts-logo.png',
+      org: 'BrianPugh',
+      stars: '1.3k★',
+      title: 'Treat a path with a name that is too long as not existing in validators.Path',
+      desc: 'validators.Path called path.exists(), which raises OSError (ENAMETOOLONG) for a name longer than the file system allows, so a long value gave a traceback instead of a validation error. A name that is too long cannot exist, so it is now reported like any other missing path, and other OSErrors still propagate. Merged by BrianPugh.',
+      pr: 'https://github.com/BrianPugh/cyclopts/pull/1098',
+      merged: 'Nov 2026',
+    },
+    {
       repo: 'agronholm/typeguard',
       logo: 'typeguard-logo.svg',
       org: 'agronholm',
