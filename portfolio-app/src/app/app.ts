@@ -630,6 +630,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'mindee/doctr',
+      logo: 'doctr-logo.png',
+      org: 'mindee',
+      stars: '6.4k★',
+      title: '[io] Escape the named character references of the text in the Markdown export',
+      desc: 'Markdown reads a named character reference as the character it names, so the OCR text "&copy; 2024" of a page was exported as "© 2024" and "&lt;div&gt;" as "<div>". The Markdown export now escapes the ampersand of a real HTML5 reference, while "R&D", "AT&T" and a lone ampersand are kept as they are. Merged by felixdittrich92.',
+      pr: 'https://github.com/mindee/doctr/pull/2241',
+      merged: 'Nov 2026',
+    },
+    {
+      repo: 'Salamek/cron-descriptor',
+      logo: 'cron-descriptor-logo.svg',
+      org: 'Salamek',
+      stars: '187★',
+      title: 'Describe a step of 1 without saying "every 1 minutes"',
+      desc: 'A cron expression with a step of 1 was described as "Every 1 hours" or "every 1 minutes". A step of 1 now uses the same wording as a star for that field, so the text reads "Every hour, starting at 01:00". It reuses existing strings, so no new translations were needed. Merged by Salamek.',
+      pr: 'https://github.com/Salamek/cron-descriptor/pull/132',
+      merged: 'Nov 2026',
+    },
+    {
       repo: 'BrianPugh/cyclopts',
       logo: 'cyclopts-logo.png',
       org: 'BrianPugh',
