@@ -630,6 +630,36 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'pytest-dev/pyfakefs',
+      logo: 'pyfakefs-logo.png',
+      org: 'pytest-dev',
+      stars: '758★',
+      title: 'Raise ENOTDIR for a path below a regular file in open, rename and link',
+      desc: 'For a path below a regular file, the real filesystem raises NotADirectoryError for open and for the source of os.rename or os.link, but the fake filesystem of pyfakefs raised FileNotFoundError, and os.access raised instead of returning False. It now behaves like the real one, with the new tests also run against the real filesystem. Merged by mrbean-bremen.',
+      pr: 'https://github.com/pytest-dev/pyfakefs/pull/1381',
+      merged: 'Nov 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '371★',
+      title: 'Scale a symbol to the viewport of the use that references it',
+      desc: 'The viewBox of a <symbol> was ignored, so a <use> with a width and a height drew it at its own size and icon sprites were not scaled. The viewBox is now fitted to the viewport of the <use>, with preserveAspectRatio, checked against Chrome. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/583',
+      merged: 'Nov 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '371★',
+      title: 'Clip the content of a nested svg to its viewport',
+      desc: 'Content outside the viewport of a nested <svg> was drawn over the rest of the drawing. It is now clipped as in browsers unless overflow is visible or auto, and drawings that already fit are left unchanged. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/582',
+      merged: 'Nov 2026',
+    },
+    {
       repo: 'deeplook/svglib',
       logo: 'svglib-logo.svg',
       org: 'deeplook',
