@@ -630,6 +630,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '371★',
+      title: 'Draw a stroke of currentColor in black when no color is set',
+      desc: 'A stroke of currentColor was not drawn when no color was set, so icons such as the Feather and Lucide sets, which put stroke="currentColor" on the root, came out with no lines. It is now black, as in browsers and as a fill already was. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/584',
+      merged: 'Nov 2026',
+    },
+    {
       repo: 'pytest-dev/pyfakefs',
       logo: 'pyfakefs-logo.png',
       org: 'pytest-dev',
