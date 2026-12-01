@@ -630,6 +630,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Draw a path up to the first command that lacks numbers',
+      desc: 'A path with a command that lacks numbers made the whole file fail. As in browsers, it is now drawn up to that command. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/596',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'BrianPugh/cyclopts',
       logo: 'cyclopts-logo.png',
       org: 'BrianPugh',
