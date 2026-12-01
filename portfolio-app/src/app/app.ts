@@ -630,6 +630,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'Salamek/cron-descriptor',
+      logo: 'cron-descriptor-logo.svg',
+      org: 'Salamek',
+      stars: '187★',
+      title: 'fix: reject a weekday occurrence of 0 in the validator',
+      desc: 'The validator accepted a 0th Monday such as MON#0, which does not exist. The weekday occurrence must now be 1 to 5. Merged by Salamek.',
+      pr: 'https://github.com/Salamek/cron-descriptor/pull/136',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'mindee/doctr',
       logo: 'doctr-logo.png',
       org: 'mindee',
