@@ -630,6 +630,36 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Leave out an element with a transform that cannot be inverted',
+      desc: 'An element with transform="scale(0)" or another matrix with no inverse made drawing the result raise ZeroDivisionError, so one hidden element made the whole file fail. The element is now left out, as it should not be rendered. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/588',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Read numbers without a separator in points and transform',
+      desc: 'SVG needs no separator where a sign or a decimal point starts the next number. A polygon with points="10-10 ..." made the whole file fail and transform="translate(50-5)" was ignored. Both are now read as Chrome reads them. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/587',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'mindee/doctr',
+      logo: 'doctr-logo.png',
+      org: 'mindee',
+      stars: '6.4k★',
+      title: '[io] Escape the tildes of the text in the Markdown export',
+      desc: 'Markdown reads ~~~ at the start of a line as a code block and ~~text~~ as struck-through text, so OCR text could change how the exported page rendered. The tilde is now escaped like the other Markdown characters. Merged by felixdittrich92.',
+      pr: 'https://github.com/mindee/doctr/pull/2243',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'embeddings-benchmark/mteb',
       logo: 'mteb-logo.png',
       org: 'embeddings-benchmark',
