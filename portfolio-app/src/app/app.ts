@@ -630,6 +630,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'embeddings-benchmark/mteb',
+      logo: 'mteb-logo.png',
+      org: 'embeddings-benchmark',
+      stars: '3.5k★',
+      title: 'Raise TypeError when a task filter is a single string',
+      desc: 'get_tasks read a single string such as task_types="Retrieval" as a list of letters, so it silently returned no task or failed with a confusing error. It now raises a TypeError that names the parameter and shows the list form to use. Merged by Samoed.',
+      pr: 'https://github.com/embeddings-benchmark/mteb/pull/6008',
+      merged: 'Nov 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Start the dashes of a stroke at its stroke-dashoffset',
+      desc: 'The stroke-dashoffset was never read, so a line that an animated icon hides with it was drawn in full and offset dashes were in the wrong place. The dash pattern now starts at the offset, including inherited, styled and negative values. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/586',
+      merged: 'Nov 2026',
+    },
+    {
       repo: 'deeplook/svglib',
       logo: 'svglib-logo.svg',
       org: 'deeplook',
