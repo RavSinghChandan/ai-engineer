@@ -637,7 +637,7 @@ export class App implements OnInit, AfterViewInit {
       title: 'Raise TypeError when a task filter is a single string',
       desc: 'get_tasks read a single string such as task_types="Retrieval" as a list of letters, so it silently returned no task or failed with a confusing error. It now raises a TypeError that names the parameter and shows the list form to use. Merged by Samoed.',
       pr: 'https://github.com/embeddings-benchmark/mteb/pull/6008',
-      merged: 'Nov 2026',
+      merged: 'Dec 2026',
     },
     {
       repo: 'deeplook/svglib',
@@ -647,7 +647,7 @@ export class App implements OnInit, AfterViewInit {
       title: 'Start the dashes of a stroke at its stroke-dashoffset',
       desc: 'The stroke-dashoffset was never read, so a line that an animated icon hides with it was drawn in full and offset dashes were in the wrong place. The dash pattern now starts at the offset, including inherited, styled and negative values. Merged by deeplook.',
       pr: 'https://github.com/deeplook/svglib/pull/586',
-      merged: 'Nov 2026',
+      merged: 'Dec 2026',
     },
     {
       repo: 'deeplook/svglib',
@@ -657,7 +657,7 @@ export class App implements OnInit, AfterViewInit {
       title: 'Paint a gradient fill with the fill-opacity and the opacity of its shape',
       desc: 'The fill-opacity and opacity of a shape were ignored for a gradient fill, so overlays and glossy highlights in SVG logos were painted fully opaque. Linear and radial gradients now use the opacity of the shape and its groups, matching Chrome. Merged by deeplook.',
       pr: 'https://github.com/deeplook/svglib/pull/585',
-      merged: 'Nov 2026',
+      merged: 'Dec 2026',
     },
     {
       repo: 'lmcinnes/umap',
@@ -667,7 +667,7 @@ export class App implements OnInit, AfterViewInit {
       title: 'Raise a ValueError for labels that are a pandas categorical of strings',
       desc: 'UMAP.fit with labels given as a pandas categorical of strings failed deep inside numba with a TypingError. It now raises a ValueError that explains the problem and how to convert the labels to numbers. Merged by lmcinnes.',
       pr: 'https://github.com/lmcinnes/umap/pull/1373',
-      merged: 'Nov 2026',
+      merged: 'Dec 2026',
     },
     {
       repo: 'deeplook/svglib',
@@ -677,7 +677,7 @@ export class App implements OnInit, AfterViewInit {
       title: 'Draw a stroke of currentColor in black when no color is set',
       desc: 'A stroke of currentColor was not drawn when no color was set, so icons such as the Feather and Lucide sets, which put stroke="currentColor" on the root, came out with no lines. It is now black, as in browsers and as a fill already was. Merged by deeplook.',
       pr: 'https://github.com/deeplook/svglib/pull/584',
-      merged: 'Nov 2026',
+      merged: 'Dec 2026',
     },
     {
       repo: 'pytest-dev/pyfakefs',
@@ -687,7 +687,7 @@ export class App implements OnInit, AfterViewInit {
       title: 'Raise ENOTDIR for a path below a regular file in open, rename and link',
       desc: 'For a path below a regular file, the real filesystem raises NotADirectoryError for open and for the source of os.rename or os.link, but the fake filesystem of pyfakefs raised FileNotFoundError, and os.access raised instead of returning False. It now behaves like the real one, with the new tests also run against the real filesystem. Merged by mrbean-bremen.',
       pr: 'https://github.com/pytest-dev/pyfakefs/pull/1381',
-      merged: 'Nov 2026',
+      merged: 'Dec 2026',
     },
     {
       repo: 'deeplook/svglib',
@@ -697,7 +697,7 @@ export class App implements OnInit, AfterViewInit {
       title: 'Scale a symbol to the viewport of the use that references it',
       desc: 'The viewBox of a <symbol> was ignored, so a <use> with a width and a height drew it at its own size and icon sprites were not scaled. The viewBox is now fitted to the viewport of the <use>, with preserveAspectRatio, checked against Chrome. Merged by deeplook.',
       pr: 'https://github.com/deeplook/svglib/pull/583',
-      merged: 'Nov 2026',
+      merged: 'Dec 2026',
     },
     {
       repo: 'deeplook/svglib',
@@ -707,7 +707,7 @@ export class App implements OnInit, AfterViewInit {
       title: 'Clip the content of a nested svg to its viewport',
       desc: 'Content outside the viewport of a nested <svg> was drawn over the rest of the drawing. It is now clipped as in browsers unless overflow is visible or auto, and drawings that already fit are left unchanged. Merged by deeplook.',
       pr: 'https://github.com/deeplook/svglib/pull/582',
-      merged: 'Nov 2026',
+      merged: 'Dec 2026',
     },
     {
       repo: 'deeplook/svglib',
@@ -717,7 +717,7 @@ export class App implements OnInit, AfterViewInit {
       title: 'Move the viewBox of a nested svg to the corner of its viewport',
       desc: 'The x and y of the viewBox of a nested <svg> were ignored, so a viewBox of "10 10 30 30" drew its content shifted by 10 in both directions and out of its viewport. The content is now moved by minus x and y, for every preserveAspectRatio, checked against Chrome. Merged by deeplook.',
       pr: 'https://github.com/deeplook/svglib/pull/581',
-      merged: 'Nov 2026',
+      merged: 'Dec 2026',
     },
     {
       repo: 'py-pdf/pypdf',
@@ -727,7 +727,7 @@ export class App implements OnInit, AfterViewInit {
       title: 'Scale every viewport of a page and accept an empty /VP in scale()',
       desc: 'PageObject.scale() read only the first entry of /VP. An empty array, written by some real PDF tools, raised IndexError, an indirect viewport raised TypeError, and the boxes of other viewports kept the old coordinates. Every viewport is now scaled and unusable entries are skipped. Merged by stefan6419846.',
       pr: 'https://github.com/py-pdf/pypdf/pull/4491',
-      merged: 'Nov 2026',
+      merged: 'Dec 2026',
     },
     {
       repo: 'py-pdf/pypdf',
