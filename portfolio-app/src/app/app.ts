@@ -630,6 +630,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Give an svg that a use refers to the size of the use',
+      desc: 'The width and height of a use that refers to an svg were ignored, so it could fill the whole viewport. They now apply, as in browsers. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/594',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'Salamek/cron-descriptor',
       logo: 'cron-descriptor-logo.svg',
       org: 'Salamek',
