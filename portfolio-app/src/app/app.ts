@@ -630,6 +630,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'embeddings-benchmark/mteb',
+      logo: 'mteb-logo.png',
+      org: 'embeddings-benchmark',
+      stars: '3.5k★',
+      title: 'fix: raise TypeError when a model or benchmark filter is a single string',
+      desc: 'Passing one string, such as model_types="dense", silently returned no models, and other filters failed with errors about single letters. Both functions now raise a TypeError. Merged by embeddings-benchmark.',
+      pr: 'https://github.com/embeddings-benchmark/mteb/pull/6045',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Use the other radius of an ellipse for a missing or auto one',
+      desc: 'An ellipse with only one radius was not drawn. As in SVG 2 and Chrome, the missing radius now takes the value of the other one. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/592',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'deeplook/svglib',
       logo: 'svglib-logo.svg',
       org: 'deeplook',
