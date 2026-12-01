@@ -630,6 +630,36 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'mindee/doctr',
+      logo: 'doctr-logo.png',
+      org: 'mindee',
+      stars: '6.4k★',
+      title: '[io] Keep the symbols, dashes and ellipses of the text in the AsciiDoc export',
+      desc: 'The AsciiDoc export changed text such as (C), -- and ... into other characters when rendered. The OCR text is now kept as it is. Merged by mindee.',
+      pr: 'https://github.com/mindee/doctr/pull/2244',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Ignore an invalid length instead of failing the conversion',
+      desc: 'One invalid length made the whole file fail. It is now ignored with a warning, and units are read in any case. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/597',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'BrianPugh/cyclopts',
+      logo: 'cyclopts-logo.png',
+      org: 'BrianPugh',
+      stars: '1.3k★',
+      title: 'fix: convert the elements of a deque like those of a list',
+      desc: 'A deque[int] parameter returned strings and rejected a repeated option. It now follows the same rules as list. Merged by BrianPugh.',
+      pr: 'https://github.com/BrianPugh/cyclopts/pull/1105',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'deeplook/svglib',
       logo: 'svglib-logo.svg',
       org: 'deeplook',
