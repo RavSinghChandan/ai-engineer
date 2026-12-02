@@ -12,6 +12,11 @@ import { HeroBlueprint } from './hero-blueprint';
 import { CityLights, CycleRows, ScrollFill } from './motion';
 import { ProjectReel } from './project-reel';
 import { LiveStatus } from './live-status.service';
+import { PROFILE, FACTS, CLAIMS, makeProfile } from './profile';
+
+/** The live products come from profile.json, so a URL is written in one place. */
+const productUrl = (name: string): string => PROFILE.products.find(p => p.name === name)!.url;
+const productHost = (name: string): string => productUrl(name).replace(/^https?:\/\//, '').replace(/\/$/, '');
 
 /** A node in the interactive knowledge graph. */
 interface GraphNode {
@@ -150,6 +155,31 @@ export class App implements OnInit, AfterViewInit {
     return `Project ${page} of ${total}`;
   }
 
+  /** "aurawithrav.com" from a URL. */
+  hostOf(u: string): string { return u.replace(/^https?:\/\//, '').replace(/\/$/, ''); }
+  /** "@ai_with_rav" from a profile URL such as https://www.instagram.com/ai_with_rav/ */
+  handleOf(u: string): string { const h = u.replace(/\/$/, '').split('/').pop() ?? ''; return h.startsWith('@') ? h : '@' + h; }
+
+  /** "rav-chandan-kumar-singh" from https://www.linkedin.com/in/rav-chandan-kumar-singh-767374315/ (drops the numeric id). */
+  slugOf(u: string): string { return (u.replace(/\/$/, '').split('/').pop() ?? '').replace(/-\d+$/, ''); }
+  /** The line under the name on the welcome card. */
+  readonly journeyRole = `${PROFILE.role.displayRole} · ${PROFILE.role.team}, ${PROFILE.role.employer.split(' ')[0]}`;
+
+  /** Every project in the flagship order, for the directory next to the constellation. */
+  get projectDirectory() {
+    return [...this.projects].sort((a, b) => this.featuredOrder.indexOf(a.num) - this.featuredOrder.indexOf(b.num));
+  }
+  get liveProjectCount(): number { return this.projects.filter(p => p.inProduction).length; }
+
+  /** Show one project from the directory: clear the filter, use the flagship order, scroll to the card. */
+  openProject(num: string): void {
+    this.activeTagFilter.set(null);
+    this.projSort.set('featured');
+    const idx = this.projectDirectory.findIndex(p => p.num === num);
+    this.projPage.set(idx < 0 ? 1 : idx + 1);
+    setTimeout(() => document.getElementById('project-' + num)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  }
+
   setProjSort(sort: 'featured' | 'newest' | 'oldest' | 'az' | 'tests'): void {
     this.projSort.set(sort);
     this.projPage.set(1);
@@ -171,38 +201,38 @@ export class App implements OnInit, AfterViewInit {
     'Hybrid RAG: FAISS + BM25 + HyDE + CRAG',
     'G1–G5 production guardrails, built and running',
     'SSE Streaming · Kafka · Redis · JWT Auth',
-    '637 tests passing in under 4 s',
+    `${FACTS.tests.total} tests passing in under ${FACTS.tests.seconds} s`,
   ];
   private li = 0; private ci = 0; private deleting = false;
 
   projects = [
     {
       num: '01', accent: 'purple',
-      liveUrl: 'https://aurawithrav.com',
+      liveUrl: productUrl('Aura with Rav'),
       inProduction: true,
       title: 'Aura with Rav',
-      subtitle: 'AstroIntel · Live AI Product — aurawithrav.com',
+      subtitle: `Live · ${productHost('Aura with Rav')}`,
       story: [
         { k: 'Problem', v: 'People want numerology and astrology readings in plain language, without jargon, and they want to ask their own questions.' },
         { k: 'Constraint', v: 'It is a public product: real sign-ups, untrusted input, AI cost and speed, and readings that must not make up facts.' },
         { k: 'Decision', v: 'Angular on Vercel, and a Docker FastAPI + LangGraph backend on Render. Every reading passes security checks, expert agents, a fact check, a grammar check and a human approval before release.' },
-        { k: 'Result', v: 'Live at aurawithrav.com on its own domain, with HTTPS, sign-up and health monitoring. I own it end to end, from the first idea to keeping it running.' },
+        { k: 'Result', v: `Live at ${productHost('Aura with Rav')} on its own domain, with HTTPS, sign-up and health monitoring. I own it end to end, from the first idea to keeping it running.` },
       ],
-      desc: '16 AI agents work together to write a personal report from Vedic astrology, numerology, palmistry, tarot and Vastu Shastra, in 23 Indian languages.',
-      github: 'https://github.com/RavSinghChandan',
+      desc: `${FACTS.agents.inGraph} AI agents write a personal reading in ${FACTS.languages.aura} Indian languages.`,
+      github: PROFILE.links.github,
       tags: [
         { label: 'Python', cls: 'tag-purple' }, { label: 'FastAPI', cls: 'tag-purple' },
         { label: 'LangGraph', cls: 'tag-purple' }, { label: 'DeepSeek LLM', cls: 'tag-purple' },
         { label: 'Multi-Agent', cls: 'tag-purple' }, { label: 'Angular 17', cls: 'tag-cyan' },
-        { label: 'JWT Auth', cls: 'tag-green' }, { label: '415 Tests', cls: 'tag-amber' }, { label: 'G1–G5 Guardrails', cls: 'tag-red' },
+        { label: 'JWT Auth', cls: 'tag-green' }, { label: `${FACTS.tests.aura} Tests`, cls: 'tag-amber' }, { label: 'G1–G5 Guardrails', cls: 'tag-red' },
       ],
       challenges: [
-        { p: '16 agents working together without conflicts', s: 'LangGraph runs the agents as a graph: each agent is a node, and the edges decide what runs next' },
+        { p: `${FACTS.agents.inGraph} agents working together without conflicts`, s: 'LangGraph runs the agents as a graph: each agent is a node, and the edges decide what runs next' },
         { p: 'Multi-tenant SaaS — 3 roles (USER / ADMIN / SUPERADMIN)', s: 'JWT Bearer + X-API-Key dual auth, role-based route guards, 76 auth tests' },
         { p: 'Finding the right facts for spiritual questions', s: 'Hybrid RAG with multi-query expansion, so unclear questions still find the right facts' },
         { p: 'The AI making things up in sensitive predictions', s: 'G1–G5 guardrails: rate limit, injection detection, PII filter, faithfulness gate' },
-        { p: 'Reports in 23 Indian languages', s: 'Language-aware prompt templating + dynamic PDF rendering per locale' },
-        { p: 'Reliable tests that do not call the real LLM', s: '415 tests that finish in seconds, not minutes. They cover the full stack with a mock LLM and never fail at random' },
+        { p: `Reports in ${FACTS.languages.aura} Indian languages`, s: 'Language-aware prompt templating + dynamic PDF rendering per locale' },
+        { p: 'Reliable tests that do not call the real LLM', s: `${FACTS.tests.aura} tests that finish in seconds, not minutes. They cover the full stack with a mock LLM and never fail at random` },
       ],
       permissions: {
         source: 'fde/config.py → PERMISSION_MATRIX, checked by fde/permissions.py',
@@ -224,18 +254,18 @@ export class App implements OnInit, AfterViewInit {
     },
     {
       num: '08', accent: 'green',
-      liveUrl: 'https://aaina-ai.vercel.app',
+      liveUrl: productUrl('Aaina'),
       inProduction: true,
       title: 'Aaina',
-      subtitle: 'Live AI Product — aaina-ai.vercel.app',
+      subtitle: `Live · ${productHost('Aaina')}`,
       story: [
         { k: 'Problem', v: 'Salons pick haircuts by guesswork, and customers cannot picture a cut on their own face before it is done.' },
         { k: 'Constraint', v: 'A public app on free hosting: unknown visitors using a paid AI key, photo privacy, no GPU, and a server that sleeps when idle.' },
         { k: 'Decision', v: 'Angular on Vercel, and a Docker FastAPI backend on Render. Seven agents run as a YAML-defined DAG with schema checks and rule-based fallbacks. Face shape is measured on the phone. Salons register, I approve them, and they sign in with a signed tenant key.' },
-        { k: 'Result', v: 'Live at aaina-ai.vercel.app in 11 languages. Tests against the live model found that it ignored a customer\'s dislikes in 3 of 15 consultations. The code now enforces that rule, and every check passes at 100% on each build.' },
+        { k: 'Result', v: `Live at ${productHost('Aaina')} in ${FACTS.languages.aaina} languages. Tests against the live model found that it ignored a customer\'s dislikes in 3 of 15 consultations. The code now enforces that rule, and every check passes at 100% on each build.` },
       ],
-      desc: 'An AI mirror for salons, used by many salons at once. One selfie and a few taps show the three haircuts that suit a customer, plus hair and face care routines and a care calendar. The seven agents are set up in YAML, so new features need no new code.',
-      github: 'https://github.com/RavSinghChandan',
+      desc: 'AI mirror for salons: one selfie, three haircuts, a care plan.',
+      github: PROFILE.links.github,
       tags: [
         { label: 'Python', cls: 'tag-green' }, { label: 'FastAPI', cls: 'tag-green' },
         { label: 'DeepSeek LLM', cls: 'tag-green' }, { label: 'Agent DAG harness', cls: 'tag-green' },
@@ -256,29 +286,29 @@ export class App implements OnInit, AfterViewInit {
     },
     {
       num: '09', accent: 'amber',
-      liveUrl: 'https://poultry-360.vercel.app',
+      liveUrl: productUrl('Poultry 360'),
       inProduction: true,
       title: 'Poultry 360',
-      subtitle: 'Live AI Product — poultry-360.vercel.app',
+      subtitle: `Live · ${productHost('Poultry 360')}`,
       story: [
         { k: 'Problem', v: 'Small poultry farmers in India count birds by hand, guess the feed, and get advice that is not in their language and has no source.' },
         { k: 'Constraint', v: 'Farmers use cheap phones in a shed and read Bengali or Hindi. The app is public, on free hosting, with a CPU-only vision model and a paid AI key.' },
         { k: 'Decision', v: 'One Docker image on Render: FastAPI serves the API and the Angular app. A YOLO11 ONNX model counts birds from a photo or video on the CPU. Every feed number comes from a published table, and the AI only explains it. Farms register, I approve them, and they sign in with a signed tenant key.' },
-        { k: 'Result', v: 'Live at poultry-360.vercel.app in 13 Indian languages, with read-aloud. Tests on 40 farmer questions found that problem reports in Hinglish went to the wrong place (only 5 of 13 were right). I fixed that to 100%, and raised the guard against made-up feed numbers from 78% to 100%.' },
+        { k: 'Result', v: `Live at ${productHost('Poultry 360')} in ${FACTS.languages.poultry} Indian languages, with read-aloud. Tests on 40 farmer questions found that problem reports in Hinglish went to the wrong place (only 5 of 13 were right). I fixed that to 100%, and raised the guard against made-up feed numbers from ${FACTS.latency.beforeSeconds}% to 100%.` },
       ],
-      desc: 'An AI assistant for poultry farms, used by many farms at once. Count the flock from a photo or video, get the exact feed for the birds\' age and check flock health, in 13 Indian languages. Every number a farmer acts on comes from a named source; the AI never makes one up.',
-      github: 'https://github.com/RavSinghChandan/poultry-360',
+      desc: 'AI farm assistant: flock count, feed plans, health checks.',
+      github: `${PROFILE.links.github}/poultry-360`,
       tags: [
         { label: 'Python', cls: 'tag-amber' }, { label: 'FastAPI', cls: 'tag-amber' },
         { label: 'YOLO11 ONNX vision', cls: 'tag-amber' }, { label: 'DeepSeek LLM', cls: 'tag-green' },
-        { label: 'Angular 17', cls: 'tag-cyan' }, { label: '13 Indian languages', cls: 'tag-cyan' },
+        { label: 'Angular 17', cls: 'tag-cyan' }, { label: `${FACTS.languages.poultry} Indian languages`, cls: 'tag-cyan' },
         { label: 'Docker + Render', cls: 'tag-amber' }, { label: 'Multi-tenant auth', cls: 'tag-red' }, { label: 'Evals in CI', cls: 'tag-red' }, { label: '230 Tests', cls: 'tag-amber' },
       ],
       challenges: [
         { p: 'An AI telling a farmer a wrong feed number', s: 'Numbers come only from NRC and BIS tables with the source shown; the LLM explains them and never originates one' },
         { p: 'Counting birds without a GPU', s: 'YOLO11n exported to ONNX runs on the CPU in one 630 MB image; video samples frames and reports the best one' },
         { p: 'A count from the model that people trust blindly', s: 'Every bird is boxed as clear or uncertain, a likely range is shown, and the farmer confirms the number that is recorded' },
-        { p: 'Farmers who do not read English', s: '13 Indian languages with read-aloud and picture-first screens; English first, each language falls back cleanly' },
+        { p: 'Farmers who do not read English', s: `${FACTS.languages.poultry} Indian languages with read-aloud and picture-first screens; English first, each language falls back cleanly` },
         { p: 'Farmers texting in Hinglish', s: 'A router eval on English, Hindi and Hinglish questions runs in CI; it caught sick-flock reports sent to the chart path and fixed them' },
         { p: 'Many farms on one paid AI key and CPU', s: 'Multi-tenant: register, owner approval, HMAC-signed tenant key; daily caps per farm, per network and overall; fails closed on deploy' },
         { p: 'Free hosting that sleeps when idle', s: 'One-click sign-in link keeps retrying while the server wakes, and approved farms survive restarts with no database' },
@@ -289,21 +319,21 @@ export class App implements OnInit, AfterViewInit {
       num: '02', accent: 'amber',
       liveUrl: 'demo',
       title: 'Bench Resource Optimizer',
-      subtitle: 'Enterprise AI HR Platform',
+      subtitle: 'Enterprise HR',
       story: [
         { k: 'Problem', v: 'Skilled engineers sit idle between projects (on the "bench"), while projects struggle to find people with the right skills.' },
         { k: 'Constraint', v: 'Skills are vague, CVs cannot be trusted, and every AI call adds delay, cost and a chance of failure.' },
         { k: 'Decision', v: 'Hybrid RAG (FAISS + BM25, HyDE, CRAG) with multi-agent planning, Redis caching, Kafka, SSE streaming and G1–G5 guardrails.' },
-        { k: 'Result', v: '222 tests · semantic caching · circuit breakers · injection detection · live streaming · memory that survives restarts.' },
+        { k: 'Result', v: `${FACTS.tests.bench} tests · semantic caching · circuit breakers · injection detection · live streaming · memory that survives restarts.` },
       ],
-      desc: 'Matches idle employees to open roles with hybrid RAG, shows their skill gaps and writes a 7-day plan to close them. Built for production, with 222 tests and no shortcuts.',
-      github: 'https://github.com/RavSinghChandan',
+      desc: 'Matches idle engineers to open roles and plans their upskilling.',
+      github: PROFILE.links.github,
       tags: [
         { label: 'Python', cls: 'tag-amber' }, { label: 'FastAPI', cls: 'tag-amber' },
         { label: 'FAISS + BM25', cls: 'tag-amber' }, { label: 'HyDE + CRAG', cls: 'tag-amber' },
         { label: 'Kafka', cls: 'tag-cyan' }, { label: 'Redis', cls: 'tag-cyan' },
         { label: 'Angular 17', cls: 'tag-cyan' }, { label: 'SQLite WAL', cls: 'tag-green' },
-        { label: 'SSE Streaming', cls: 'tag-green' }, { label: '222 Tests', cls: 'tag-amber' },
+        { label: 'SSE Streaming', cls: 'tag-green' }, { label: `${FACTS.tests.bench} Tests`, cls: 'tag-amber' },
       ],
       challenges: [
         { p: 'Accurate skill-to-role matching at scale', s: 'FAISS + BM25 + RRF + HyDE + CRAG + cross-encoder reranker — full hybrid stack' },
@@ -313,7 +343,7 @@ export class App implements OnInit, AfterViewInit {
         { p: 'Agent memory is lost on every server restart', s: 'Write-through episodic memory to SQLite WAL — survives restarts' },
         { p: 'Slow plan writing freezes the screen', s: 'SSE streaming — Angular EventSource renders tokens live, TTFT under 1.5s' },
         { p: 'Role data is stuck in hard-coded JSON', s: 'Admin CRUD API + async FAISS/BM25 rebuild — live updates, zero downtime' },
-        { p: 'Testing the whole enterprise stack', s: '222 tests that finish in seconds, not minutes, with no outside services needed in CI' },
+        { p: 'Testing the whole enterprise stack', s: `${FACTS.tests.bench} tests that finish in seconds, not minutes, with no outside services needed in CI` },
       ],
       permissions: {
         source: 'backend/fde/config.py → PERMISSION_MATRIX, checked by fde/permissions.py',
@@ -333,9 +363,9 @@ export class App implements OnInit, AfterViewInit {
       num: '03', accent: 'cyan',
       liveUrl: 'demo',
       title: 'Agentic Growth OS',
-      subtitle: 'Autonomous AI Marketing Platform',
-      desc: 'A drag-and-drop platform for building AI agents that run marketing campaigns on their own. It learns from every campaign and improves ROI by 40–80% with a built-in learning engine.',
-      github: 'https://github.com/RavSinghChandan',
+      subtitle: 'Marketing agents',
+      desc: 'Drag-and-drop AI agents that run marketing campaigns.',
+      github: PROFILE.links.github,
       tags: [
         { label: 'Python', cls: 'tag-cyan' }, { label: 'FastAPI', cls: 'tag-cyan' },
         { label: 'LangGraph', cls: 'tag-cyan' }, { label: 'Multi-Agent', cls: 'tag-cyan' },
@@ -354,9 +384,9 @@ export class App implements OnInit, AfterViewInit {
       num: '04', accent: 'amber',
       liveUrl: 'demo',
       title: 'AI Content Factory',
-      subtitle: 'Multi-Agent YouTube Video Production — Near-Zero Cost',
-      desc: 'Give it a topic or a script, and it makes a finished YouTube video. 11 LangGraph agents research, write, review, voice and put the video together, with diagram slides, AI-designed thumbnails, captions, SEO details and Shorts ideas. A free voice model on the computer does the narration. Cost per video: only DeepSeek tokens (about ₹1).',
-      github: 'https://github.com/RavSinghChandan/ai-engineer',
+      subtitle: 'YouTube automation',
+      desc: 'Topic in, finished YouTube video out. 11 agents.',
+      github: `${PROFILE.links.github}/ai-engineer`,
       tags: [
         { label: 'Python', cls: 'tag-amber' }, { label: 'FastAPI', cls: 'tag-amber' },
         { label: 'LangGraph', cls: 'tag-amber' }, { label: 'DeepSeek LLM', cls: 'tag-amber' },
@@ -378,15 +408,15 @@ export class App implements OnInit, AfterViewInit {
       num: '05', accent: 'green',
       liveUrl: 'https://portfolio-quyi2c8kj-ravsinghchandans-projects.vercel.app',
       title: 'RunbookAI',
-      subtitle: 'Enterprise IT Incident Response — RAGless + Multi-Source',
+      subtitle: 'IT incident response',
       story: [
         { k: 'Problem', v: 'During an outage, engineers need the right commands, in the right order, under pressure.' },
         { k: 'Constraint', v: 'A made-up kubectl command in the middle of an outage is worse than no answer at all.' },
         { k: 'Decision', v: 'No RAG: commands are pulled out once, when a document is added, and returned word for word from SQLite. A NetworkX DAG keeps the steps in a safe order. Internal and official docs are ranked and checked for conflicts.' },
         { k: 'Result', v: 'Zero made-up commands · safe step order · automatic conflict detection · 137 tests.' },
       ],
-      desc: 'An incident response engine with no RAG: zero vectors and zero made-up commands. Every kubectl command comes word for word from SQLite. Each answer has three ranked panels, Internal (green), Combined (purple) and Official (blue), and it flags conflicts between your runbooks and the kubernetes.io docs.',
-      github: 'https://github.com/RavSinghChandan/ai-engineer',
+      desc: 'Incident answers with zero made-up commands.',
+      github: `${PROFILE.links.github}/ai-engineer`,
       tags: [
         { label: 'Python', cls: 'tag-green' }, { label: 'FastAPI', cls: 'tag-green' },
         { label: 'LangGraph', cls: 'tag-green' }, { label: 'NetworkX DAG', cls: 'tag-green' },
@@ -408,15 +438,15 @@ export class App implements OnInit, AfterViewInit {
       num: '06', accent: 'blue',
       liveUrl: 'demo',
       title: 'Universal Agent',
-      subtitle: 'Plug-and-Play AI Agent — Any App, Any Domain, One Config',
+      subtitle: 'Any app, one config',
       story: [
         { k: 'Problem', v: 'Every app needed its own chatbot, so the same agent code was copied across four products.' },
         { k: 'Constraint', v: 'Different stacks (FastAPI, Angular, React, plain HTML), different domains, and no lock-in to one LLM provider.' },
         { k: 'Decision', v: 'One agent core; domain, persona and tools set in YAML; an LLM abstraction layer; SDKs for each frontend.' },
         { k: 'Result', v: 'Build once, configure per domain: one engine serves four apps, and switching LLM providers takes one line of config.' },
       ],
-      desc: 'One AI agent that drops into any app (FastAPI, Angular, React or plain HTML) with a single config file. Switch LLMs (Claude, GPT-4, Gemini, DeepSeek, Ollama) without changing code. It powers 4 apps at once, each with its own persona and no hard-coded logic.',
-      github: 'https://github.com/RavSinghChandan/ai-engineer',
+      desc: 'One AI agent that plugs into any app.',
+      github: `${PROFILE.links.github}/ai-engineer`,
       tags: [
         { label: 'Python', cls: 'tag-blue' }, { label: 'FastAPI', cls: 'tag-blue' },
         { label: 'LangGraph ReAct', cls: 'tag-blue' }, { label: 'DeepSeek', cls: 'tag-blue' },
@@ -425,7 +455,7 @@ export class App implements OnInit, AfterViewInit {
         { label: 'YAML Config', cls: 'tag-green' }, { label: '20 Tests', cls: 'tag-amber' },
       ],
       challenges: [
-        { p: 'Every project needs its own chatbot, so agent code is copied across 4 apps', s: 'Single universal agent core — swap domain persona via YAML only. AstroIntel, Bench, RunbookAI, Agentic Growth OS all share the same engine' },
+        { p: `Every project needs its own chatbot, so agent code is copied across ${FACTS.apps} apps`, s: 'Single universal agent core — swap domain persona via YAML only. AstroIntel, Bench, RunbookAI, Agentic Growth OS all share the same engine' },
         { p: 'Locked to one LLM provider: switching from GPT-4 to DeepSeek means rewriting code', s: 'LLM abstraction layer: change one line in config.yaml to switch providers. No code changes. Tested with DeepSeek, Claude, GPT-4, Ollama' },
         { p: 'Frontend teams need a chat UI but cannot set up a backend', s: 'JS SDK: one <script> tag in any HTML page. Angular service adapter. React hook + widget. All pointing at the same FastAPI backend' },
         { p: 'The agent needs domain knowledge without a full RAG pipeline', s: 'YAML extra_facts inject structured knowledge directly into system prompt. Optional FAISS knowledge base for heavy document use cases' },
@@ -438,9 +468,9 @@ export class App implements OnInit, AfterViewInit {
       num: '07', accent: 'blue',
       liveUrl: 'https://ai-blueprint-rust.vercel.app',
       title: 'AI System Design Blueprint',
-      subtitle: 'P1–P15 Production Patterns · Angular · Interactive Flow Diagrams',
-      desc: '15 production AI patterns, each shown as an interactive flow diagram with real production code: Plain LLM, RAG, Agents, Memory, Streaming, Multi-Agent, Guardrails, Vector DB, Hybrid Search, Fine-Tuning, Caching, Observability, Cost Optimization, Prompt Injection Defense and PII Privacy.',
-      github: 'https://github.com/RavSinghChandan/ai-engineer',
+      subtitle: 'P1–P15 patterns',
+      desc: '15 production AI patterns as interactive diagrams.',
+      github: `${PROFILE.links.github}/ai-engineer`,
       tags: [
         { label: 'Angular 17', cls: 'tag-indigo' }, { label: 'TypeScript', cls: 'tag-indigo' },
         { label: '15 Patterns', cls: 'tag-purple' }, { label: 'FastAPI', cls: 'tag-indigo' },
@@ -459,88 +489,88 @@ export class App implements OnInit, AfterViewInit {
   ];
 
   // ── 6 proof cards — each one a gut-punch stat readable in 2 seconds ──
-  readonly proofStats = [
+  private readonly proofStatsRaw = [
     {
       tag:   'SHIPPED',
       stat:  'LIVE',
-      title: 'Three real AI products in production.',
-      sub:   'Aura with Rav, Aaina and Poultry 360 are live today, with sign-in for many customers, cost limits and health checks. They run on Vercel and on Docker at Render. I own each one from the first idea to keeping it running.',
+      title: '{{liveProductsWord}} AI products live.',
+      sub:   'Real users, cost limits, health checks.',
       askQuestion: 'How did Chandan take Aura with Rav to production?',
       aaravImg: 'guide-chandan-happy.svg',
       aaravSay: 'Live right now — go try it! 🚀',
-      link: 'https://aurawithrav.com',
+      link: productUrl('Aura with Rav'),
       svgIcon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2"/>
         <path d="M8 24h32M24 8c5 5 5 27 0 32M24 8c-5 5-5 27 0 32" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
-        <circle cx="38" cy="10" r="5" fill="#26890D"/>
+        <circle cx="38" cy="10" r="5" fill="#1F7A0B"/>
       </svg>`,
     },
     {
       tag:   'INTEGRATED',
       link:  '',
       stat:  '4 → 1',
-      title: 'Four apps run on one agent engine.',
-      sub:   'It fits the tools a customer already uses (FastAPI, Angular, React or plain HTML) through SDKs and YAML. No rewrites needed.',
+      title: `${FACTS.apps} apps, 1 engine.`,
+      sub:   'FastAPI, Angular, React, HTML. No rewrites.',
       askQuestion: 'How does one Universal Agent engine serve four different apps?',
       aaravImg: 'guide-chandan-happy.svg',
       aaravSay: 'Build once, plug in anywhere! 🔌',
       svgIcon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="2"/>
-        <rect x="4" y="6" width="10" height="8" rx="1.5" stroke="#26890D" stroke-width="2"/>
-        <rect x="34" y="6" width="10" height="8" rx="1.5" stroke="#26890D" stroke-width="2"/>
-        <rect x="4" y="34" width="10" height="8" rx="1.5" stroke="#26890D" stroke-width="2"/>
-        <rect x="34" y="34" width="10" height="8" rx="1.5" stroke="#26890D" stroke-width="2"/>
+        <rect x="4" y="6" width="10" height="8" rx="1.5" stroke="#1F7A0B" stroke-width="2"/>
+        <rect x="34" y="6" width="10" height="8" rx="1.5" stroke="#1F7A0B" stroke-width="2"/>
+        <rect x="4" y="34" width="10" height="8" rx="1.5" stroke="#1F7A0B" stroke-width="2"/>
+        <rect x="34" y="34" width="10" height="8" rx="1.5" stroke="#1F7A0B" stroke-width="2"/>
         <path d="M14 12l6 7M34 12l-6 7M14 36l6-7M34 36l-6-7" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
       </svg>`,
     },
     {
       tag:   'TRUSTED',
       link:  '',
-      stat:  '352',
-      title: 'Pull requests merged by other projects\' maintainers.',
-      sub:   'People I had never met reviewed my code and accepted it: pypdf, fontTools, Pillow, fpdf2, trafilatura, txtai, kornia, tox, mistune, Docling, docTR, pikepdf, ezdxf, svglib, pdfannots, python-markdown2, marko, PyMuPDF, Soup Sieve, Camelot, pydantic-extra-types, Joblib, Sentence Transformers, NLTK and Authlib.',
+      stat:  '{{claimPRs}}',
+      title: 'PRs merged by maintainers.',
+      sub:   'pypdf, fpdf2, fontTools, Pillow, txtai, kornia and more.',
       askQuestion: 'What kind of open-source contributions has Chandan merged?',
       aaravImg: 'guide-chandan-wow.svg',
-      aaravSay: '352 merged, all reviewed! ✅',
+      aaravSay: '{{claimPRs}} merged, all reviewed! ✅',
       svgIcon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="14" cy="10" r="4" stroke="currentColor" stroke-width="2"/>
         <circle cx="14" cy="38" r="4" stroke="currentColor" stroke-width="2"/>
-        <circle cx="34" cy="20" r="4" stroke="#26890D" stroke-width="2"/>
+        <circle cx="34" cy="20" r="4" stroke="#1F7A0B" stroke-width="2"/>
         <path d="M14 14v20M34 24c0 8-8 8-16 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <path d="M29 36l3 3 6-6" stroke="#26890D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M29 36l3 3 6-6" stroke="#1F7A0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`,
     },
     {
       tag:   'FAST',
       link:  '',
-      stat:  '78s → 4s',
-      title: 'Wait time cut by 95%.',
-      sub:   'The wait went from 78 seconds to 4 seconds, thanks to a 3-level cache and agents that run in parallel. I measured it before and after.',
-      askQuestion: 'How did Chandan reduce latency from 78 seconds to 4 seconds?',
+      stat:  `${FACTS.latency.beforeSeconds}s → ${FACTS.latency.afterSeconds}s`,
+      title: `${FACTS.latency.cutPercent}% faster.`,
+      sub:   '3-level cache and parallel agents.',
+      askQuestion: `How did Chandan reduce latency from ${FACTS.latency.beforeSeconds} seconds to ${FACTS.latency.afterSeconds} seconds?`,
       aaravImg: 'guide-chandan-thinking.svg',
-      aaravSay: '78s → 4s. Ask me how! ⚡',
+      aaravSay: `${FACTS.latency.beforeSeconds}s → ${FACTS.latency.afterSeconds}s. Ask me how! ⚡`,
       svgIcon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2" opacity="0.3"/>
-        <path d="M24 12v12l7 4" stroke="#26890D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 12v12l7 4" stroke="#1F7A0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M8 24h4M36 24h4M24 8v4M24 40v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
         <path d="M10 38 L20 28" stroke="#ef4444" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
         <path d="M38 10 L28 20" stroke="#046A38" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
-        <circle cx="24" cy="24" r="3" fill="#26890D"/>
+        <circle cx="24" cy="24" r="3" fill="#1F7A0B"/>
       </svg>`,
     },
     {
       tag:   'AFFORDABLE',
       link:  '',
-      stat:  '$0.000137',
-      title: 'The cost of one AI analysis.',
-      sub:   'A cost a customer can approve: DeepSeek plus a semantic cache, 500× cheaper than GPT-4o, tracked on every call.',
-      askQuestion: 'How did Chandan achieve $0.000137 per AI analysis cost?',
+      stat:  `$${FACTS.costPerAnalysis}`,
+      title: 'Per AI analysis.',
+      sub:   '500× cheaper than GPT-4o.',
+      askQuestion: `How did Chandan achieve $${FACTS.costPerAnalysis} per AI analysis cost?`,
       aaravImg: 'guide-chandan-happy.svg',
       aaravSay: '500× cheaper than GPT-4o! 💰',
       svgIcon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M24 6 L28 18 L40 18 L30 26 L34 38 L24 30 L14 38 L18 26 L8 18 L20 18 Z" stroke="#ED8B00" stroke-width="2" stroke-linejoin="round" fill="rgba(237,139,0,0.1)"/>
         <path d="M24 13 L26 19 L32 19 L28 23 L29 29 L24 25 L19 29 L20 23 L16 19 L22 19 Z" fill="#ED8B00" opacity="0.4"/>
-        <text x="24" y="44" text-anchor="middle" font-size="7" font-weight="700" fill="#ED8B00" font-family="monospace">COST</text>
+        <text x="24" y="44" text-anchor="middle" font-size="7" font-weight="700" style="fill: var(--amber)" font-family="monospace">COST</text>
       </svg>`,
     },
     {
@@ -548,7 +578,7 @@ export class App implements OnInit, AfterViewInit {
       link:  '',
       stat:  '0',
       title: 'Made-up commands.',
-      sub:   'During an outage, RunbookAI returns commands word for word from a database. The design removes the risk, not a prompt.',
+      sub:   'Commands come verbatim from a database.',
       askQuestion: 'How does RunbookAI achieve zero hallucinated commands?',
       aaravImg: 'guide-chandan-wow.svg',
       aaravSay: 'Zero hallucinations. Real. 🎯',
@@ -564,8 +594,8 @@ export class App implements OnInit, AfterViewInit {
       tag:   'SECURE',
       link:  '',
       stat:  'G1–G5',
-      title: 'Guardrails a security team can review.',
-      sub:   'Rate limit · injection detection · PII filter · faithfulness check · output validation',
+      title: `${FACTS.guardrailLayers} guardrail layers.`,
+      sub:   'Rate limit, injection, PII, faithfulness, output.',
       askQuestion: 'What are the G1 to G5 production guardrails Chandan built?',
       aaravImg: 'guide-chandan-thinking.svg',
       aaravSay: 'G1–G5 means battle-tested! 🛡️',
@@ -578,12 +608,12 @@ export class App implements OnInit, AfterViewInit {
     {
       tag:   'RELIABLE',
       link:  '',
-      stat:  '637',
-      title: 'Tests that run in under 4 seconds.',
-      sub:   'They are fast enough to run on every change, so a release is routine, not risky.',
-      askQuestion: 'How does Chandan keep 637 tests under four seconds?',
+      stat:  `${FACTS.tests.total}`,
+      title: `Tests, under ${FACTS.tests.seconds} s.`,
+      sub:   'Fast enough for every change.',
+      askQuestion: `How does Chandan keep ${FACTS.tests.total} tests under ${FACTS.tests.secondsWord} seconds?`,
       aaravImg: 'guide-chandan-wow.svg',
-      aaravSay: '637 tests, zero flakes! 🤩',
+      aaravSay: `${FACTS.tests.total} tests, zero flakes! 🤩`,
       svgIcon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="6" y="10" width="36" height="28" rx="4" stroke="currentColor" stroke-width="2"/>
         <path d="M14 22l4 4 8-8" stroke="#046A38" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -595,14 +625,14 @@ export class App implements OnInit, AfterViewInit {
     {
       tag:   'ORCHESTRATED',
       link:  '',
-      stat:  '18+',
-      title: 'AI agents in production-ready systems.',
-      sub:   'LangGraph graphs where expert agents run in parallel, and a person approves the results before they go out.',
-      askQuestion: 'How does Chandan coordinate 16 AI agents without conflicts?',
+      stat:  `${FACTS.agents.production}+`,
+      title: 'AI agents live.',
+      sub:   'Parallel agents, human approval.',
+      askQuestion: `How does Chandan coordinate ${FACTS.agents.inGraph} AI agents without conflicts?`,
       aaravImg: 'guide-chandan.svg',
-      aaravSay: '16 agents, zero conflicts! 🤖',
+      aaravSay: `${FACTS.agents.inGraph} agents, zero conflicts! 🤖`,
       svgIcon: `<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="24" cy="10" r="5" stroke="#26890D" stroke-width="2"/>
+        <circle cx="24" cy="10" r="5" stroke="#1F7A0B" stroke-width="2"/>
         <circle cx="10" cy="34" r="5" stroke="#0D8390" stroke-width="2"/>
         <circle cx="38" cy="34" r="5" stroke="#046A38" stroke-width="2"/>
         <circle cx="24" cy="34" r="5" stroke="#ED8B00" stroke-width="2"/>
@@ -629,6 +659,46 @@ export class App implements OnInit, AfterViewInit {
   // ── Open Source: merged PRs into major libraries. Append a new entry per merge; the
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
+    {
+      repo: 'py-pdf/pypdf',
+      logo: 'pypdf-logo.svg',
+      org: 'py-pdf',
+      stars: '10.3k★',
+      title: 'ROB: Read a null /Rotate as no rotation',
+      desc: 'A page with /Rotate set to null made the page rotation raise an error. A null value now counts as a missing key, so the page is not rotated. Merged by the pypdf maintainers.',
+      pr: 'https://github.com/py-pdf/pypdf/pull/4564',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Read rgb() and hsl() colors in the CSS Color 4 syntax',
+      desc: 'Colors written with spaces and a slash, such as rgb(0 128 255 / 50%), were not read. They now work like the comma form. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/599',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Do not draw a rect, circle or ellipse with a negative size',
+      desc: 'A shape with a negative width, height or radius was drawn. It is now left out, as SVG says. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/600',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'BrianPugh/cyclopts',
+      logo: 'cyclopts-logo.png',
+      org: 'BrianPugh',
+      stars: '1.3k★',
+      title: 'fix: parse a time of day into datetime.time',
+      desc: 'A datetime.time option could not be given a value. It now uses time.fromisoformat like date and datetime. Merged by BrianPugh.',
+      pr: 'https://github.com/BrianPugh/cyclopts/pull/1108',
+      merged: 'Dec 2026',
+    },
     {
       repo: 'BrianPugh/cyclopts',
       logo: 'cyclopts-logo.png',
@@ -1551,7 +1621,7 @@ export class App implements OnInit, AfterViewInit {
     },
     {
       repo: 'py-pdf/pypdf',
-      logo: 'pypdf-logo.png',
+      logo: 'pypdf-logo.svg',
       org: 'py-pdf',
       stars: '10.3k★',
       title: 'BUG: Ignore a missing or null normal appearance when collecting fonts',
@@ -1561,7 +1631,7 @@ export class App implements OnInit, AfterViewInit {
     },
     {
       repo: 'py-pdf/pypdf',
-      logo: 'pypdf-logo.png',
+      logo: 'pypdf-logo.svg',
       org: 'py-pdf',
       stars: '10.3k★',
       title: 'ROB: Read an ICC profile without /N with the known number of components',
@@ -4925,10 +4995,10 @@ export class App implements OnInit, AfterViewInit {
 
   /** Short hover lines for the projects; anything else falls back to its subtitle. */
   private readonly GRAPH_PROJECT_DETAIL: Record<string, string> = {
-    '01': 'Live · 16 agents · 415 tests · 23 languages',
+    '01': `Live · ${FACTS.agents.inGraph} agents · ${FACTS.tests.aura} tests · ${FACTS.languages.aura} languages`,
     '08': 'Live · 7 agents · multi-tenant · 34 tests',
     '09': 'Live · on-CPU vision · 3 languages · 211 tests',
-    '02': 'Hybrid RAG + multi-agent · G1–G5 guardrails · 222 tests',
+    '02': `Hybrid RAG + multi-agent · G1–G5 guardrails · ${FACTS.tests.bench} tests`,
   };
 
   /**
@@ -4973,7 +5043,7 @@ export class App implements OnInit, AfterViewInit {
       nodes.push({
         id, label: this.GRAPH_LIBRARY_NAMES[name] ?? name, kind: 'oss',
         detail: `${count} PR${count === 1 ? '' : 's'} merged by its maintainers`,
-        url: `https://github.com/${repo}/pulls?q=is%3Apr+author%3ARavSinghChandan+is%3Amerged`,
+        url: `https://github.com/${repo}/pulls?q=is%3Apr+author%3A${PROFILE.links.githubHandle}+is%3Amerged`,
       });
       edges.push([id, 'python'], [id, 'step-3']);                        // open source here is testing and hardening Python libraries
     }
@@ -5014,11 +5084,11 @@ export class App implements OnInit, AfterViewInit {
   // what I did, one number that backs it. Every figure is a claim the portfolio already
   // makes elsewhere (proof-viz, skills, the design blueprint).
   readonly deployCards: { n: string; name: string; scene: string; color: string; title: string; is: string; did: string; from?: number; to: number; unit: string }[] = [
-    { n: '01', name: 'Discover',  scene: 'discover',  color: '#86BC25', title: 'Understand the Real Problem',  is: 'Find the real problem',      did: 'Built for farmers',    to: 13,      unit: 'Indian languages' },
-    { n: '02', name: 'Architect', scene: 'architect', color: '#86BC25', title: 'Plan the Solution',      is: 'Pick the tools and plan',    did: 'Wrote down the pros and cons', to: 15,      unit: 'design patterns written up' },
-    { n: '03', name: 'Build',     scene: 'build',     color: '#86BC25', title: 'Build the AI Solution',                     is: 'A working first version, fast',       did: 'Connected the AI agents',   to: 16,      unit: 'agents working together' },
-    { n: '04', name: 'Ship',      scene: 'ship',      color: '#86BC25', title: 'Connect, Test and Launch',         is: 'Connect, test and launch', did: 'Plugged in with SDKs',    to: 637,     unit: 'tests that run in under 4 s' },
-    { n: '05', name: 'Demo',      scene: 'demo',      color: '#86BC25', title: 'Demo and Business Results',             is: 'Show real results',       did: 'Gave live demos',   from: 78, to: 4, unit: 'seconds per answer' },
+    { n: '01', name: 'Discover',  scene: 'discover',  color: '#6EC63A', title: 'Understand',  is: 'Find the real problem',      did: 'Built for farmers',    to: 13,      unit: 'Indian languages' },
+    { n: '02', name: 'Architect', scene: 'architect', color: '#6EC63A', title: 'Plan',      is: 'Pick the tools and plan',    did: 'Wrote down the pros and cons', to: 15,      unit: 'design patterns' },
+    { n: '03', name: 'Build',     scene: 'build',     color: '#6EC63A', title: 'Build',                     is: 'A working first version, fast',       did: 'Connected the AI agents',   to: 16,      unit: 'agents' },
+    { n: '04', name: 'Ship',      scene: 'ship',      color: '#6EC63A', title: 'Launch',         is: 'Connect, test and launch', did: 'Plugged in with SDKs',    to: FACTS.tests.total,     unit: `tests, under ${FACTS.tests.seconds} s` },
+    { n: '05', name: 'Demo',      scene: 'demo',      color: '#6EC63A', title: 'Demo',             is: 'Show real results',       did: 'Gave live demos',   from: FACTS.latency.beforeSeconds, to: FACTS.latency.afterSeconds, unit: 's per answer' },
   ];
 
   // The stage cards come alive while on screen (all motion is CSS, toggled by .how-live),
@@ -5071,7 +5141,7 @@ export class App implements OnInit, AfterViewInit {
 
   /** What a finished project leaves behind (the strip under the cards). */
   readonly deliverables = [
-    { icon: 'github', title: 'GitHub Repository', sub: 'Clean code and a README',          href: 'https://github.com/RavSinghChandan', external: true },
+    { icon: 'github', title: 'GitHub Repository', sub: 'Clean code and a README',          href: PROFILE.links.github, external: true },
     { icon: 'demo',   title: 'Live Demo',         sub: 'Try the apps',         href: '#projects',   external: false },
     { icon: 'docs',   title: 'Documentation',     sub: 'How each one is built',       href: '#projects',   external: false },
     { icon: 'skills', title: 'Real-World Skills', sub: 'Building and explaining',  href: '#experience', external: false },
@@ -5079,15 +5149,24 @@ export class App implements OnInit, AfterViewInit {
   ];
 
   readonly live = inject(LiveStatus);
+
+  // ── Profile: one source of truth (profile.json). Counts follow openSource; copy follows the JSON. ──
+  readonly profile = PROFILE;
+  readonly pf = makeProfile(this.openSource);
+  readonly education = PROFILE.education;
+  readonly academicStatus = PROFILE.education.graduate.status;
+  readonly proofStats = this.proofStatsRaw.map(c => ({
+    ...c, stat: this.pf.t(c.stat), title: this.pf.t(c.title), sub: this.pf.t(c.sub), aaravSay: this.pf.t(c.aaravSay),
+  }));
   readonly prTrack = ['opened', 'review', 'CI', 'merged'];
 
   /** Built for Forward Deployed Work: each card acts out its skill. */
   private readonly fdeSteps: Record<string, { labels: string[]; caption: string; live: boolean }> = {
-    'Discover & Scope': { labels: ['problem', 'constraint', 'decision', 'result'], caption: 'each main project is written up this way', live: false },
-    'Full-Stack Delivery': { labels: ['UI', 'API', 'DB', 'API', 'UI'], caption: 'Angular / React → FastAPI / Spring → Postgres, and back', live: false },
-    'Enterprise Integration': { labels: ['Spring', 'Kafka', 'consumer', 'Postgres'], caption: 'works with the logins, APIs and data a company already has', live: false },
-    'Production Engineering': { labels: ['build', 'test', 'docker', 'deploy', 'health'], caption: 'the last stage is real', live: true },
-    'Communication & Ownership': { labels: ['brief', 'demo', 'handover'], caption: 'docs, demos and a team that can run it', live: false },
+    'Discover & Scope': { labels: ['problem', 'constraint', 'decision', 'result'], caption: 'problem → result', live: false },
+    'Full-Stack Delivery': { labels: ['UI', 'API', 'DB', 'API', 'UI'], caption: 'UI to database', live: false },
+    'Enterprise Integration': { labels: ['Spring', 'Kafka', 'consumer', 'Postgres'], caption: 'fits existing systems', live: false },
+    'Production Engineering': { labels: ['build', 'test', 'docker', 'deploy', 'health'], caption: 'live', live: true },
+    'Communication & Ownership': { labels: ['brief', 'demo', 'handover'], caption: 'docs and demos', live: false },
   };
   fdeViz(title: string) { return this.fdeSteps[title] ?? null; }
 
@@ -5114,7 +5193,7 @@ export class App implements OnInit, AfterViewInit {
       labels: ['Problem framing','System design','Trade-off analysis','Build vs buy','Risk mapping'] },
     { title: 'Agentic AI Engineering', color: 'purple', items: ['python','pytorch','fastapi'],
       what: 'AI agents that plan, use tools and recover from mistakes. Not just chat.',
-      evidence: '18+ agents in production-ready systems, with 16 working together in one LangGraph graph, plus hybrid RAG with HyDE, CRAG and reranking.',
+      evidence: `${FACTS.agents.production}+ agents in production-ready systems, with ${FACTS.agents.inGraph} working together in one LangGraph graph, plus hybrid RAG with HyDE, CRAG and reranking.`,
       labels: ['LangGraph','LangChain','Multi-agent','Tool calling','RAG','AI evaluation','Prompt engineering'] },
     { title: 'Full-Stack Delivery', color: 'blue', items: ['angular','react','typescript','fastapi'],
       what: 'From the server to the screen: something a real person can open and use.',
@@ -5122,11 +5201,11 @@ export class App implements OnInit, AfterViewInit {
       labels: ['Angular','React','TypeScript','FastAPI','Spring Boot','SSE','WebSockets'] },
     { title: 'Enterprise Integration', color: 'green', items: ['java','spring','kafka','postgres'],
       what: 'Fit into the systems a customer already runs, instead of asking them to change.',
-      evidence: 'One agent engine runs inside 4 apps through SDKs and YAML. Multi-tenant JWT sign-in with 3 roles. Kafka pipelines for Bank of America. The LLM provider changes with one config line.',
+      evidence: `One agent engine runs inside ${FACTS.apps} apps through SDKs and YAML. Multi-tenant JWT sign-in with 3 roles. Kafka pipelines for Bank of America. The LLM provider changes with one config line.`,
       labels: ['REST APIs','SDKs','JWT / RBAC','Multi-tenant','Kafka','Event-driven','LLM abstraction'] },
     { title: 'Production Engineering', color: 'amber', items: ['docker','kubernetes','aws','githubactions'],
       what: 'Fast, low-cost, easy to monitor and hard to break when real users arrive.',
-      evidence: '637 tests that run in under 4 s. Wait time cut from 78 s to 4 s. $0.000137 per analysis. Circuit breakers and two-level semantic caching.',
+      evidence: `${FACTS.tests.total} tests that run in under ${FACTS.tests.seconds} s. Wait time cut from ${FACTS.latency.beforeSeconds} s to ${FACTS.latency.afterSeconds} s. $${FACTS.costPerAnalysis} per analysis. Circuit breakers and two-level semantic caching.`,
       labels: ['Testing','Caching','Circuit breakers','Observability','Cost control','Docker','Kubernetes','AWS','CI/CD'] },
     { title: 'AI Security', color: 'red', items: ['regex','linux','python'],
       what: 'AI agents that a security team will approve.',
@@ -5134,27 +5213,31 @@ export class App implements OnInit, AfterViewInit {
       labels: ['Prompt-injection defense','PII protection','Output validation','Secure tool use','Threat modeling'] },
     { title: 'Communication & Ownership', color: 'cyan', items: ['github','md','linkedin'],
       what: 'Explain the system to engineers, leaders and reviewers, and own the result.',
-      evidence: '352 PRs merged after review by other projects\' maintainers. I teach AI on YouTube (AI with Rav) and wrote the AI System Design Blueprint, which explains 15 production patterns.',
+      evidence: this.pf.t('{{claimPRs}} PRs merged after review by other projects\' maintainers. I teach AI on YouTube (AI with Rav) and wrote the AI System Design Blueprint, which explains 15 production patterns.'),
       labels: ['Technical writing','Demos','Stakeholder updates','Code review','Teaching'] },
   ];
+  /** The skill cards on the page: the four that set me apart. The stack strip and the five steps cover the rest. */
+  readonly skillsShown = this.skills.filter(k => ['Agentic AI Engineering', 'AI Security', 'Enterprise Integration', 'Production Engineering'].includes(k.title));
+
 
   experience = [
     {
-      company: 'Deloitte USI',
-      role: 'Software Engineer II · Agentic AI & AI Security',
-      location: 'Bengaluru, India',
-      period: 'Sep 2026 – Present',
+      company: PROFILE.role.employer,
+      logo: PROFILE.logos.deloitte,
+      role: `${PROFILE.role.title} · ${PROFILE.role.focus}`,
+      location: PROFILE.role.location,
+      period: `${PROFILE.role.since} – Present`,
       color: 'purple',
       isPresent: true,
       points: [
-        'I build AI agents for engineering and security teams on an enterprise agent platform.',
-        'My work covers automation, safe use of AI, connecting apps and making agents reliable for large companies.',
-        'I use Java, Python, APIs and distributed-systems design to build production software.',
+        'AI agents for engineering and security teams.',
+        'Enterprise agent platform, built to be safe.',
       ],
       companyBadge: '',
     },
     {
       company: 'Infosys — Bank of America',
+      logo: PROFILE.logos.infosys,
       companyLogo: 'https://skillicons.dev/icons?i=azure',
       logoAlt: 'Infosys',
       role: 'Senior Software Engineer',
@@ -5163,54 +5246,50 @@ export class App implements OnInit, AfterViewInit {
       color: 'cyan',
       isPresent: false,
       points: [
-        'Designed backend systems that use LLMs to automate banking workflows.',
-        'Built AI-powered microservices with an event-driven design and real-time data pipelines.',
-        'Built Kafka data pipelines that keep AI processing running and let decisions flow automatically.',
-        'Made the system 40% more efficient by improving how the AI microservices work together.',
-        'Led the work to connect LLM APIs to Spring Boot services, so documents could be processed with AI.',
+        'LLM automation for banking workflows.',
+        'Kafka microservices, 40% more efficient.',
       ],
       companyBadge: 'https://img.shields.io/badge/Infosys-007CC3?style=flat-square&logo=infosys&logoColor=white',
     },
     {
       company: 'Nexsys — Accelya',
+      logo: PROFILE.logos.nexsys,
       role: 'Software Engineer',
       location: 'Mumbai, India',
       period: 'Dec 2023 – Oct 2025',
       color: 'green',
       isPresent: false,
       points: [
-        'Built airline industry systems that handle more than 500,000 transactions a day.',
-        'Built asynchronous pipelines that process data in real time, at scale.',
-        'Designed and delivered REST microservices with Spring Boot and JPA/Hibernate.',
-        'Helped automate CI/CD and Docker-based deployments.',
+        'Airline systems, 500K+ transactions a day.',
+        'Real-time pipelines and REST services.',
       ],
       companyBadge: 'https://img.shields.io/badge/Accelya-1a1a2e?style=flat-square&logoColor=white',
     },
     {
       company: 'Texala',
+      logo: PROFILE.logos.texala,
       role: 'Software Engineer',
       location: 'Pune, India',
       period: 'May 2023 – Dec 2023',
       color: 'amber',
       isPresent: false,
       points: [
-        'Built production microservices with Java and Spring Boot.',
-        'Maintained and sped up backend systems that handle many API requests at once.',
+        'Java and Spring Boot microservices.',
+        'Faster backends under heavy API load.',
       ],
       companyBadge: 'https://img.shields.io/badge/Texala-10b981?style=flat-square&logoColor=white',
     },
     {
       company: 'Flyboard Ventures',
+      logo: PROFILE.logos.flyboard,
       role: 'Software Engineer',
       location: 'Chandigarh, India',
       period: 'Aug 2022 – May 2023',
       color: 'amber',
       isPresent: false,
       points: [
-        'Built an e-commerce mobile app with secure online payments.',
-        'Built a web app for a healthcare startup, with patient records and live chat with doctors.',
-        'Created an e-learning platform with an AI chatbot (ML/NLP) that helps students.',
-        'Built scalable APIs that serve thousands of users at the same time.',
+        'E-commerce, healthcare and e-learning apps.',
+        'APIs serving thousands of users.',
       ],
       companyBadge: 'https://img.shields.io/badge/Flyboard-f59e0b?style=flat-square&logoColor=white',
     },
@@ -5309,20 +5388,21 @@ export class App implements OnInit, AfterViewInit {
   // ── Welcome card (Step 0): who I am in one line, and what each of the seven steps has to show.
   //    The PR and library counts follow openSource, so they update with every merge. ──
   readonly introFacts = [
-    `${this.openSource.length} PRs merged`,
-    `${new Set(this.openSource.map(o => o.repo)).size} libraries`,
-    '3 AI apps live',
-    '4+ yrs',
+    `${this.pf.ctx['claimPRs']} PRs merged`,
+    `${this.pf.ctx['claimLibs']} libraries`,
+    `${this.pf.ctx['liveProducts']} AI apps live`,
+    `${this.pf.ctx['yearsPlus']} yrs`,
+    `${PROFILE.education.graduate.institutionShort} ${PROFILE.education.graduate.degreeShort}`,
   ];
   /** What each step has achieved, bottom flag first; the flags rise up that step's pole. */
   readonly stepWins: string[][] = [
-    ['3 live'],
-    [`${this.openSource.length} PRs merged`],
-    ['4+ years'],
-    ['AI Security team'],
-    [`${this.openSource.length} PRs merged`, `in ${new Set(this.openSource.map(o => o.repo)).size} repos`],
+    [`${this.pf.ctx['liveProducts']} live`],
+    [`${this.pf.ctx['claimPRs']} PRs merged`],
+    [`${this.pf.ctx['yearsPlus']} years`],
+    ['AI Security team', `${PROFILE.education.graduate.institutionShort} ${PROFILE.education.graduate.degreeShort}`],
+    [`${this.pf.ctx['claimPRs']} PRs merged`, `in ${this.pf.ctx['claimLibs']} repos`],
     ['Banks', 'Airlines', 'Now AI'],
-    ['ravchandan15@gmail.com', '+91 62909 09518'],
+    [PROFILE.person.email, PROFILE.person.phone],
   ];
 
   readonly guideBanners = [
@@ -5331,7 +5411,7 @@ export class App implements OnInit, AfterViewInit {
       img: 'guide-chandan-happy.svg',
       dir: 'left',
       quote: "Right person! 👋 An engineer who takes AI past the demo.",
-      sub:   "4+ years · 637 tests · Zero shortcuts",
+      sub:   `${this.pf.ctx['yearsPlus']} years · ${FACTS.tests.total} tests · Zero shortcuts`,
     },
     {
       id: 'gb-skills',
@@ -5344,7 +5424,7 @@ export class App implements OnInit, AfterViewInit {
       id: 'gb-p01',
       img: 'guide-chandan-wow.svg',
       dir: 'left',
-      quote: "16 AI agents, 23 languages, 415 tests. Real engineering. 🔮",
+      quote: `${FACTS.agents.inGraph} AI agents, ${FACTS.languages.aura} languages, ${FACTS.tests.aura} tests. Real engineering. 🔮`,
       sub:   "Project 01 · Aura with Rav",
     },
     {
@@ -5434,7 +5514,7 @@ export class App implements OnInit, AfterViewInit {
         label: '📋 Step 3 — Birth Profile Form',
         caption: 'After sign-in, the AI form opens. You enter your name, date of birth, place of birth and a question. Five reading modules use these details.',
         guide: 'guide-chandan-thinking.svg',
-        speech: 'Hmm... now let me fill in my birth details. This powers ALL 16 agents! 🔮',
+        speech: `Hmm... now let me fill in my birth details. This powers ALL ${FACTS.agents.inGraph} agents! 🔮`,
       },
       {
         img: 'aura-step4-form-filled.png',
@@ -5520,7 +5600,7 @@ export class App implements OnInit, AfterViewInit {
         label: '📊 Step 8 — Production Metrics',
         caption: 'Live production numbers: how long requests take, how often the cache helps (exact matches in under 1 ms, plus similar-meaning matches), how often each guardrail fires, the circuit breaker state, and how fast the first word streams back.',
         guide: 'guide-chandan-wow.svg',
-        speech: '222 tests, seconds not minutes, zero shortcuts — and now you can see it all live in production metrics! 🚀',
+        speech: `${FACTS.tests.bench} tests, seconds not minutes, zero shortcuts — and now you can see it all live in production metrics! 🚀`,
       },
     ],
     '03': [
@@ -5673,7 +5753,7 @@ export class App implements OnInit, AfterViewInit {
       {
         img: 'ua-step3-first-response.png',
         label: '🤖 Step 3 — First AI Response',
-        caption: 'The agent knows all 4 platforms well: AstroIntel (16 agents, G1–G5 guardrails), Bench (hybrid RAG, 222 tests), RunbookAI (SQL, no RAG) and Agentic Growth OS (auto-learning). One configured agent covers them all.',
+        caption: `The agent knows all 4 platforms well: AstroIntel (${FACTS.agents.inGraph} agents, G1–G5 guardrails), Bench (hybrid RAG, ${FACTS.tests.bench} tests), RunbookAI (SQL, no RAG) and Agentic Growth OS (auto-learning). One configured agent covers them all.`,
         guide: 'guide-chandan-wow.svg',
         speech: 'WOW — the agent knows ALL 4 of my platforms! AstroIntel, Bench, RunbookAI, Agentic — one brain, four domains! 🤩',
       },
@@ -5730,6 +5810,13 @@ export class App implements OnInit, AfterViewInit {
   shotOpen = signal(false);
   // the screenshot shown: the contributor wall of the announcement, or the recommendation
   shotKind = signal<'wall' | 'recommendation'>('wall');
+
+  /** Slide captions stay short on screen: the first sentence, capped at 18 words. */
+  brief(text: string): string {
+    const first = text.split(/(?<=[.!?])\s/)[0];
+    const words = first.split(/\s+/);
+    return words.length > 18 ? words.slice(0, 18).join(' ') + '…' : first;
+  }
 
   openShot(kind: 'wall' | 'recommendation' = 'wall') {
     this.shotKind.set(kind);
@@ -5802,7 +5889,7 @@ export class App implements OnInit, AfterViewInit {
 
     interface Cluster { cx: number; cy: number; color: string; }
     // luminous violet→cyan spectrum, tuned for additive glow on dark bg
-    const CLUSTER_COLORS = ['#26890D', '#0D8390', '#6366f1', '#2dd4bf', '#a855f7', '#3b82f6'];
+    const CLUSTER_COLORS = ['#1F7A0B', '#0D8390', '#6366f1', '#2dd4bf', '#a855f7', '#3b82f6'];
 
     let W = 0, H = 0;
     let clusters: Cluster[] = [];
@@ -6049,6 +6136,8 @@ export class App implements OnInit, AfterViewInit {
       let saved: string | null = null;
       try { saved = localStorage.getItem('ck-theme'); } catch { /* storage blocked */ }
       this.applyTheme(saved === 'light' ? 'light' : 'dark');
+      this.tickClock();
+      setInterval(() => this.tickClock(), 20000);
     }
   }
 
@@ -6095,11 +6184,11 @@ export class App implements OnInit, AfterViewInit {
       const statsObs = new IntersectionObserver(entries => {
         if (entries[0].isIntersecting && !this.statsAnimated) {
           this.statsAnimated = true;
-          this.animateCount(this.statOss,      this.openSource.length, 1200);
-          this.animateCount(this.statTests,    637, 1400);
-          this.animateCount(this.statAgents,    18,  900);
+          this.animateCount(this.statOss,      CLAIMS.mergedPRs, 1200);
+          this.animateCount(this.statTests,    FACTS.tests.total, 1400);
+          this.animateCount(this.statAgents,    FACTS.agents.production,  900);
           this.animateCount(this.statProjects, this.projects.length, 600);
-          this.animateCount(this.statYears,       4,  600);
+          this.animateCount(this.statYears,       parseInt(PROFILE.role.yearsExperience, 10),  600);
         }
       }, { threshold: 0.5 });
       statsObs.observe(heroEl);
@@ -6169,6 +6258,25 @@ export class App implements OnInit, AfterViewInit {
 
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Footer: live local time, copy-email, and the links (all from profile.json / the page's own sections) ──
+  readonly year = new Date().getFullYear();
+  readonly istTime = signal('');
+  readonly emailCopied = signal(false);
+  readonly footerNav = [
+    { id: 'projects', label: 'Projects' }, { id: 'by-numbers', label: 'Proof' }, { id: 'experience', label: 'Experience' },
+    { id: 'skills', label: 'How I Work' }, { id: 'opensource', label: 'Open Source' }, { id: 'story', label: 'Story' }, { id: 'contact', label: 'Contact' },
+  ];
+  private tickClock() {
+    this.istTime.set(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' }).format(new Date()));
+  }
+  async copyEmail() {
+    const email = PROFILE.person.email;
+    try { await navigator.clipboard.writeText(email); }
+    catch { window.location.href = 'mailto:' + email; return; }
+    this.emailCopied.set(true);
+    setTimeout(() => this.emailCopied.set(false), 1800);
   }
 
   private startTyping() {
@@ -6331,8 +6439,8 @@ export class App implements OnInit, AfterViewInit {
 <div style="font-weight:800;color:var(--cb-text);font-size:0.9rem;margin-bottom:0.35rem">Session limit reached</div>
 <div style="color:var(--cb-text2);font-size:0.78rem;margin-bottom:0.8rem">You've used all <strong style="color:var(--cb-head-color)">10 free questions</strong> this session.</div>
 <div style="color:var(--cb-text2);font-size:0.78rem;margin-bottom:0.9rem">Want to know more? Reach Chandan directly:</div>
-<a href="mailto:ravchandan15@gmail.com" style="display:inline-block;margin:0.2rem;padding:0.3rem 0.9rem;border-radius:6px;background:var(--cb-btn-bg);color:var(--cb-btn-color);font-size:0.75rem;font-weight:700;text-decoration:none;border:1px solid var(--cb-btn-border)">📧 Email Chandan</a>
-<a href="https://www.linkedin.com/in/rav-chandan-kumar-singh-767374315/" target="_blank" style="display:inline-block;margin:0.2rem;padding:0.3rem 0.9rem;border-radius:6px;background:var(--cb-btn-bg);color:var(--cb-btn-color);font-size:0.75rem;font-weight:700;text-decoration:none;border:1px solid var(--cb-btn-border)">💼 LinkedIn</a>
+<a href="mailto:${PROFILE.person.email}" style="display:inline-block;margin:0.2rem;padding:0.3rem 0.9rem;border-radius:6px;background:var(--cb-btn-bg);color:var(--cb-btn-color);font-size:0.75rem;font-weight:700;text-decoration:none;border:1px solid var(--cb-btn-border)">📧 Email Chandan</a>
+<a href="${PROFILE.links.linkedin}" target="_blank" style="display:inline-block;margin:0.2rem;padding:0.3rem 0.9rem;border-radius:6px;background:var(--cb-btn-bg);color:var(--cb-btn-color);font-size:0.75rem;font-weight:700;text-decoration:none;border:1px solid var(--cb-btn-border)">💼 LinkedIn</a>
 </div>`;
       // Safe: limitHtml is a hardcoded template — q is only displayed as plain text in user bubble
       this.cbMessages.update(m => [...m, { role: 'user', html: q }, { role: 'bot', html: limitHtml, safeHtml: this.sanitizer.bypassSecurityTrustHtml(limitHtml) }]);
@@ -6411,7 +6519,7 @@ export class App implements OnInit, AfterViewInit {
   private readonly G_COLORS: Record<GraphNode['kind'], string> = {
     system: '#00ABAB',  // teal       — things I built
     tech:   '#62B5E5',  // light blue — technologies
-    oss:    '#86BC25',  // green      — merged open source
+    oss:    '#6EC63A',  // green      — merged open source
     work:   '#FFB81C',  // gold       — experience
     practice: '#C4D600', // lime      — how I work
   };
@@ -6420,7 +6528,7 @@ export class App implements OnInit, AfterViewInit {
   //  with the open-source vertices split by the library they landed in so a
   //  glance shows the spread rather than one wall of green.
   private readonly OSS_COLORS: Record<string, string> = {
-    pypdf:    '#86BC25',  // Deloitte green
+    pypdf:    '#6EC63A',  // Deloitte green
     joblib:   '#fb7185',  // rose
     'sentence-transformers': '#f472b6', // pink
     nltk:     '#E3E48D',  // pale lime
@@ -6449,10 +6557,10 @@ export class App implements OnInit, AfterViewInit {
   /** Colour for a node: open-source vertices are keyed by library. */
   // Deeper versions of the same hues, readable on the light theme's white stage.
   private readonly G_COLORS_LIGHT: Record<GraphNode['kind'], string> = {
-    system: '#0D8390', tech: '#007CB0', oss: '#26890D', work: '#C26E00', practice: '#6B7A00',
+    system: '#0D8390', tech: '#007CB0', oss: '#1F7A0B', work: '#C26E00', practice: '#6B7A00',
   };
   private readonly OSS_COLORS_LIGHT: Record<string, string> = {
-    pypdf: '#26890D', joblib: '#E11D48', 'sentence-transformers': '#DB2777', nltk: '#A16207', authlib: '#0369A1', fonttools: '#3B5BDB', fpdf2: '#DC2626', Pillow: '#EA580C', 'pydantic-extra-types': '#BE185D', txtai: '#059669', kornia: '#2563EB', tox: '#8A8A2E', trafilatura: '#B45309', mistune: '#C026D3', 'docling-core': '#4F46E5', doctr: '#0891B2', 'python-email-validator': '#0F766E', pikepdf: '#4D7C0F', ezdxf: '#0284C7', pdfannots: '#7C3AED', svglib: '#9A6B3F', 'python-markdown2': '#475569', marko: '#0E7490', PyMuPDF: '#B45309',
+    pypdf: '#1F7A0B', joblib: '#E11D48', 'sentence-transformers': '#DB2777', nltk: '#A16207', authlib: '#0369A1', fonttools: '#3B5BDB', fpdf2: '#DC2626', Pillow: '#C2410C', 'pydantic-extra-types': '#BE185D', txtai: '#059669', kornia: '#2563EB', tox: '#8A8A2E', trafilatura: '#B45309', mistune: '#C026D3', 'docling-core': '#4F46E5', doctr: '#0891B2', 'python-email-validator': '#0F766E', pikepdf: '#4D7C0F', ezdxf: '#0284C7', pdfannots: '#7C3AED', svglib: '#9A6B3F', 'python-markdown2': '#475569', marko: '#0E7490', PyMuPDF: '#B45309',
   };
 
   /** libColor bound for child components (the merged-PR squares and month bars). */
@@ -6461,7 +6569,7 @@ export class App implements OnInit, AfterViewInit {
   /** Library colour for the open-source chips and cards: the graph's hue, so pypdf and fpdf2 never look alike. */
   libColor(repo: string): string {
     const name = repo.split('/')[1];
-    return (this.theme() === 'light' ? this.OSS_COLORS_LIGHT : this.OSS_COLORS)[name] ?? REPO_COLOR[repo] ?? '#86BC25';
+    return (this.theme() === 'light' ? this.OSS_COLORS_LIGHT : this.OSS_COLORS)[name] ?? REPO_COLOR[repo] ?? '#6EC63A';
   }
 
   private nodeColor(n: GraphNode): string {
@@ -6769,11 +6877,11 @@ export class App implements OnInit, AfterViewInit {
       const a = 0.14 + depth * 0.62;
       const grad = ctx.createLinearGradient(A.x, A.y, B.x, B.y);
       if (light) {
-        grad.addColorStop(0, `rgba(38,137,13,${a})`);
+        grad.addColorStop(0, `rgba(31, 122, 11,${a})`);
         grad.addColorStop(0.5, `rgba(13,131,144,${Math.min(1, a * 1.15)})`);
         grad.addColorStop(1, `rgba(0,124,176,${a})`);
       } else {
-        grad.addColorStop(0, `rgba(134,188,37,${a})`);         // Deloitte green
+        grad.addColorStop(0, `rgba(110, 198, 58,${a})`);         // Deloitte green
         grad.addColorStop(0.5, `rgba(0,171,171,${a * 1.15})`);  // teal
         grad.addColorStop(1, `rgba(98,181,229,${a})`);         // light blue
       }
@@ -6784,7 +6892,7 @@ export class App implements OnInit, AfterViewInit {
       ctx.lineWidth = 0.7 + depth * 2.0;
       // front-facing bonds get a soft bloom so the cage reads as lit glass
       if (depth > 0.62) {
-        ctx.shadowColor = light ? `rgba(38,137,13,${(depth - 0.62) * 0.35})` : `rgba(134,188,37,${(depth - 0.62) * 0.9})`;
+        ctx.shadowColor = light ? `rgba(31, 122, 11,${(depth - 0.62) * 0.35})` : `rgba(110, 198, 58,${(depth - 0.62) * 0.9})`;
         ctx.shadowBlur = 7;
       }
       ctx.stroke();
@@ -6801,7 +6909,7 @@ export class App implements OnInit, AfterViewInit {
       ctx.arc(p.x, p.y, (1.8 + depth * 2.4) * (1 + tw * 0.5), 0, Math.PI * 2);
       ctx.fillStyle = light ? `rgba(83,86,90,${0.18 + depth * 0.5 + tw * 0.3})` : `rgba(186,209,232,${0.22 + depth * 0.62 + tw * 0.3})`;
       ctx.fill();
-      if (tw > 0.05) this.glint(ctx, p.x, p.y, (5 + depth * 5) * tw, light ? '#26890D' : '#ffffff', tw * (0.35 + depth * 0.65));
+      if (tw > 0.05) this.glint(ctx, p.x, p.y, (5 + depth * 5) * tw, light ? '#1F7A0B' : '#ffffff', tw * (0.35 + depth * 0.65));
     }
 
     // 3. relationship chords between real nodes, drawn across the sphere
@@ -6819,7 +6927,7 @@ export class App implements OnInit, AfterViewInit {
       const mx = (A.x + B.x) / 2 - cx, my = (A.y + B.y) / 2 - cy;
       const bow = 1.18;
       ctx.quadraticCurveTo(cx + mx * bow, cy + my * bow, B.x, B.y);
-      ctx.strokeStyle = lit ? (light ? 'rgba(38,137,13,0.9)' : 'rgba(166,216,110,0.9)') : (light ? 'rgba(83,86,90,0.14)' : 'rgba(148,163,184,0.16)');
+      ctx.strokeStyle = lit ? (light ? 'rgba(31, 122, 11,0.9)' : 'rgba(154, 219, 107,0.9)') : (light ? 'rgba(83,86,90,0.14)' : 'rgba(148,163,184,0.16)');
       ctx.lineWidth = lit ? 2 : 0.7;
       ctx.stroke();
     }
