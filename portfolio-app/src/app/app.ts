@@ -660,6 +660,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Use href instead of xlink:href when an element has both',
+      desc: 'When an element had both href and xlink:href, the old xlink:href won. The plain href now wins, as in browsers. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/601',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'py-pdf/pypdf',
       logo: 'pypdf-logo.svg',
       org: 'py-pdf',
