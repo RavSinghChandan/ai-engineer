@@ -630,6 +630,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'google/sentencepiece',
+      logo: 'sentencepiece-logo.png',
+      org: 'google',
+      stars: '12.2k★',
+      title: 'fix(python): accept bytes-like serialized protos',
+      desc: 'Loading a model or a proto from a bytes-like object such as a bytearray or a memoryview failed. They are now accepted like bytes. Merged by google.',
+      pr: 'https://github.com/google/sentencepiece/pull/1394',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'dgilland/pydash',
       logo: 'pydash-logo.svg',
       org: 'dgilland',
