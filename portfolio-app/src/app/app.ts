@@ -630,6 +630,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'BrianPugh/cyclopts',
+      logo: 'cyclopts-logo.png',
+      org: 'BrianPugh',
+      stars: '1.3k★',
+      title: 'fix: treat only negated Flag members as an explicit empty value',
+      desc: 'Giving only negated members of a Flag option, such as --perms.no-read, crashed or kept the default. It now means an empty flag value. Merged by BrianPugh.',
+      pr: 'https://github.com/BrianPugh/cyclopts/pull/1107',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'Salamek/cron-descriptor',
+      logo: 'cron-descriptor-logo.svg',
+      org: 'Salamek',
+      stars: '187★',
+      title: 'fix: reject a step of 0 in the validator',
+      desc: 'The validator accepted a step of 0 such as */0, which has no meaning. A step must now be at least 1 in every field. Merged by Salamek.',
+      pr: 'https://github.com/Salamek/cron-descriptor/pull/137',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'google/sentencepiece',
       logo: 'sentencepiece-logo.png',
       org: 'google',
