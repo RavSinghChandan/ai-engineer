@@ -660,6 +660,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Skip a style rule with an invalid selector instead of failing the conversion',
+      desc: 'One style rule with an invalid selector, such as an undefined namespace prefix, failed the whole file. The rule is now skipped with a warning and the other rules still apply. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/606',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '373★',
+      title: 'Draw a polygon or polyline up to a value of points that is not a number',
+      desc: 'A value in points that is not a number failed the whole file. The points are now used up to that value, with a warning. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/607',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'BrianPugh/cyclopts',
       logo: 'cyclopts-logo.png',
       org: 'BrianPugh',
