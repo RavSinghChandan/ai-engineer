@@ -660,6 +660,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'BrianPugh/cyclopts',
+      logo: 'cyclopts-logo.png',
+      org: 'BrianPugh',
+      stars: '1.3k★',
+      title: 'fix: treat typing.LiteralString as str',
+      desc: 'A parameter annotated typing.LiteralString could not be given a value and failed with "Cannot instantiate". It is now read as a str, also inside list, Optional and Annotated. Merged by BrianPugh.',
+      pr: 'https://github.com/BrianPugh/cyclopts/pull/1112',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'mindee/doctr',
       logo: 'doctr-logo.png',
       org: 'mindee',
