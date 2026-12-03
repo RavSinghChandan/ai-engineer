@@ -660,6 +660,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'google/sentencepiece',
+      logo: 'sentencepiece-logo.png',
+      org: 'google',
+      stars: '12.2k★',
+      title: 'fix(python): accept a tuple of texts as a batch in encode and normalize',
+      desc: 'A tuple of texts was treated as one text and failed, while the same texts in a list were encoded as a batch. A tuple is now a batch, like a list, in encode and normalize. Merged by google.',
+      pr: 'https://github.com/google/sentencepiece/pull/1399',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'mindee/doctr',
+      logo: 'doctr-logo.png',
+      org: 'mindee',
+      stars: '6.4k★',
+      title: '[io] Decode with Pillow an image that OpenCV does not read in read_img_as_numpy',
+      desc: 'Some image files that OpenCV cannot read, such as certain formats, made read_img_as_numpy fail. They are now decoded with Pillow instead. Merged by mindee.',
+      pr: 'https://github.com/mindee/doctr/pull/2240',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'deeplook/svglib',
       logo: 'svglib-logo.svg',
       org: 'deeplook',
