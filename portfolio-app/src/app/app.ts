@@ -660,6 +660,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'mindee/doctr',
+      logo: 'doctr-logo.png',
+      org: 'mindee',
+      stars: '6.4k★',
+      title: '[io] Scale a 32-bit integer or float image to 8 bits in the Pillow readers',
+      desc: 'A 32-bit integer or float image was converted to 8 bits without scaling, so it came out as a wrong, mostly white or black picture. It is now scaled to the 8-bit range like the other depths. Merged by mindee.',
+      pr: 'https://github.com/mindee/doctr/pull/2246',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'google/sentencepiece',
       logo: 'sentencepiece-logo.png',
       org: 'google',
