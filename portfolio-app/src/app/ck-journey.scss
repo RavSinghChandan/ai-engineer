@@ -2,7 +2,7 @@
    ck-journey.ts); the boards are artwork, so they keep their colours in both themes, framed by
    the theme's border and shadow tokens. */
 .ckj {
-  --ckj-ink: #fffdf6; --ckj-green: #86bc25;
+  --ckj-ink: #fffdf6; --ckj-green: #6EC63A;
   position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.4fr);
   align-items: center; gap: 0.8rem 2rem; margin: 0 auto 2.4rem; max-width: 1100px;
   padding: clamp(1rem, 2.2vw, 1.5rem) clamp(1rem, 3vw, 2.2rem) clamp(0.6rem, 1.4vw, 1rem);

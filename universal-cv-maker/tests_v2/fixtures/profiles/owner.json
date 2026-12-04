@@ -1,0 +1,131 @@
+{
+  "basics": {
+    "full_name": "Chandan Kumar",
+    "short_name": "C Kumar",
+    "email": "chandan@example.com",
+    "phone": "+1-555-0123",
+    "location": "San Francisco, CA",
+    "tagline": "AI Engineer & Open Source Contributor",
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/ravsinghchandan"
+      },
+      {
+        "label": "Portfolio",
+        "url": "https://chandankumar-engineer.vercel.app"
+      }
+    ]
+  },
+  "headline": "AI Engineer with 4+ years building production systems",
+  "summary": "Passionate about AI systems, PDFs, and open source. Maintainer of pypdf and contributor to 350+ repos.",
+  "experience": [
+    {
+      "id": "exp_fpdf2",
+      "employer": "FDF2 Project",
+      "title": "Lead Maintainer",
+      "location": "Remote",
+      "start": "2022-01",
+      "end": "Present",
+      "kind": "open-source",
+      "bullets": [
+        {
+          "id": "b1",
+          "text": "Merged 100+ PRs for PDF generation and SVG support",
+          "rewrite": false
+        },
+        {
+          "id": "b2",
+          "text": "Reduced PDF file size by 40% through optimization",
+          "rewrite": false
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "edu_iit",
+      "institution": "IIT Patna",
+      "degree": "B.Tech",
+      "field": "Electronics & Communication",
+      "start": "2016",
+      "end": "2020",
+      "status": "completed",
+      "grade": "9.1 / 10",
+      "bullets": []
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj_portfolio",
+      "name": "Portfolio Site",
+      "url": "https://chandankumar-engineer.vercel.app",
+      "subtitle": "Knowledge graph visualization of 400+ merged OSS PRs",
+      "bullets": [
+        {
+          "id": "b1",
+          "text": "Angular 20 with dynamic data visualization",
+          "rewrite": false
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "sk_languages",
+      "label": "Languages",
+      "items": [
+        {
+          "name": "Python",
+          "aliases": [
+            "python3",
+            "py"
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "aliases": [
+            "ts"
+          ]
+        },
+        {
+          "name": "Rust",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "sk_tools",
+      "label": "Tools & Frameworks",
+      "items": [
+        {
+          "name": "FastAPI",
+          "aliases": []
+        },
+        {
+          "name": "LangGraph",
+          "aliases": []
+        },
+        {
+          "name": "DeepSeek",
+          "aliases": []
+        }
+      ]
+    }
+  ],
+  "certifications": [],
+  "sections": [],
+  "settings": {
+    "section_order": [
+      "experience",
+      "projects",
+      "education",
+      "skills"
+    ],
+    "section_titles": {},
+    "section_notes": {},
+    "max_pages": 1,
+    "years_claim": 4,
+    "template": "classic"
+  }
+}

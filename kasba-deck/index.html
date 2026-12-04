@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasba Pitch Deck</title>
+<meta name="description" content="Kasba: the house-help platform every small town can run. Multi-tenant, subscription-based, India first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rozha+One&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f6efe2; --paper2: #efe4cf; --ink: #1d1a16; --ink2: #4a4238;
+  --haldi: #f2a900; --mitti: #c4512d; --neel: #23306b; --patta: #2f7d4f; --gulabi: #d9467a;
+  --line: 3px solid var(--ink); --shadow: 6px 6px 0 var(--ink);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--paper); color: var(--ink); font-family: 'Space Grotesk', system-ui, sans-serif;
+  overflow: hidden; -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: 'Archivo Black', Impact, sans-serif; font-weight: 400; margin: 0; line-height: 1.02; letter-spacing: -0.01em; }
+.hi { font-family: 'Rozha One', serif; }
+p { margin: 0; }
+
+/* deck: horizontal scroll-snap, one slide per screen */
+.deck { display: flex; height: 100vh; height: 100dvh; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+.deck::-webkit-scrollbar { display: none; }
+.slide {
+  position: relative; flex: 0 0 100vw; height: 100%; scroll-snap-align: start; overflow-y: auto;
+  padding: clamp(20px, 4vw, 56px) clamp(16px, 5vw, 72px) 96px;
+  display: flex; flex-direction: column; justify-content: center;
+  background-image: radial-gradient(rgba(29,26,22,0.07) 1px, transparent 1.3px); background-size: 18px 18px;
+}
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; }
+
+/* truck-art border: the painted stripe along the top of every slide */
+.slide::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 10px;
+  background: repeating-linear-gradient(90deg, var(--mitti) 0 34px, var(--haldi) 34px 68px, var(--patta) 68px 102px, var(--neel) 102px 136px, var(--gulabi) 136px 170px);
+}
+.tag {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: var(--line); border-radius: 999px;
+  background: #fff; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: 3px 3px 0 var(--ink);
+}
+.tag b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--haldi); font-size: 11px; }
+.title { font-size: clamp(30px, 5vw, 64px); margin: 18px 0 10px; }
+.lead { font-size: clamp(16px, 1.6vw, 20px); line-height: 1.5; color: var(--ink2); max-width: 62ch; }
+.mark { background: linear-gradient(transparent 58%, var(--haldi) 58% 92%, transparent 92%); padding: 0 4px; }
+.card { background: #fff; border: var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 20px; }
+.grid { display: grid; gap: 20px; }
+.sticker { position: absolute; transform: rotate(-6deg); padding: 8px 14px; border: var(--line); border-radius: 12px; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
+
+/* 1 cover */
+.cover { background-color: var(--haldi); }
+/* the stripe colour that matches a slide's own background becomes paper, so the stripe has no gaps */
+.cover::before { background: repeating-linear-gradient(90deg, var(--mitti) 0 34px, var(--paper) 34px 68px, var(--patta) 68px 102px, var(--neel) 102px 136px, var(--gulabi) 136px 170px); }
+.signboard {
+  display: inline-block; background: var(--neel); color: var(--paper); border: 4px solid var(--ink); border-radius: 22px;
+  padding: clamp(14px, 2.4vw, 28px) clamp(22px, 4vw, 48px); box-shadow: 10px 10px 0 var(--ink); transform: rotate(-1.5deg);
+}
+.signboard h1 { font-size: clamp(64px, 13vw, 168px); letter-spacing: 0.02em; line-height: 0.9; }
+.signboard .hi { display: block; font-size: clamp(22px, 3.2vw, 40px); color: var(--haldi); margin-top: 4px; }
+.cover-line { font-family: 'Archivo Black', sans-serif; font-size: clamp(24px, 3.6vw, 46px); line-height: 1.1; margin-top: 34px; max-width: 18ch; }
+.cover-sub { font-size: clamp(16px, 1.6vw, 20px); margin-top: 14px; max-width: 52ch; font-weight: 500; }
+.cover-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; }
+.towns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
+.towns span { background: var(--paper); border: var(--line); border-radius: 10px; padding: 8px 14px; font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
+.towns span:nth-child(3n) { background: #fff; transform: rotate(2deg); }
+.towns span:nth-child(4n) { background: var(--mitti); color: #fff; transform: rotate(-2deg); }
+.towns span.more { background: var(--ink); color: var(--haldi); }
+
+/* 2 problem */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 28px; }
+.vs .card h3 { font-size: 22px; margin-bottom: 12px; }
+.vs ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.vs li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: 16px; line-height: 1.45; }
+.vs li::before { content: '✓'; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--patta); color: #fff; font-weight: 700; font-size: 13px; }
+.vs .town li::before { content: '✕'; background: var(--mitti); }
+.metro { background: #fff; }
+.town { background: var(--paper2); }
+.notebook {
+  margin-top: 16px; padding: 14px 16px; border: 2px dashed var(--ink2); border-radius: 10px; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.6;
+  background: repeating-linear-gradient(transparent 0 23px, rgba(35,48,107,0.18) 23px 24px), #fffdf6;
+}
+
+/* 3 model */
+.compare { margin-top: 26px; border: var(--line); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background: #fff; }
+.compare-row { display: grid; grid-template-columns: 1.1fr 1.3fr 1.3fr; border-top: 2px solid var(--ink); }
+.compare-row:first-child { border-top: 0; }
+.compare-row > div { padding: 14px 18px; font-size: 16px; line-height: 1.4; }
+.compare-row > div + div { border-left: 2px solid var(--ink); }
+.compare-head > div { font-family: 'Archivo Black', sans-serif; font-size: 17px; }
+.compare-head .k { background: var(--patta); color: #fff; }
+.compare-head .p { background: var(--paper2); }
+.compare-row .lbl { font-weight: 700; background: var(--paper); }
+.compare-row .k { font-weight: 500; }
+
+/* 4 product: three phone/console mockups */
+.surfaces { display: grid; grid-template-columns: 1fr 1fr 1.35fr; gap: 22px; margin-top: 16px; align-items: start; }
+.surface h3 { font-size: 20px; margin: 14px 0 6px; }
+.surface p { font-size: 15px; line-height: 1.45; color: var(--ink2); }
+.phone { border: var(--line); border-radius: 28px; background: var(--ink); padding: 8px; box-shadow: var(--shadow); max-width: 250px; }
+.screen { background: #fffdf6; border-radius: 21px; overflow: hidden; height: 276px; display: flex; flex-direction: column; }
+.sbar { padding: 12px 14px; color: #fff; font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+.sbar small { font-weight: 500; opacity: 0.85; font-size: 11px; }
+.sbody { padding: 12px; display: grid; gap: 8px; font-size: 12.5px; }
+.chip { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-weight: 700; }
+.chip em { font-style: normal; font-weight: 500; color: var(--ink2); }
+.btn { margin-top: 4px; padding: 10px; text-align: center; border: 2px solid var(--ink); border-radius: 10px; background: var(--haldi); font-weight: 700; box-shadow: 2px 2px 0 var(--ink); }
+.console { border: var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+.console-top { display: flex; gap: 6px; align-items: center; padding: 10px 12px; background: var(--neel); color: #fff; font-weight: 700; font-size: 13px; }
+.console-top i { width: 10px; height: 10px; border-radius: 50%; background: var(--paper); opacity: 0.6; }
+.console-top span { margin-left: 8px; }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; font-size: 12px; }
+.lane { background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 8px; min-height: 196px; }
+.lane b { display: block; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.job { background: #fff; border: 2px solid var(--ink); border-radius: 8px; padding: 6px 7px; margin-bottom: 6px; line-height: 1.3; }
+.job small { display: block; color: var(--ink2); }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); }
+.kpis div { padding: 9px 12px; font-size: 11px; color: var(--ink2); }
+.kpis div + div { border-left: 2px solid var(--ink); }
+.kpis strong { display: block; font-family: 'Archivo Black', sans-serif; font-size: 18px; color: var(--ink); }
+
+/* 5 tenancy diagram */
+.tenancy { display: grid; grid-template-columns: 1fr 1.25fr; gap: 34px; align-items: center; margin-top: 18px; }
+.core { background: var(--neel); color: var(--paper); border: var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 22px; }
+.core h3 { font-size: 26px; color: var(--haldi); }
+.core p { margin: 6px 0 14px; opacity: 0.9; }
+.modules { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.modules span { background: rgba(246,239,226,0.1); border: 2px solid rgba(246,239,226,0.5); border-radius: 10px; padding: 8px 10px; font-weight: 500; font-size: 14px; }
+.tenants { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; position: relative; }
+.tenant { border: var(--line); border-radius: 16px; padding: 14px; box-shadow: 4px 4px 0 var(--ink); background: #fff; }
+.tenant .logo { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; border: 2px solid var(--ink); color: #fff; font-family: 'Archivo Black', sans-serif; font-size: 16px; margin-bottom: 8px; }
+.tenant h4 { margin: 0; font-size: 17px; }
+.tenant p { font-size: 13px; color: var(--ink2); margin-top: 3px; line-height: 1.4; }
+.tenant code { display: inline-block; margin-top: 8px; font-size: 12px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; padding: 2px 6px; }
+.rules { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.rules span { border: 2px solid var(--ink); border-radius: 999px; padding: 7px 14px; background: #fff; font-weight: 700; font-size: 14px; }
+
+/* 6 pricing */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 10px; }
+.plan h3 { font-size: 24px; }
+.price { font-family: 'Archivo Black', sans-serif; font-size: 40px; line-height: 1; }
+.price small { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500; color: var(--ink2); }
+.plan ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; line-height: 1.4; }
+.plan.pop { background: var(--haldi); transform: translateY(-10px); }
+.plan.pop .sticker { top: -18px; right: 14px; background: var(--mitti); color: #fff; font-size: 13px; }
+.fine { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 15px; color: var(--ink2); }
+.fine b { color: var(--ink); }
+
+/* 7 roadmap */
+.road { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 34px; }
+.road::before { content: ''; position: absolute; left: 4%; right: 4%; top: 25px; border-top: 4px dashed var(--ink); z-index: 0; }
+.stop { position: relative; z-index: 1; }
+.pin { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: var(--line); font-family: 'Archivo Black', sans-serif; font-size: 20px; color: #fff; box-shadow: 3px 3px 0 var(--ink); margin-bottom: 14px; }
+.stop .card { padding: 16px; }
+.stop h3 { font-size: 19px; }
+.stop .when { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); margin: 4px 0 8px; }
+.stop p { font-size: 14.5px; line-height: 1.45; }
+.channels { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; align-items: center; }
+.channels strong { margin-right: 4px; }
+.channels span { padding: 7px 13px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-weight: 500; font-size: 14px; }
+
+/* 8 close */
+.close { background-color: var(--neel); color: var(--paper); }
+.close::before { background: repeating-linear-gradient(90deg, var(--mitti) 0 34px, var(--haldi) 34px 68px, var(--patta) 68px 102px, var(--paper) 102px 136px, var(--gulabi) 136px 170px); }
+.close .lead { color: rgba(246,239,226,0.85); }
+.close .tag { color: var(--ink); }
+.moats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+.moat { border: 3px solid var(--paper); border-radius: 16px; padding: 16px; background: rgba(246,239,226,0.06); }
+.moat .n { font-family: 'Archivo Black', sans-serif; color: var(--haldi); font-size: 28px; }
+.moat h3 { font-size: 18px; margin: 6px 0; }
+.moat p { font-size: 14.5px; line-height: 1.45; opacity: 0.88; }
+.next { margin-top: 26px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; align-items: stretch; }
+.next .card { background: var(--paper); color: var(--ink); box-shadow: 6px 6px 0 var(--haldi); border-color: var(--paper); }
+.next ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15.5px; line-height: 1.4; }
+.slogan { display: flex; flex-direction: column; justify-content: center; border: 4px solid var(--haldi); border-radius: 20px; padding: 18px 22px; transform: rotate(-1.5deg); }
+.slogan .hi { font-size: clamp(30px, 3.6vw, 46px); color: var(--haldi); line-height: 1.15; }
+.slogan p { margin-top: 8px; font-size: 16px; }
+
+/* navigation */
+.nav {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 10; display: flex; align-items: center; gap: 10px;
+  background: #fff; border: var(--line); border-radius: 999px; padding: 6px 8px; box-shadow: 4px 4px 0 var(--ink);
+}
+.nav button { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink); background: var(--haldi); font-size: 18px; font-weight: 700; cursor: pointer; color: var(--ink); }
+.nav button:disabled { opacity: 0.35; cursor: default; }
+.nav button:focus-visible, .dots button:focus-visible { outline: 3px solid var(--mitti); outline-offset: 2px; }
+.dots { display: flex; gap: 6px; }
+.dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
+.dots button[aria-current="true"] { background: var(--ink); width: 26px; border-radius: 6px; }
+.count { font-weight: 700; font-size: 14px; min-width: 44px; text-align: center; }
+
+@media (max-width: 900px) {
+  .slide { justify-content: flex-start; padding-top: 34px; }
+  .cover-grid, .vs, .tenancy, .next { grid-template-columns: 1fr; }
+  .towns { justify-content: flex-start; }
+  .surfaces { grid-template-columns: 1fr 1fr; }
+  .surfaces .surface:last-child { grid-column: 1 / -1; }
+  .plans { grid-template-columns: 1fr; }
+  .plan.pop { transform: none; }
+  .road { grid-template-columns: 1fr 1fr; }
+  .road::before { display: none; }
+  .moats { grid-template-columns: 1fr 1fr; }
+  .compare-row { grid-template-columns: 0.8fr 1fr 1fr; }
+  .compare-row > div { padding: 10px; font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .surfaces { grid-template-columns: 1fr; }
+  .phone { max-width: 280px; }
+  .tenants, .modules { grid-template-columns: 1fr; }
+  .road, .moats { grid-template-columns: 1fr; }
+  .board { grid-template-columns: 1fr 1fr; }
+  .board .lane:last-child { display: none; }
+  .dots { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .deck { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide cover" aria-label="Slide 1: Kasba">
+    <div class="wrap cover-grid">
+      <div>
+        <div class="signboard"><h1>KASBA</h1><span class="hi">कस्बा · हर कस्बे की अपनी सेवा</span></div>
+        <p class="cover-line">House help in minutes, for every small town.</p>
+        <p class="cover-sub">The software that lets a local operator in any Tier 2 or Tier 3 city run their own "house help in minutes" service under their own brand, on a monthly subscription.</p>
+      </div>
+      <div class="towns" aria-label="Example towns">
+        <span>Hajipur</span><span>Bhagalpur</span><span>Satna</span><span>Bhilwara</span><span>Hosapete</span>
+        <span>Jalgaon</span><span>Karimnagar</span><span>Sitapur</span><span>Kottayam</span><span>Rewa</span>
+        <span class="more">+ 7,900 towns</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide" aria-label="Slide 2: The problem">
+    <div class="wrap">
+      <span class="tag"><b>02</b> The problem</span>
+      <h2 class="title">Metros got 15-minute house help.<br>Small towns got a <span class="mark">notebook</span>.</h2>
+      <div class="vs">
+        <div class="card metro">
+          <h3>In a metro, today</h3>
+          <ul>
+            <li>Apps like Pronto send a verified pro in about 15 minutes, live in 11 metro-region cities.</li>
+            <li>20 fixed-price services: cleaning, utensils, laundry, kitchen prep.</li>
+            <li>Instant, scheduled or recurring booking, paid in the app.</li>
+          </ul>
+        </div>
+        <div class="card town">
+          <h3>In Hajipur or Satna, today</h3>
+          <ul>
+            <li>Booking is a phone call or a WhatsApp message to the local agency.</li>
+            <li>No verification record the family can see, no rating, no receipt.</li>
+            <li>The agency has workers, but no way to dispatch them or fill idle hours.</li>
+          </ul>
+          <div class="notebook">12 Nov · Sharma ji, Station Rd · jhadu-pocha · ₹? · Sunita<br>12 Nov · Gupta ji · bartan · baad mein call karna…</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide" aria-label="Slide 3: Our model">
+    <div class="wrap">
+      <span class="tag"><b>03</b> Our model</span>
+      <h2 class="title">We don't run the service.<br>We power <span class="mark">the people who do</span>.</h2>
+      <p class="lead">Pronto hires, trains and dispatches its own pros, city by city. That works in a metro and costs a lot per city. Small towns already have agencies, self-help groups and local entrepreneurs. Kasba gives them the app.</p>
+      <div class="compare" role="table" aria-label="Pronto compared with Kasba">
+        <div class="compare-row compare-head" role="row"><div class="lbl" role="columnheader"></div><div class="p" role="columnheader">Operator model (Pronto)</div><div class="k" role="columnheader">Platform model (Kasba)</div></div>
+        <div class="compare-row" role="row"><div class="lbl" role="rowheader">Who employs the pros</div><div role="cell">The company</div><div class="k" role="cell">The local operator</div></div>
+        <div class="compare-row" role="row"><div class="lbl" role="rowheader">Opening a new city</div><div role="cell">New team, office, hiring and marketing</div><div class="k" role="cell">A new operator signs up and goes live</div></div>
+        <div class="compare-row" role="row"><div class="lbl" role="rowheader">How we earn</div><div role="cell">A margin on every booking</div><div class="k" role="cell">A monthly subscription, no commission</div></div>
+        <div class="compare-row" role="row"><div class="lbl" role="rowheader">Day-to-day work</div><div role="cell">The company runs it</div><div class="k" role="cell">The operator runs it; we run the software</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide" aria-label="Slide 4: The product">
+    <div class="wrap">
+      <span class="tag"><b>04</b> The product</span>
+      <h2 class="title">Three apps. <span class="mark">One login</span> for the whole town.</h2>
+      <div class="surfaces">
+        <div class="surface">
+          <div class="phone"><div class="screen">
+            <div class="sbar" style="background: var(--mitti)">Hajipur Helpers <small>by Kasba</small></div>
+            <div class="sbody">
+              <div class="chip">Jhadu-pocha <em>₹149</em></div>
+              <div class="chip">Bartan <em>₹99</em></div>
+              <div class="chip">Kitchen deep clean <em>₹399</em></div>
+              <div class="chip">Every day, 8 am <em>Monthly</em></div>
+              <div class="btn">Book · pro in 20 min</div>
+            </div>
+          </div></div>
+          <h3>Customer app</h3>
+          <p>Android, iPhone and web. Hindi and the local language, voice booking, UPI or cash.</p>
+        </div>
+        <div class="surface">
+          <div class="phone"><div class="screen">
+            <div class="sbar" style="background: var(--patta)">Sunita's jobs <small>Today</small></div>
+            <div class="sbody">
+              <div class="chip">8:00 · Station Rd <em>Done</em></div>
+              <div class="chip">10:30 · Gandhi Chowk <em>Next</em></div>
+              <div class="chip">1:00 · Civil Lines <em>New</em></div>
+              <div class="chip">Today's earnings <em>₹640</em></div>
+              <div class="btn">Start job · OTP</div>
+            </div>
+          </div></div>
+          <h3>Pro app</h3>
+          <p>Jobs, directions, OTP start and finish, attendance and daily earnings. Works on a cheap phone.</p>
+        </div>
+        <div class="surface">
+          <div class="console">
+            <div class="console-top"><i></i><i></i><i></i><span>Operator console · Hajipur Helpers</span></div>
+            <div class="board">
+              <div class="lane"><b>New</b><div class="job">Bartan<small>Gandhi Chowk · now</small></div><div class="job">Deep clean<small>Rajendra Nagar · 4 pm</small></div></div>
+              <div class="lane"><b>On the way</b><div class="job">Jhadu-pocha<small>Sunita · 6 min</small></div><div class="job">Laundry<small>Rekha · 12 min</small></div></div>
+              <div class="lane"><b>Done</b><div class="job">Bartan<small>Rated 5★</small></div><div class="job">Daily plan<small>Paid by UPI</small></div></div>
+            </div>
+            <div class="kpis"><div><strong>38</strong>jobs today</div><div><strong>22</strong>pros on duty</div><div><strong>4.7★</strong>rating</div></div>
+          </div>
+          <h3>Operator console</h3>
+          <p>Dispatch board, prices, pro verification, payouts, plans for regular customers and daily reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide" aria-label="Slide 5: Multi-tenant">
+    <div class="wrap">
+      <span class="tag"><b>05</b> Multi-tenant</span>
+      <h2 class="title">One platform. <span class="mark">A thousand town brands.</span></h2>
+      <div class="tenancy">
+        <div class="core">
+          <h3>Kasba Cloud</h3>
+          <p>Built once, shared by every tenant.</p>
+          <div class="modules">
+            <span>Booking engine</span><span>Smart dispatch</span><span>UPI and payouts</span><span>Pro KYC checks</span>
+            <span>WhatsApp and SMS</span><span>Ratings and disputes</span><span>Regional languages</span><span>Reports</span>
+          </div>
+        </div>
+        <div class="tenants">
+          <div class="tenant"><span class="logo" style="background: var(--mitti)">HH</span><h4>Hajipur Helpers</h4><p>A placement agency with 30 workers.</p><code>hajipur.kasba.app</code></div>
+          <div class="tenant"><span class="logo" style="background: var(--patta)">SS</span><h4>Satna Seva</h4><p>A women's self-help group.</p><code>satnaseva.in</code></div>
+          <div class="tenant"><span class="logo" style="background: var(--gulabi)">BH</span><h4>Bhilwara HomePros</h4><p>A facility-services company.</p><code>Own Play Store app</code></div>
+          <div class="tenant"><span class="logo" style="background: var(--neel)">KC</span><h4>Kottayam Clean</h4><p>A local entrepreneur, two towns.</p><code>kottayam.kasba.app</code></div>
+        </div>
+      </div>
+      <div class="rules"><span>Own brand, colours and prices</span><span>Own customers and pros</span><span>Data kept apart per tenant</span><span>Live in a day</span></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide" aria-label="Slide 6: Pricing">
+    <div class="wrap">
+      <span class="tag"><b>06</b> Subscription</span>
+      <h2 class="title">A flat monthly fee. <span class="mark">Zero commission.</span></h2>
+      <p class="lead">The operator keeps every rupee of every booking. We earn only when the software is worth paying for every month.</p>
+      <div class="plans">
+        <div class="card plan">
+          <h3>Kasba Lite</h3>
+          <div class="price">₹2,999<small> / month</small></div>
+          <ul><li>Up to 25 pros, one town</li><li>Customer web app and Pro app</li><li>Dispatch board and UPI</li><li>Kasba subdomain</li></ul>
+        </div>
+        <div class="card plan pop">
+          <span class="sticker">Most towns</span>
+          <h3>Kasba Town</h3>
+          <div class="price">₹7,999<small> / month</small></div>
+          <ul><li>Up to 100 pros</li><li>Own brand and own domain</li><li>Monthly plans for regular homes</li><li>WhatsApp booking and reports</li></ul>
+        </div>
+        <div class="card plan">
+          <h3>Kasba Network</h3>
+          <div class="price">₹19,999<small> / month</small></div>
+          <ul><li>Several towns, one console</li><li>Own Android and iPhone app</li><li>Area managers and franchise view</li><li>Priority support</li></ul>
+        </div>
+      </div>
+      <div class="fine"><span><b>Add-ons:</b> background checks and SMS at cost.</span><span><b>Yearly:</b> 2 months free.</span><span><b>Note:</b> proposed prices, to be tested with the pilot operators.</span></div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide" aria-label="Slide 7: Go to market">
+    <div class="wrap">
+      <span class="tag"><b>07</b> Go to market</span>
+      <h2 class="title">India first. <span class="mark">Then every small town</span> in the world.</h2>
+      <div class="road">
+        <div class="stop"><div class="pin" style="background: var(--mitti)">1</div><div class="card"><h3>Pilot</h3><span class="when">Months 0–6</span><p>5 towns in one state. We onboard each operator by hand and fix what breaks.</p></div></div>
+        <div class="stop"><div class="pin" style="background: var(--patta)">2</div><div class="card"><h3>Spread</h3><span class="when">Months 6–18</span><p>100 towns through agency associations and operator referrals. Hindi first, then more languages.</p></div></div>
+        <div class="stop"><div class="pin" style="background: var(--neel)">3</div><div class="card"><h3>Scale</h3><span class="when">Months 18–36</span><p>1,000 towns across India. Self-serve sign-up and an operator community.</p></div></div>
+        <div class="stop"><div class="pin" style="background: var(--gulabi)">4</div><div class="card"><h3>World</h3><span class="when">Year 3+</span><p>Small cities with the same gap: Nepal, Bangladesh, Indonesia, Nigeria, Kenya.</p></div></div>
+      </div>
+      <div class="channels"><strong>Who signs up:</strong><span>Maid and placement agencies</span><span>Women's self-help groups</span><span>Facility-services firms</span><span>Local entrepreneurs</span></div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide close" aria-label="Slide 8: Why we win">
+    <div class="wrap">
+      <span class="tag"><b>08</b> Why we win</span>
+      <h2 class="title">Built for the <span style="color: var(--haldi)">kasba</span>, not copied from the metro.</h2>
+      <div class="moats">
+        <div class="moat"><span class="n">01</span><h3>Capital-light</h3><p>Operators bring the people. We bring the software, so a new town costs us almost nothing.</p></div>
+        <div class="moat"><span class="n">02</span><h3>Local language</h3><p>Voice booking and Hindi-first screens for families who don't type in English.</p></div>
+        <div class="moat"><span class="n">03</span><h3>Trust layer</h3><p>Verified pros, OTP start and finish, ratings and receipts, in every town.</p></div>
+        <div class="moat"><span class="n">04</span><h3>Network data</h3><p>Every tenant improves dispatch, pricing and demand forecasts for all of them.</p></div>
+      </div>
+      <div class="next">
+        <div class="card">
+          <h3 style="font-size: 20px">Next 90 days</h3>
+          <ol><li>Build the three apps on one multi-tenant backend.</li><li>Sign 5 pilot operators in one state.</li><li>Run the first 1,000 bookings and measure retention.</li><li>Set the final plan prices from real usage.</li></ol>
+        </div>
+        <div class="slogan"><span class="hi">छोटा शहर, बड़ा भरोसा।</span><p>Small town, big trust.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="nav" aria-label="Slides">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count" aria-live="polite">1 / 8</span>
+  <button id="next" aria-label="Next slide">→</button>
+</nav>
+
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const dots = document.getElementById('dots');
+  const count = document.getElementById('count');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  let current = 0;
+
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    b.addEventListener('click', () => go(i));
+    dots.appendChild(b);
+  });
+
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    deck.scrollTo({ left: i * deck.clientWidth });
+  }
+  function update() {
+    current = Math.round(deck.scrollLeft / deck.clientWidth);
+    count.textContent = (current + 1) + ' / ' + slides.length;
+    [...dots.children].forEach((d, i) => d.setAttribute('aria-current', i === current ? 'true' : 'false'));
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    if (location.hash !== '#' + (current + 1)) history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  deck.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener('resize', () => deck.scrollTo({ left: current * deck.clientWidth, behavior: 'instant' }));
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(current + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+
+  const start = parseInt(location.hash.slice(1), 10);
+  if (start >= 1 && start <= slides.length) deck.scrollTo({ left: (start - 1) * deck.clientWidth, behavior: 'instant' });
+  update();
+})();
+</script>
+</body>
+</html>

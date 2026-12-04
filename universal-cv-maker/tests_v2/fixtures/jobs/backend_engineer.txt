@@ -1,0 +1,23 @@
+Senior Backend Engineer - FastAPI + Python
+Company: TechCorp
+Location: San Francisco, CA (Hybrid)
+
+About the role:
+We're looking for a Senior Backend Engineer to lead development of our API platform.
+
+Requirements:
+- 5+ years Python experience with production systems
+- Strong FastAPI, SQLAlchemy, and async/await patterns
+- Experience with LangGraph or similar workflow systems
+- Kubernetes and Docker expertise
+- RESTful API design and OpenAPI standards
+
+Nice to have:
+- Machine learning systems
+- PDF or document processing
+- Open source contributions
+- DeepSeek or LLM API integrations
+
+Benefits:
+- Competitive salary
+- Remote work

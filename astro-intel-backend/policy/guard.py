@@ -13,6 +13,11 @@ For every call the default guard answers five questions, in this order:
     4. arguments_within_bounds  — every argument known, typed, in range → deny if not
     5. approval_required        — does a human have to approve it first? → require_approval
 
+A tool that declares "risk" factors in policy.config also gets an Agent Action
+Risk Score (policy/risk.py): band "high" needs a human approval even when the
+tool itself doesn't ask for one, band "critical" is denied. The score is written
+to the decision log with the five checks.
+
 A denial counts against the session. After MAX_DENIALS_PER_SESSION denials, or
 at once when an agent calls a high-risk tool it isn't granted (e.g. another
 agent trying to generate the final report and skip the human gate), the
@@ -45,6 +50,7 @@ from audit.agent_audit_log import current_context
 from fde import counters
 from policy import config as policy_config
 from policy import decision_log
+from policy import risk as risk_score
 
 log = logging.getLogger("astrointel.policy")
 
@@ -67,6 +73,7 @@ class PolicyDecision:
     checks: Mapping[str, bool] = field(default_factory=dict)
     session_id: str = ""
     decision_id: str = ""
+    risk: Optional[Mapping[str, Any]] = None   # {"score", "band", "factors"} when the tool declares risk factors
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "checks", MappingProxyType(dict(self.checks)))
@@ -190,6 +197,8 @@ class DefaultAgentPolicyGuard:
         checks = {name: False for name in CHECKS}
         reasons: List[str] = []
         suspend_now = False
+        assessment: Optional[risk_score.RiskAssessment] = None
+        approval_from_risk = False
 
         if self.is_suspended(session_id):
             checks["session_suspended"] = True
@@ -212,10 +221,19 @@ class DefaultAgentPolicyGuard:
                 checks["arguments_within_bounds"] = not violations
                 reasons.extend(violations)
                 checks["approval_required"] = bool(rule.get("approval"))
+                if "risk" in rule:
+                    assessment = risk_score.assess(rule["risk"])
+                    if assessment.needs_approval and not checks["approval_required"]:
+                        checks["approval_required"] = True
+                        approval_from_risk = True
+                    if assessment.blocked:
+                        reasons.append(f"risk_critical:{assessment.score}")
             if reasons:
                 outcome = DENY
             elif checks["approval_required"] and not self.is_approved(session_id, agent_id, tool_name):
                 reasons.append("human_approval_required")
+                if approval_from_risk:
+                    reasons.append(f"risk_high:{assessment.score}")
                 outcome = REQUIRE_APPROVAL
             else:
                 outcome = ALLOW
@@ -232,13 +250,14 @@ class DefaultAgentPolicyGuard:
                     _revoke_credentials(session_id)
 
         decision = PolicyDecision(outcome, agent_id, tool_name, tuple(reasons), checks,
-                                  session_id, uuid.uuid4().hex)
+                                  session_id, uuid.uuid4().hex,
+                                  assessment.as_dict() if assessment else None)
         try:
             self._record(decision, arguments)
         except Exception as exc:  # noqa: BLE001 — fail closed
             log.error("policy decision for %s/%s not recorded, refusing: %s", agent_id, tool_name, exc)
             decision = PolicyDecision(DENY, agent_id, tool_name, ("audit_log_unavailable",), checks,
-                                      session_id, decision.decision_id)
+                                      session_id, decision.decision_id, decision.risk)
         counters.incr("policy_decisions")
         if not decision.allowed:
             counters.incr(f"policy_{decision.outcome}")
@@ -254,12 +273,15 @@ class DefaultAgentPolicyGuard:
         decision_log.append(
             decision_id=decision.decision_id, agent_id=decision.agent_id,
             tool_name=decision.tool_name, arguments=arguments, outcome=decision.outcome,
-            reasons=decision.reasons, checks=decision.checks, session_id=decision.session_id,
+            reasons=decision.reasons,
+            checks={**decision.checks, **({"risk": decision.risk} if decision.risk else {})},
+            session_id=decision.session_id,
             user_id=ctx.user_id, tenant_id=ctx.tenant_id, correlation_id=ctx.correlation_id,
         )
         audit_service.emit("policy", "decision", decision.outcome, agent_id=decision.agent_id,
                            tool_name=decision.tool_name, session_id=decision.session_id,
-                           detail={"decision_id": decision.decision_id, "reasons": list(decision.reasons)})
+                           detail={"decision_id": decision.decision_id, "reasons": list(decision.reasons),
+                                   "risk": decision.risk})
 
 
 def _revoke_credentials(session_id: str) -> None:

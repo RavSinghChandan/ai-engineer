@@ -5,9 +5,9 @@
   }
   <div class="ckj-text">
     <span class="ckj-pill">
-      @if (mode() === 'stairs') { Step 0: start here } @else { You are on Step {{ clamped() }} <small>of {{ total }}</small> }
+      @if (mode() === 'stairs') { Start } @else { Step {{ clamped() }} <small>/ {{ total }}</small> }
     </span>
-    <p class="ckj-welcome">@if (mode() === 'stairs') { Welcome to the portfolio of } @else { Welcome to }</p>
+    <p class="ckj-welcome">@if (mode() === 'stairs') { Portfolio of }</p>
     <h2 class="ckj-place">
       @if (mode() === 'path') {
         <span class="ckj-medal" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path [attr.d]="theme().icon"/></svg></span>

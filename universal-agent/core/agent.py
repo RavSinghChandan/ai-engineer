@@ -12,6 +12,7 @@ from langgraph.graph.message import add_messages
 from langgraph.prebuilt import ToolNode, tools_condition
 
 from .config_loader import AgentConfig
+from .identity import AgentIdentityRegistry, current_session, guard_tools
 from .knowledge import build_retriever
 from .llm import build_llm
 from .memory import build_memory
@@ -36,6 +37,12 @@ class UniversalAgent:
         self._retriever = build_retriever(config.knowledge_base)
         self._llm = build_llm(config.llm)
         self._tools = build_tools(config.tools)
+        self._identity_registry: Optional[AgentIdentityRegistry] = None
+        if config.identity.enabled:
+            if not config.identity.agent_id:
+                raise ValueError("identity.enabled needs identity.agent_id")
+            self._identity_registry = AgentIdentityRegistry()
+            self._tools = guard_tools(self._tools, self._identity_registry, config.identity.agent_id)
         self._system_prompt = self._build_system_prompt()
         self._graph = self._build_graph()
         logger.info(
@@ -53,6 +60,7 @@ class UniversalAgent:
     def chat(self, session_id: str, user_message: str, system_prompt: Optional[str] = None) -> str:
         """Process one user message and return the full response."""
         input_messages = self._build_input(session_id, user_message, system_prompt)
+        current_session.set(session_id)
         result = self._graph.invoke({"messages": input_messages})
         ai_response = result["messages"][-1].content
         self._memory.append_turn(session_id, user_message, ai_response)

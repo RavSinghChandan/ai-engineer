@@ -1,0 +1,9 @@
+# Skill synonyms - one per line, pipe-separated
+Python|python3|py|python
+JavaScript|js|node|nodejs
+TypeScript|ts|typescript
+Kubernetes|K8S|k8s
+Docker|dockerize|containerized
+AI|artificial intelligence|machine learning|ML
+LLM|large language model|language model
+API|REST|RESTful

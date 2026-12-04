@@ -21,6 +21,7 @@ from app.api.routes.resilience import router as resilience_router
 from app.api.routes.auth import router as auth_router
 from app.api.routes.security import router as security_router
 from app.api.routes.autonomous import router as autonomous_router
+from app.api.routes.monitor import router as monitor_router
 
 settings = get_settings()
 logger = get_logger(__name__)
@@ -120,6 +121,16 @@ OPENAPI_TAGS = [
             "and falls back gracefully on failure. Full execution trace returned."
         ),
     },
+    {
+        "name": "Action Monitor",
+        "description": (
+            "**Runtime Action Monitor.**  \n"
+            "Every agent action (Salesforce, GitHub, database) is sent through a LangGraph "
+            "graph: capture, Agent Action Risk Score, policy check, then allow / hold for "
+            "human approval / block, and a hash-chained audit record. Repeated blocks "
+            "quarantine the agent."
+        ),
+    },
 ]
 
 
@@ -191,6 +202,7 @@ def create_app() -> FastAPI:
     app.include_router(auth_router,        prefix="/api/v1")
     app.include_router(security_router,    prefix="/api/v1")
     app.include_router(autonomous_router,  prefix="/api/v1")
+    app.include_router(monitor_router,     prefix="/api/v1")
 
     @app.on_event("startup")
     async def on_startup() -> None:

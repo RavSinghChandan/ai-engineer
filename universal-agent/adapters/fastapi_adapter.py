@@ -18,24 +18,38 @@ Your app now has:
     POST /agents/{id}/unlock  → unlock a specific agent by ID
     POST /agents/lock-all     → lock every registered agent
     POST /agents/unlock-all   → unlock every registered agent
+
+Agent Identity Registry (needs the UA_ADMIN_KEY env var; send it as X-Admin-Key):
+    GET  /identities                      → every identity (no token hashes)
+    POST /identities                      → register one; the token is returned once
+    POST /identities/{id}/revoke          → stop one agent now
+    POST /identities/revoke-owner         → stop every agent of one owner (incident response)
+    POST /identities/{id}/approve         → a human approves one tool for a short time
+    GET  /identities/{id}/incident        → what that agent did
+    GET  /identities/audit                → hash-chained audit trail
+    GET  /identities/audit/verify         → recompute the chain
 """
 import asyncio
+import hmac
 import json
 import logging
+import os
 import uuid
 from pathlib import Path
 from typing import Any, Dict, Optional, Union
 
 import httpx
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 try:
     from ..core import UniversalAgent, load_config
+    from ..core.identity import AgentIdentityRegistry
 except ImportError:
     from core import UniversalAgent, load_config  # type: ignore[no-redef]
+    from core.identity import AgentIdentityRegistry  # type: ignore[no-redef]
 
 logger = logging.getLogger(__name__)
 
@@ -340,6 +354,92 @@ async def _toggle_by_id(agent_id: str, action: str, my_id: str) -> Dict[str, Any
 
 # ── Voice routes (STT backend + config endpoint) ──────────────────────────────
 
+class RegisterIdentityRequest(BaseModel):
+    agent_id: str
+    owner: str
+    permissions: list[str]
+    allowed_tools: list[str]
+    ttl_days: Optional[float] = 90
+
+
+class RevokeRequest(BaseModel):
+    reason: str
+
+
+class RevokeOwnerRequest(BaseModel):
+    owner: str
+    reason: str
+
+
+class ApproveRequest(BaseModel):
+    tool: str
+    approver: str
+    ttl_seconds: int = 900
+
+
+def _add_identity_routes(app: FastAPI) -> None:
+    """Agent Identity Registry admin API. Disabled (503) until UA_ADMIN_KEY is set."""
+    registry = AgentIdentityRegistry()
+
+    def _admin(x_admin_key: Optional[str]) -> None:
+        expected = os.environ.get("UA_ADMIN_KEY", "")
+        if not expected:
+            raise HTTPException(503, "identity admin API is disabled: set UA_ADMIN_KEY")
+        if not x_admin_key or not hmac.compare_digest(x_admin_key, expected):
+            raise HTTPException(401, "admin key required")
+
+    @app.get("/identities", tags=["Identity"])  # noqa: S8411
+    async def list_identities(x_admin_key: Optional[str] = Header(None)):
+        _admin(x_admin_key)
+        return registry.list()
+
+    @app.post("/identities", tags=["Identity"])  # noqa: S8411
+    async def register_identity(req: RegisterIdentityRequest, x_admin_key: Optional[str] = Header(None)):
+        _admin(x_admin_key)
+        try:
+            identity, token = registry.register(req.agent_id, req.owner, req.permissions,
+                                                req.allowed_tools, req.ttl_days, registered_by="admin-api")
+        except ValueError as exc:
+            raise HTTPException(400, str(exc))
+        return {"identity": identity.public(), "token": token,
+                "note": "The token is shown once and is not stored. Keep it."}
+
+    @app.get("/identities/audit", tags=["Identity"])  # noqa: S8411
+    async def identity_audit(limit: int = 100, x_admin_key: Optional[str] = Header(None)):
+        _admin(x_admin_key)
+        return registry.read_audit(limit=max(1, min(limit, 1000)))
+
+    @app.get("/identities/audit/verify", tags=["Identity"])  # noqa: S8411
+    async def identity_audit_verify(x_admin_key: Optional[str] = Header(None)):
+        _admin(x_admin_key)
+        return registry.verify_audit()
+
+    @app.post("/identities/revoke-owner", tags=["Identity"])  # noqa: S8411
+    async def revoke_owner(req: RevokeOwnerRequest, x_admin_key: Optional[str] = Header(None)):
+        _admin(x_admin_key)
+        return {"revoked": registry.revoke_owner(req.owner, req.reason, by="admin-api")}
+
+    @app.post("/identities/{agent_id}/revoke", tags=["Identity"])  # noqa: S8411
+    async def revoke_identity(agent_id: str, req: RevokeRequest, x_admin_key: Optional[str] = Header(None)):
+        _admin(x_admin_key)
+        if not registry.revoke(agent_id, req.reason, by="admin-api"):
+            raise HTTPException(404, f"no identity '{agent_id}'")
+        return {"agent_id": agent_id, "status": "revoked"}
+
+    @app.post("/identities/{agent_id}/approve", tags=["Identity"])  # noqa: S8411
+    async def approve_tool(agent_id: str, req: ApproveRequest, x_admin_key: Optional[str] = Header(None)):
+        _admin(x_admin_key)
+        if registry.get(agent_id) is None:
+            raise HTTPException(404, f"no identity '{agent_id}'")
+        registry.grant_approval(agent_id, req.tool, req.approver, req.ttl_seconds)
+        return {"agent_id": agent_id, "tool": req.tool, "approved_for_seconds": req.ttl_seconds}
+
+    @app.get("/identities/{agent_id}/incident", tags=["Identity"])  # noqa: S8411
+    async def incident(agent_id: str, x_admin_key: Optional[str] = Header(None)):
+        _admin(x_admin_key)
+        return registry.incident_report(agent_id)
+
+
 def _add_voice_routes(app: FastAPI, prefix: str, cfg) -> None:
     """
     Mount voice routes only when voice.enabled = true in config.
@@ -420,6 +520,7 @@ def mount_agent(
     _add_health_routes(app, prefix, cfg, my_id)
     _add_lock_routes(app, prefix, cfg, my_id)
     _add_registry_routes(app, my_id)
+    _add_identity_routes(app)
     if cfg.voice.enabled:
         _add_voice_routes(app, prefix, cfg)
         logger.info("Voice routes enabled for '%s' (stt=%s tts=%s)",

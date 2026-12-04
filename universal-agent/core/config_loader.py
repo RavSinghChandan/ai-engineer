@@ -369,6 +369,12 @@ class EnterpriseConfig(BaseModel):
     )
 
 
+class IdentityConfig(BaseModel):
+    """Agent Identity Registry gate (core/identity.py). Off by default."""
+    enabled: bool = False
+    agent_id: str = ""            # the identity this agent runs as; must be registered
+
+
 class AgentMeta(BaseModel):
     name: str = "Assistant"
     persona: str = "You are a helpful assistant."
@@ -391,6 +397,7 @@ class AgentConfig(BaseModel):
     voice: VoiceConfig = Field(default_factory=VoiceConfig)
     human_voice: HumanVoiceConfig = Field(default_factory=HumanVoiceConfig)
     logging: LoggingConfig = Field(default_factory=LoggingConfig)
+    identity: IdentityConfig = Field(default_factory=IdentityConfig)
 
 
 def load_config(config_path: Optional[Union[str, Path]] = None) -> AgentConfig:

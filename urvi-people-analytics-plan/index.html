@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>90-Day People Analytics Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#FFFFFF;overflow:hidden}
+*{box-sizing:border-box}
+h1,h2,h3,p,ul,ol,hr,table{margin:0}
+ul{padding-left:40px}
+li{margin:6px 0}
+hr{border:0}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:600;color:#1F7A6F;border-bottom:3px solid #12263A}
+th,td{padding:16px 18px;border-bottom:1px solid #D9DEE5}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#stage section{display:none;width:1920px;height:1080px;overflow:hidden}
+#stage section.on{display:flex}
+#nav{position:fixed;right:16px;bottom:12px;font:600 14px Inter,Arial,sans-serif;color:#3F5166;user-select:none}
+#nav button{font:inherit;border:1px solid #D9DEE5;background:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;color:#12263A}
+@media print{html,body{overflow:visible;height:auto}#nav{display:none}#stage{position:static;transform:none!important;width:auto;height:auto}#stage section{display:flex;page-break-after:always}}
+section { display:flex; flex-direction:column; gap:28px; padding:128px; background:#FFFFFF; color:#12263A; font-family:'Inter',Arial,sans-serif; }
+section.dark { background:#FFFFFF; color:#12263A; }
+section.accent { background:#FFFFFF; color:#12263A; }
+h1, h2, h3 { font-family:'Space Grotesk',Arial,sans-serif; }
+h1 { font-size:120px; font-weight:700; line-height:1.05; }
+h2 { font-size:64px; font-weight:700; line-height:1.1; }
+h3 { font-size:36px; font-weight:600; line-height:1.15; }
+p { font-size:32px; line-height:1.35; }
+.eyebrow { font-size:26px; font-weight:600; letter-spacing:3px; color:#1F7A6F; }
+.sub { font-size:36px; line-height:1.3; color:#3F5166; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; }
+.card { display:flex; flex-direction:column; gap:14px; padding:36px; background:#F6F7F9; border:2px solid #D9DEE5; border-radius:20px; }
+.card p { font-size:28px; line-height:1.35; color:#3F5166; }
+.card ul { font-size:28px; line-height:1.4; color:#3F5166; }
+.card .tag { font-size:24px; font-weight:600; letter-spacing:2px; color:#1F7A6F; }
+.t { font-size:28px; color:#12263A; }
+.big { font-family:'Space Grotesk',Arial,sans-serif; font-size:150px; font-weight:700; line-height:1; color:#1F7A6F; }
+.note { font-size:28px; line-height:1.35; color:#3F5166; }
+.pill { font-size:26px; font-weight:600; padding:10px 24px; border-radius:40px; background:#12263A; color:#FFFFFF; }
+.row { display:flex; flex-direction:row; gap:24px; }
+
+</style></head><body>
+<div id="stage">
+<section id="cover" class="dark" style="justify-content:center">
+<p class="eyebrow">90-DAY PLAN · DECEMBER TO FEBRUARY</p>
+<h1>From PhD to People Analytics</h1>
+<p class="sub">A roadmap for an I/O psychologist who defends in January and applies from February: SQL, Python, Tableau, and AI governance.</p>
+
+</section>
+<section id="position">
+<p class="eyebrow">POSITIONING</p>
+<h2>Not “learning data analysis”. An I/O psychologist who runs the whole analytics pipeline.</h2>
+<div class="grid3">
+<div class="card"><p class="tag">ALREADY HAS</p><h3>The hard part</h3><p>Research design, SPSS and jamovi, a 2,000-person quantitative study, talent and succession expertise.</p></div>
+<div class="card"><p class="tag">NEEDS TO ADD</p><h3>The toolchain</h3><p>SQL, basic Python, one dashboard tool, and a public GitHub portfolio.</p></div>
+<div class="card"><p class="tag">DIFFERENTIATOR</p><h3>Validity and AI governance</h3><p>Adverse impact, measurement and responsible AI in hiring. Many analysts are not trained in this.</p></div>
+</div>
+
+</section>
+<section id="swot">
+<p class="eyebrow">SWOT</p>
+<h2>Build proof of work, not a pile of certificates</h2>
+<div class="grid2">
+<div class="card"><h3>Strengths</h3><ul><li>PhD-level research design</li><li>2,000-person dataset in SPSS and jamovi</li><li>Talent strategy and succession depth</li></ul></div>
+<div class="card"><h3>Weaknesses</h3><ul><li>No public portfolio yet</li><li>No SQL, Python or BI evidence</li><li>January defense, no income</li></ul></div>
+<div class="card"><h3>Opportunities</h3><ul><li>Hiring AI now regulated and audited</li><li>Employers want analytics interpreters</li><li>Adverse impact is her home field</li></ul></div>
+<div class="card"><h3>Threats</h3><ul><li>Hundreds of applicants per entry role</li><li>A PhD can read as academic only</li><li>Certificates without projects look hollow</li></ul></div>
+</div>
+
+</section>
+<section id="stack">
+<p class="eyebrow">TOOL STACK</p>
+<h2>Five tools, all free</h2>
+<table class="t">
+<tr><th style="width:18%">Layer</th><th style="width:32%">Choice</th><th style="width:40%">Why</th><th style="width:10%">Cost</th></tr>
+<tr><td>Spreadsheets</td><td>Excel pivots, XLOOKUP</td><td>Already known, used by every HR team</td><td>$0</td></tr>
+<tr><td>Database</td><td>SQL via SQLite, SQLZoo</td><td>Most requested analyst skill</td><td>$0</td></tr>
+<tr><td>Stats</td><td>Python: pandas, statsmodels</td><td>SPSS logic transfers directly</td><td>$0</td></tr>
+<tr><td>Dashboards</td><td>Tableau Public</td><td>Shareable link, works on a Mac</td><td>$0</td></tr>
+<tr><td>Portfolio</td><td>GitHub with a README per project</td><td>The proof employers open</td><td>$0</td></tr>
+</table>
+<p class="note">Skip R, Spark, deep learning and cloud platforms for now. They add breadth she does not need in 90 days.</p>
+</section>
+<section id="audit" class="dark">
+<p class="eyebrow">THE EVIDENCE METHOD</p>
+<h2>Let the job market choose her tools</h2>
+<div class="row" style="align-items:center; gap:80px">
+<div style="display:flex; flex-direction:column; gap:8px"><p class="big">30</p><p class="sub">postings, 2 hours, Week 1</p></div>
+<div style="display:flex; flex-direction:column; gap:24px; flex:1">
+<div class="card"><h3>1. Collect</h3><p>30 postings for her target titles from LinkedIn, Indeed and USAJOBS.</p></div>
+<div class="card"><h3>2. Tally</h3><p>Count SQL, Python, R, Tableau, Power BI, Excel, SPSS and “people analytics”.</p></div>
+<div class="card"><h3>3. Rank</h3><p>Learn in the order of her own tally, not anyone’s opinion.</p></div>
+</div>
+</div>
+
+</section>
+<section id="projects">
+<p class="eyebrow">PORTFOLIO</p>
+<h2>Four projects, each with a repo and a one-page business write-up</h2>
+<div class="grid2">
+<div class="card"><p class="tag">PROJECT 1 · DECEMBER</p><h3>Attrition drivers</h3><p>IBM HR dataset, SQL cleaning, logistic regression with odds ratios, Tableau dashboard.</p></div>
+<div class="card"><p class="tag">PROJECT 2 · FEBRUARY</p><h3>PsyCap buffers loneliness</h3><p>Moderation analysis on simulated or public data. Never real participant data.</p></div>
+<div class="card"><p class="tag">PROJECT 3 · FEBRUARY</p><h3>Succession bench strength</h3><p>9-box grid, readiness levels and critical-role coverage on synthetic data.</p></div>
+<div class="card"><p class="tag">PROJECT 4 · FEBRUARY</p><h3>AI hiring adverse impact audit</h3><p>Four-fifths rule, effect sizes and a one-page responsible AI memo.</p></div>
+</div>
+
+</section>
+<section id="certs">
+<p class="eyebrow">CERTIFICATIONS</p>
+<h2>Few, cheap, and only after the matching project exists</h2>
+<table class="t">
+<tr><th style="width:8%">#</th><th style="width:38%">Credential</th><th style="width:38%">Why</th><th style="width:16%">Approx. cost</th></tr>
+<tr><td>1</td><td>Google Data Analytics (apply for financial aid)</td><td>Recognized, covers SQL and Tableau basics</td><td>$0–100</td></tr>
+<tr><td>2</td><td>Wharton People Analytics (audit)</td><td>HR vocabulary for interviews</td><td>$0</td></tr>
+<tr><td>3</td><td>Microsoft AI-900</td><td>Recognized AI fundamentals</td><td>About $99</td></tr>
+<tr><td>4</td><td>Google AI Essentials</td><td>About 10 hours, non-engineer friendly</td><td>About $49</td></tr>
+</table>
+<p class="note">Prices are approximate: verify on each provider’s site. Total budget about $50–250, or $0–50 on the minimum path. Tableau Desktop Specialist or PL-300 only if applications show BI is the bottleneck.</p>
+</section>
+<section id="timeline">
+<p class="eyebrow">TIMELINE</p>
+<h2>Built around the January defense: about 120 hours in total</h2>
+<div class="grid3">
+<div class="card"><p class="tag">DECEMBER · ~10 H/WEEK</p><h3>Foundation</h3><ul><li>30-posting audit</li><li>SQL and pandas basics</li><li>Start Google certificate</li><li>Tableau Public setup</li></ul><p><b>Checkpoint:</b> Project 1 repo live</p></div>
+<div class="card"><p class="tag">JANUARY · ~4 H/WEEK</p><h3>Defense</h3><ul><li>Two 90-minute sessions a week</li><li>Maintenance only</li><li>No new tools</li></ul><p><b>Checkpoint:</b> Defense passed, Project 1 polished</p></div>
+<div class="card"><p class="tag">FEBRUARY · ~15–20 H/WEEK</p><h3>Build and launch</h3><ul><li>Projects 2 to 4</li><li>AI-900, AI Essentials</li><li>CV and LinkedIn rewrite</li><li>Start applying</li></ul><p><b>Checkpoint:</b> 4 projects live</p></div>
+</div>
+<p class="note">Roughly 40 hours in December, 20 in January, 60 in February.</p>
+</section>
+<section id="engine" class="dark">
+<p class="eyebrow">APPLICATION ENGINE · FROM FEBRUARY</p>
+<h2>Targeted applications plus conversations, not blind volume</h2>
+<div class="grid3">
+<div class="card"><p class="big">5–8</p><h3>Applications a week</h3><p>Well-matched roles, with the CV tailored from the posting audit.</p></div>
+<div class="card"><p class="big">3</p><h3>Conversations a week</h3><p>Alumni, I/O professionals, SIOP contacts, former HR and ops colleagues.</p></div>
+<div class="card"><p class="big">4</p><h3>Project stories</h3><p>Two minutes each: problem, method, finding, business impact.</p></div>
+</div>
+<p class="note">Referrals are widely reported to convert at several times the rate of cold applications. That is an industry-wide claim, so treat it as directional.</p>
+</section>
+<section id="metrics">
+<p class="eyebrow">METRICS</p>
+<h2>Checkpoints instead of guarantees</h2>
+<table class="t">
+<tr><th style="width:50%">Metric</th><th style="width:30%">Target</th><th style="width:20%">When</th></tr>
+<tr><td>Posting audit complete</td><td>30 postings</td><td>Week 1</td></tr>
+<tr><td>SQL practice</td><td>40+ queries solved</td><td>End of Dec</td></tr>
+<tr><td>Portfolio projects live</td><td>1, then 4</td><td>Dec to Feb</td></tr>
+<tr><td>Certifications</td><td>2 completed</td><td>End of Feb</td></tr>
+<tr><td>Applications and conversations</td><td>5–8 and 3 a week</td><td>From Feb</td></tr>
+<tr><td>Screen-call rate, targeted roles</td><td>At least 10%</td><td>End of Mar</td></tr>
+</table>
+<p class="note">If the response rate falls below target, change the CV and project framing before adding more courses.</p>
+</section>
+<section id="mistakes">
+<p class="eyebrow">PITFALLS</p>
+<h2>Five mistakes to avoid</h2>
+<div style="display:flex; flex-direction:column; gap:16px">
+<div class="card"><h3>Chasing every tool</h3><p>Stay with the five-tool stack.</p></div>
+<div class="card"><h3>Passive course-watching</h3><p>Every module should produce something she can put in a repo.</p></div>
+<div class="card"><h3>Uploading real dissertation data</h3><p>It is an IRB and confidentiality problem. Use simulated or public data.</p></div>
+<div class="card"><h3>Hiding the PhD</h3><p>Translate it into business language instead.</p></div>
+<div class="card"><h3>Waiting until she feels ready</h3><p>Apply in February while projects are still being finished.</p></div>
+</div>
+</section>
+<section id="close" class="accent" style="justify-content:center">
+<hr style="width:240px; border-top:12px solid #E9B44C">
+<p class="eyebrow">THE 90-DAY BOTTOM LINE</p>
+<h1 style="font-size:96px">About 120 hours. $50–250. Four projects. Two certificates.</h1>
+<p class="sub" style="color:#12263A">Start this week with the 30-posting audit.</p>
+</section>
+</div>
+<div id="nav"><button id="prev">&larr;</button> <span id="pos"></span> <button id="next">&rarr;</button></div>
+<script>
+var secs=[].slice.call(document.querySelectorAll('#stage section')),i=0,st=document.getElementById('stage');
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+s+')';st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=((innerHeight-1080*s)/2)+'px'}
+function show(n){i=Math.max(0,Math.min(secs.length-1,n));secs.forEach(function(e,k){e.classList.toggle('on',k===i)});document.getElementById('pos').textContent=(i+1)+' / '+secs.length;try{location.hash=i+1}catch(e){}}
+document.addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' '].indexOf(e.key)>-1)show(i+1);if(['ArrowLeft','PageUp'].indexOf(e.key)>-1)show(i-1);if(e.key==='Home')show(0);if(e.key==='End')show(secs.length-1)});
+document.getElementById('next').onclick=function(){show(i+1)};document.getElementById('prev').onclick=function(){show(i-1)};
+addEventListener('resize',fit);fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>

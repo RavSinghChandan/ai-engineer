@@ -1,0 +1,9 @@
+# Skills you REALLY have that are not on your master CV. One per line.
+# The tailor may use these words for a job; it never invents anything outside the CV and this file.
+# Example:
+# Node.js
+# GraphQL
+OAuth 2.0
+OpenID Connect (OIDC)
+Prompt engineering
+Model Context Protocol (MCP)

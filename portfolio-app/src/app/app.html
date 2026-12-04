@@ -32,8 +32,7 @@
           </svg>
         }
       </button>
-      <a href="Chandan_Kumar_Forward_Deployed_Engineer_Resume.pdf" target="_blank" class="btn btn-primary nav-hire" magnetic>Hire Me</a>
-      <a href="Chandan_Kumar_Academic_CV.pdf" target="_blank" class="btn btn-ghost nav-hire nav-academic" magnetic>Academic CV</a>
+      <a [href]="profile.resume.pdf" target="_blank" class="btn btn-primary nav-hire" magnetic>Hire Me</a>
       <button class="hamburger-btn" (click)="toggleMobileNav()" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
@@ -53,15 +52,24 @@
     <div class="hero-text">
       <div class="hero-badge">
         <span class="pulse"></span>
-        Cyber Team · Deloitte USI · Bengaluru
+        {{ profile.role.team }} · {{ profile.role.employer }} · {{ profile.role.location.split(',')[0] }}
       </div>
 
       <h1>
-        Chandan Kumar
-        <span class="hero-title-accent hero-role">Agentic AI Engineer</span>
+        {{ profile.person.name }}
+        <span class="hero-title-accent hero-role">{{ profile.role.displayRole }}</span>
       </h1>
 
       <p class="hero-desc"><strong class="hero-lede">I take AI from problem to production.</strong></p>
+      <div class="hero-iitp" role="note" aria-label="Academic profile">
+        @if (education.graduate.logo) {
+          <img class="hi-logo" [src]="education.graduate.logo" [alt]="education.graduate.institution + ' logo'" width="46" height="46">
+        }
+        <div class="hi-text">
+          <strong>{{ education.graduate.degreeShort }} in {{ education.graduate.fieldShort }}, {{ education.graduate.institutionShort }}</strong>
+          <span>{{ education.graduate.status }}</span>
+        </div>
+      </div>
 
 
       <div class="hero-cta">
@@ -69,25 +77,25 @@
           View Engineering Work
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
         </a>
-        <a href="Chandan_Kumar_Forward_Deployed_Engineer_Resume.pdf" target="_blank" class="btn btn-ghost">
+        <a [href]="profile.resume.pdf" target="_blank" class="btn btn-ghost">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download Resume
         </a>
-        <a href="https://github.com/RavSinghChandan" target="_blank" rel="noopener" class="btn btn-ghost btn-icon" aria-label="GitHub" title="GitHub">
+        <a [href]="profile.links.github" target="_blank" rel="noopener" class="btn btn-ghost btn-icon" aria-label="GitHub" title="GitHub">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         </a>
-        <a href="https://www.linkedin.com/in/rav-chandan-kumar-singh-767374315/" target="_blank" rel="noopener" class="btn btn-ghost btn-icon" aria-label="LinkedIn" title="LinkedIn">
+        <a [href]="profile.links.linkedin" target="_blank" rel="noopener" class="btn btn-ghost btn-icon" aria-label="LinkedIn" title="LinkedIn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
       </div>
       <div class="hero-stats">
         <div class="stat">
-          <div class="stat-num">{{ statOss() }}</div>
+          <div class="stat-num">{{ statOss() }}<span>+</span></div>
           <div class="stat-label">Merged PRs</div>
         </div>
         <div class="stat-sep"></div>
         <div class="stat">
-          <div class="stat-num">3</div>
+          <div class="stat-num">{{ profile.products.length }}</div>
           <div class="stat-label">Live AI products</div>
         </div>
         <div class="stat-sep"></div>
@@ -105,7 +113,7 @@
           class="hero-photo"
           src="chandan-photo.jpg"
           onerror="this.src='https://ui-avatars.com/api/?name=Chandan+Kumar&size=300&background=7c3aed&color=fff&bold=true&font-size=0.35&rounded=true'"
-          alt="Chandan Kumar — Software Engineer II, Deloitte USI"/>
+          [alt]="profile.person.name + ' — ' + profile.role.title + ', ' + profile.role.employer"/>
         <div class="hero-photo-ring"></div>
       </div>
 
@@ -116,7 +124,7 @@
 </section>
 
 <!-- STACK: every layer, one scan -->
-<div class="container ckj-welcome-wrap"><ck-journey mode="stairs" place="Chandan Kumar" mood="excited" role="Agentic AI Engineer · Cyber Team, Deloitte" [facts]="introFacts" [wins]="stepWins" /></div>
+<div class="container ckj-welcome-wrap"><ck-journey mode="stairs" [place]="profile.person.name" mood="excited" [role]="journeyRole" [facts]="introFacts" [wins]="stepWins" /></div>
 
 <section class="stack-band" aria-label="End-to-end stack">
   <div class="container">
@@ -142,23 +150,23 @@
     <p class="section-sub">Real problems, real limits, and all of it running live.</p>
 
     <!-- Animated AI Agent Constellation -->
-    <div class="projects-constellation fade-up" #fadeEl aria-hidden="true">
-      <svg class="pcon-svg" viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg">
+    <div class="projects-constellation fade-up" #fadeEl>
+      <svg class="pcon-svg" viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <radialGradient id="pg1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#26890D" stop-opacity="0.9"/><stop offset="100%" stop-color="#26890D" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pg1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1F7A0B" stop-opacity="0.9"/><stop offset="100%" stop-color="#1F7A0B" stop-opacity="0"/></radialGradient>
           <radialGradient id="pg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0D8390" stop-opacity="0.9"/><stop offset="100%" stop-color="#0891b2" stop-opacity="0"/></radialGradient>
           <radialGradient id="pg3" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ED8B00" stop-opacity="0.9"/><stop offset="100%" stop-color="#C26E00" stop-opacity="0"/></radialGradient>
-          <radialGradient id="pg4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#26890D" stop-opacity="0.9"/><stop offset="100%" stop-color="#046A38" stop-opacity="0"/></radialGradient>
+          <radialGradient id="pg4" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1F7A0B" stop-opacity="0.9"/><stop offset="100%" stop-color="#046A38" stop-opacity="0"/></radialGradient>
         </defs>
         <!-- Edges -->
-        <line x1="110" y1="90"  x2="50"  y2="40"  class="pcon-edge" style="stroke:#26890D;animation-delay:-1s"/>
+        <line x1="110" y1="90"  x2="50"  y2="40"  class="pcon-edge" style="stroke:#1F7A0B;animation-delay:-1s"/>
         <line x1="110" y1="90"  x2="170" y2="40"  class="pcon-edge" style="stroke:#0D8390;animation-delay:-2s"/>
         <line x1="110" y1="90"  x2="30"  y2="110" class="pcon-edge" style="stroke:#ED8B00;animation-delay:-3s"/>
-        <line x1="110" y1="90"  x2="190" y2="110" class="pcon-edge" style="stroke:#26890D;animation-delay:-0.5s"/>
-        <line x1="110" y1="90"  x2="70"  y2="155" class="pcon-edge" style="stroke:#26890D;animation-delay:-1.5s"/>
+        <line x1="110" y1="90"  x2="190" y2="110" class="pcon-edge" style="stroke:#1F7A0B;animation-delay:-0.5s"/>
+        <line x1="110" y1="90"  x2="70"  y2="155" class="pcon-edge" style="stroke:#1F7A0B;animation-delay:-1.5s"/>
         <line x1="110" y1="90"  x2="150" y2="155" class="pcon-edge" style="stroke:#0D8390;animation-delay:-2.5s"/>
         <line x1="110" y1="90"  x2="110" y2="20"  class="pcon-edge" style="stroke:#ED8B00;animation-delay:-0.8s"/>
-        <line x1="110" y1="90"  x2="200" y2="70"  class="pcon-edge" style="stroke:#26890D;animation-delay:-1.8s"/>
+        <line x1="110" y1="90"  x2="200" y2="70"  class="pcon-edge" style="stroke:#1F7A0B;animation-delay:-1.8s"/>
         <!-- Center node — orchestrator gear -->
         <circle cx="110" cy="90" r="22" fill="url(#pg1)" opacity="0.85"/>
         <g transform="translate(98,78)" stroke="white" fill="none" stroke-width="1.8" opacity="0.92">
@@ -239,17 +247,15 @@
           </g>
         </g>
       </svg>
+      <!-- the list is the projects array: add a project and it appears here -->
       <div class="pcon-legend">
-        <div class="pcon-title">Every project comes with:</div>
+        <div class="pcon-title">{{ projects.length }} systems · {{ liveProjectCount }} live</div>
         <div class="pcon-items">
-          <div class="pcon-item"><span class="pcon-dot ck-spark" style="background:#26890D"></span>Orchestrator</div>
-          <div class="pcon-item"><span class="pcon-dot ck-spark" style="background:#0D8390;animation-delay:.3s"></span>RAG Brain</div>
-          <div class="pcon-item"><span class="pcon-dot ck-spark" style="background:#ED8B00;animation-delay:.6s"></span>Guardrails</div>
-          <div class="pcon-item"><span class="pcon-dot ck-spark" style="background:#26890D;animation-delay:.9s"></span>Streaming</div>
-          <div class="pcon-item"><span class="pcon-dot ck-spark" style="background:#26890D;animation-delay:1.2s"></span>Retriever</div>
-          <div class="pcon-item"><span class="pcon-dot ck-spark" style="background:#0D8390;animation-delay:1.5s"></span>Evaluator</div>
-          <div class="pcon-item"><span class="pcon-dot ck-spark" style="background:#ED8B00;animation-delay:1.8s"></span>Auth Gate</div>
-          <div class="pcon-item"><span class="pcon-dot ck-spark" style="background:#26890D;animation-delay:2.1s"></span>Memory</div>
+          @for (p of projectDirectory; track p.num) {
+            <button type="button" class="pcon-item" (click)="openProject(p.num)" [attr.aria-label]="'Open ' + p.title">
+              <span class="pcon-dot" [ngClass]="'pcon-dot--' + p.accent"></span>{{ p.title }}@if (p.inProduction) {<span class="pcon-live">live</span>}
+            </button>
+          }
         </div>
       </div>
     </div>
@@ -494,7 +500,7 @@
           <div class="proof-num">{{ p.stat }}</div>
           <proof-viz [kind]="p.tag" [prs]="openSource" [colorOf]="libColorOf" />
           <div class="proof-title">{{ p.title }}</div>
-          @if (p.link) { <a class="proof-live-link" [href]="p.link" target="_blank" rel="noopener">Visit aurawithrav.com →</a> }
+          @if (p.link) { <a class="proof-live-link" [href]="p.link" target="_blank" rel="noopener">Visit {{ hostOf(p.link) }} →</a> }
 
 
         </div>
@@ -508,6 +514,14 @@
   <svg class="sec-geo sec-geo--experience" viewBox="0 0 600 600" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><!-- growth rings --><defs><linearGradient id="geo-exp-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" style="stop-color:var(--geo-a)"/><stop offset="55%" style="stop-color:var(--geo-b)"/><stop offset="100%" style="stop-color:var(--geo-c)"/></linearGradient></defs><circle cx="200" cy="400" r="22" fill="none" stroke="url(#geo-exp-g)" stroke-width="1.10" opacity="0.25"/><circle cx="208" cy="394" r="48" fill="none" stroke="url(#geo-exp-g)" stroke-width="1.22" opacity="0.33"/><circle cx="216" cy="388" r="74" fill="none" stroke="url(#geo-exp-g)" stroke-width="1.34" opacity="0.41"/><circle cx="224" cy="382" r="100" fill="none" stroke="url(#geo-exp-g)" stroke-width="1.46" opacity="0.49"/><circle cx="232" cy="376" r="126" fill="none" stroke="url(#geo-exp-g)" stroke-width="1.58" opacity="0.57"/><circle cx="240" cy="370" r="152" fill="none" stroke="url(#geo-exp-g)" stroke-width="1.70" opacity="0.65"/><circle cx="248" cy="364" r="178" fill="none" stroke="url(#geo-exp-g)" stroke-width="1.82" opacity="0.73"/><circle cx="256" cy="358" r="204" fill="none" stroke="url(#geo-exp-g)" stroke-width="1.94" opacity="0.81"/><circle cx="264" cy="352" r="230" fill="none" stroke="url(#geo-exp-g)" stroke-width="2.06" opacity="0.89"/><circle cx="440.2" cy="204.2" r="12" fill="none" style="stroke:var(--geo-a)" stroke-width="2" class="geo-pulse"/><circle cx="440.2" cy="204.2" r="5" style="fill:var(--geo-a)"/><circle cx="200" cy="400" r="4" style="fill:var(--geo-b)"/></svg>
   <div class="container">
     <ck-journey [step]="3" place="My Work Experience" mood="confident" note="Where I learned to build software for real users."/>
+    <!-- one logo tile (or initial badge) per employer, reused on the strip and the cards -->
+    <ng-template #orgTile let-job>
+      @if (job.logo) {
+        <img class="org-logo" [src]="job.logo" alt="" height="30" loading="lazy">
+      } @else {
+        <span class="org-logo org-logo--mono" aria-hidden="true">{{ job.company.charAt(0) }}</span>
+      }
+    </ng-template>
     <div class="eyebrow">Career Timeline</div>
     <h2>Professional Experience</h2>
 
@@ -532,7 +546,7 @@
           </svg>
         </span>
         <div class="ers-role">Software Engineer</div>
-        <div class="ers-co">Flyboard Ventures</div>
+        <div class="ers-logo"><ng-container *ngTemplateOutlet="orgTile; context: { $implicit: experience[4] }" /></div>
         <div class="ers-year">Aug 2022</div>
       </div>
 
@@ -558,7 +572,7 @@
           </svg>
         </span>
         <div class="ers-role">Software Engineer</div>
-        <div class="ers-co">Texala</div>
+        <div class="ers-logo"><ng-container *ngTemplateOutlet="orgTile; context: { $implicit: experience[3] }" /></div>
         <div class="ers-year">May 2023</div>
       </div>
 
@@ -583,7 +597,7 @@
           </svg>
         </span>
         <div class="ers-role">SWE · Aviation AI</div>
-        <div class="ers-co">Nexsys — Accelya</div>
+        <div class="ers-logo"><ng-container *ngTemplateOutlet="orgTile; context: { $implicit: experience[2] }" /></div>
         <div class="ers-year">Dec 2023</div>
       </div>
 
@@ -616,7 +630,7 @@
           </svg>
         </span>
         <div class="ers-role">Senior Software Engineer</div>
-        <div class="ers-co">Infosys — Bank of America</div>
+        <div class="ers-logo"><ng-container *ngTemplateOutlet="orgTile; context: { $implicit: experience[1] }" /></div>
         <div class="ers-year">Nov 2025</div>
       </div>
 
@@ -635,8 +649,8 @@
             </g>
           </svg>
         </span>
-        <div class="ers-role">Software Engineer II</div>
-        <div class="ers-co">Deloitte USI · Agentic AI</div>
+        <div class="ers-role">{{ profile.role.title }}</div>
+        <div class="ers-logo"><ng-container *ngTemplateOutlet="orgTile; context: { $implicit: experience[0] }" /></div>
         <div class="ers-year">NOW ✦</div>
       </div>
 
@@ -651,6 +665,7 @@
             <div class="tl-head">
               <div class="tl-company-info">
                 <div class="tl-company">
+                  <ng-container *ngTemplateOutlet="orgTile; context: { $implicit: job }" />
                   {{ job.company }}
                   @if (job.isPresent) { <span class="present-badge">● Current</span> }
                 </div>
@@ -677,17 +692,17 @@
                       <stop offset="100%" stop-color="#0B1A05"/>
                     </linearGradient>
                     <linearGradient id="blr-build" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#86BC25"/>
-                      <stop offset="55%" stop-color="#26890D"/>
+                      <stop offset="0%" stop-color="#6EC63A"/>
+                      <stop offset="55%" stop-color="#1F7A0B"/>
                       <stop offset="100%" stop-color="#00ABAB"/>
                     </linearGradient>
                     <linearGradient id="blr-glass" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stop-color="#00ABAB" stop-opacity="0.9"/>
-                      <stop offset="100%" stop-color="#26890D" stop-opacity="0.35"/>
+                      <stop offset="100%" stop-color="#1F7A0B" stop-opacity="0.35"/>
                     </linearGradient>
                     <linearGradient id="blr-ground" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stop-color="#86BC25" stop-opacity="0"/>
-                      <stop offset="50%" stop-color="#86BC25"/>
+                      <stop offset="0%" stop-color="#6EC63A" stop-opacity="0"/>
+                      <stop offset="50%" stop-color="#6EC63A"/>
                       <stop offset="100%" stop-color="#00ABAB" stop-opacity="0"/>
                     </linearGradient>
                   </defs>
@@ -717,7 +732,7 @@
                   </g>
                   <rect x="247" y="26" width="26" height="11" fill="url(#blr-build)" opacity="0.72"/>
                   <path d="M247,26 Q260,6 273,26 Z" fill="url(#blr-build)" opacity="0.9"/>
-                  <line x1="260" y1="11" x2="260" y2="4" stroke="#86BC25" stroke-width="1.4"/>
+                  <line x1="260" y1="11" x2="260" y2="4" stroke="#6EC63A" stroke-width="1.4"/>
                   <path d="M206,36 Q211,28 216,36 Z" fill="url(#blr-build)" opacity="0.7"/>
                   <path d="M304,36 Q309,28 314,36 Z" fill="url(#blr-build)" opacity="0.7"/>
                   <!-- UB City: tall tower with the crown -->
@@ -743,7 +758,7 @@
                     <rect x="494" y="36" width="3" height="2"/><rect x="432" y="34" width="3" height="2"/>
                   </g>
                   <line x1="0" y1="65" x2="600" y2="65" stroke="url(#blr-ground)" stroke-width="1.6"/>
-                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#86BC25" letter-spacing="3">BENGALURU</text>
+                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#6EC63A" letter-spacing="3">BENGALURU</text>
                 </svg>
               }
               @if (job.location === 'Pune, India') {
@@ -751,9 +766,9 @@
                 <svg viewBox="0 0 600 82" width="100%" height="82" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" class="city-svg city-svg-strip city-svg-night city-svg-pune">
                   <defs>
                     <linearGradient id="pun-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000"/><stop offset="100%" stop-color="#0B1A05"/></linearGradient>
-                    <linearGradient id="pun-build" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#86BC25"/><stop offset="55%" stop-color="#26890D"/><stop offset="100%" stop-color="#00ABAB"/></linearGradient>
-                    <linearGradient id="pun-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00ABAB" stop-opacity="0.9"/><stop offset="100%" stop-color="#26890D" stop-opacity="0.35"/></linearGradient>
-                    <linearGradient id="pun-ground" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#86BC25" stop-opacity="0"/><stop offset="50%" stop-color="#86BC25"/><stop offset="100%" stop-color="#00ABAB" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="pun-build" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6EC63A"/><stop offset="55%" stop-color="#1F7A0B"/><stop offset="100%" stop-color="#00ABAB"/></linearGradient>
+                    <linearGradient id="pun-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00ABAB" stop-opacity="0.9"/><stop offset="100%" stop-color="#1F7A0B" stop-opacity="0.35"/></linearGradient>
+                    <linearGradient id="pun-ground" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6EC63A" stop-opacity="0"/><stop offset="50%" stop-color="#6EC63A"/><stop offset="100%" stop-color="#00ABAB" stop-opacity="0"/></linearGradient>
                   </defs>
                   <rect x="0" y="0" width="600" height="82" fill="url(#pun-sky)"/>
                   <!-- Sinhagad hills (back) -->
@@ -775,7 +790,7 @@
                   </g>
                   <rect x="184" y="34" width="28" height="10" fill="url(#pun-build)" opacity="0.65"/>
                   <path d="M186,34 Q198,18 210,34 Z" fill="url(#pun-build)" opacity="0.88"/>
-                  <line x1="198" y1="22" x2="198" y2="15" stroke="#86BC25" stroke-width="1.3"/>
+                  <line x1="198" y1="22" x2="198" y2="15" stroke="#6EC63A" stroke-width="1.3"/>
                   <!-- Hinjewadi IT towers -->
                   <rect x="268" y="18" width="22" height="47" fill="url(#pun-glass)" opacity="0.7"/>
                   <rect x="294" y="30" width="18" height="35" fill="url(#pun-glass)" opacity="0.5"/>
@@ -789,7 +804,7 @@
                   <ellipse cx="578" cy="57" rx="13" ry="9" fill="url(#pun-build)" opacity="0.28"/>
                   <g fill="#B9E07A" opacity="0.85"><rect x="272" y="24" width="3" height="2"/><rect x="281" y="34" width="3" height="2"/><rect x="272" y="46" width="3" height="2"/><rect x="321" y="20" width="3" height="2"/><rect x="332" y="28" width="3" height="2"/><rect x="321" y="40" width="3" height="2"/><rect x="332" y="52" width="3" height="2"/><rect x="348" y="36" width="3" height="2"/><rect x="298" y="40" width="3" height="2"/><rect x="370" y="44" width="3" height="2"/></g>
                   <line x1="0" y1="65" x2="600" y2="65" stroke="url(#pun-ground)" stroke-width="1.6"/>
-                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#86BC25" letter-spacing="3">PUNE</text>
+                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#6EC63A" letter-spacing="3">PUNE</text>
                 </svg>
               }
               @if (job.location === 'Mumbai, India') {
@@ -797,9 +812,9 @@
                 <svg viewBox="0 0 600 82" width="100%" height="82" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" class="city-svg city-svg-strip city-svg-night city-svg-mumbai">
                   <defs>
                     <linearGradient id="mum-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000"/><stop offset="100%" stop-color="#0B1A05"/></linearGradient>
-                    <linearGradient id="mum-build" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#86BC25"/><stop offset="55%" stop-color="#0D8390"/><stop offset="100%" stop-color="#62B5E5"/></linearGradient>
+                    <linearGradient id="mum-build" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6EC63A"/><stop offset="55%" stop-color="#0D8390"/><stop offset="100%" stop-color="#62B5E5"/></linearGradient>
                     <linearGradient id="mum-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#62B5E5" stop-opacity="0.9"/><stop offset="100%" stop-color="#0D8390" stop-opacity="0.35"/></linearGradient>
-                    <linearGradient id="mum-ground" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#86BC25" stop-opacity="0"/><stop offset="50%" stop-color="#86BC25"/><stop offset="100%" stop-color="#62B5E5" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="mum-ground" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6EC63A" stop-opacity="0"/><stop offset="50%" stop-color="#6EC63A"/><stop offset="100%" stop-color="#62B5E5" stop-opacity="0"/></linearGradient>
                   </defs>
                   <rect x="0" y="0" width="600" height="82" fill="url(#mum-sky)"/>
                   <!-- Arabian Sea -->
@@ -822,7 +837,7 @@
                   <line x1="200" y1="56" x2="390" y2="56" stroke="url(#mum-build)" stroke-width="2.4" opacity="0.8"/>
                   <path d="M262,56 L268,16 L274,56 Z" fill="url(#mum-build)" opacity="0.85"/>
                   <path d="M318,56 L324,22 L330,56 Z" fill="url(#mum-build)" opacity="0.8"/>
-                  <g stroke="#86BC25" stroke-width="0.7" opacity="0.65">
+                  <g stroke="#6EC63A" stroke-width="0.7" opacity="0.65">
                     <line x1="268" y1="20" x2="210" y2="56"/><line x1="268" y1="24" x2="226" y2="56"/><line x1="268" y1="28" x2="242" y2="56"/>
                     <line x1="268" y1="20" x2="300" y2="56"/><line x1="268" y1="24" x2="288" y2="56"/>
                     <line x1="324" y1="26" x2="300" y2="56"/><line x1="324" y1="26" x2="352" y2="56"/><line x1="324" y1="30" x2="372" y2="56"/><line x1="324" y1="30" x2="312" y2="56"/>
@@ -839,7 +854,7 @@
                   <rect x="568" y="40" width="20" height="25" fill="url(#mum-glass)" opacity="0.38"/>
                   <g fill="#B9E07A" opacity="0.85"><rect x="409" y="14" width="3" height="2"/><rect x="418" y="24" width="3" height="2"/><rect x="409" y="36" width="3" height="2"/><rect x="418" y="48" width="3" height="2"/><rect x="434" y="28" width="3" height="2"/><rect x="457" y="22" width="3" height="2"/><rect x="465" y="34" width="3" height="2"/><rect x="457" y="46" width="3" height="2"/><rect x="500" y="30" width="3" height="2"/><rect x="546" y="34" width="3" height="2"/><rect x="480" y="38" width="3" height="2"/></g>
                   <line x1="0" y1="65" x2="600" y2="65" stroke="url(#mum-ground)" stroke-width="1.6"/>
-                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#86BC25" letter-spacing="3">MUMBAI</text>
+                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#6EC63A" letter-spacing="3">MUMBAI</text>
                 </svg>
               }
               @if (job.location === 'Chandigarh, India') {
@@ -847,9 +862,9 @@
                 <svg viewBox="0 0 600 82" width="100%" height="82" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" class="city-svg city-svg-strip city-svg-night city-svg-chandigarh">
                   <defs>
                     <linearGradient id="chd-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000"/><stop offset="100%" stop-color="#0B1A05"/></linearGradient>
-                    <linearGradient id="chd-build" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A6D86E"/><stop offset="55%" stop-color="#43B02A"/><stop offset="100%" stop-color="#00ABAB"/></linearGradient>
-                    <linearGradient id="chd-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00ABAB" stop-opacity="0.9"/><stop offset="100%" stop-color="#43B02A" stop-opacity="0.35"/></linearGradient>
-                    <linearGradient id="chd-ground" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#A6D86E" stop-opacity="0"/><stop offset="50%" stop-color="#A6D86E"/><stop offset="100%" stop-color="#00ABAB" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="chd-build" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9ADB6B"/><stop offset="55%" stop-color="#3CB54A"/><stop offset="100%" stop-color="#00ABAB"/></linearGradient>
+                    <linearGradient id="chd-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00ABAB" stop-opacity="0.9"/><stop offset="100%" stop-color="#3CB54A" stop-opacity="0.35"/></linearGradient>
+                    <linearGradient id="chd-ground" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9ADB6B" stop-opacity="0"/><stop offset="50%" stop-color="#9ADB6B"/><stop offset="100%" stop-color="#00ABAB" stop-opacity="0"/></linearGradient>
                   </defs>
                   <rect x="0" y="0" width="600" height="82" fill="url(#chd-sky)"/>
                   <!-- Shivalik hills -->
@@ -858,7 +873,7 @@
                   <rect x="0" y="59" width="150" height="6" fill="url(#chd-glass)" opacity="0.28"/>
                   <path d="M6,62 h30 M50,62 h40 M104,62 h34" stroke="#00ABAB" stroke-width="0.8" opacity="0.55"/>
                   <!-- Open Hand monument -->
-                  <line x1="76" y1="58" x2="76" y2="38" stroke="#86BC25" stroke-width="2"/>
+                  <line x1="76" y1="58" x2="76" y2="38" stroke="#6EC63A" stroke-width="2"/>
                   <path d="M62,36 Q60,22 70,16 L72,24 L76,12 L80,24 L84,15 Q94,22 90,36 Q76,42 62,36 Z" fill="url(#chd-build)" opacity="0.92"/>
                   <!-- Palace of Assembly: block, hyperboloid tower, pyramid -->
                   <rect x="170" y="38" width="120" height="27" fill="url(#chd-build)" opacity="0.5"/>
@@ -878,7 +893,7 @@
                   <ellipse cx="582" cy="58" rx="14" ry="8" fill="url(#chd-build)" opacity="0.28"/>
                   <g fill="#B9E07A" opacity="0.85"><rect x="316" y="31" width="3" height="2"/><rect x="336" y="39" width="3" height="2"/><rect x="356" y="47" width="3" height="2"/><rect x="376" y="31" width="3" height="2"/><rect x="396" y="39" width="3" height="2"/><rect x="416" y="47" width="3" height="2"/><rect x="436" y="31" width="3" height="2"/><rect x="446" y="47" width="3" height="2"/></g>
                   <line x1="0" y1="65" x2="600" y2="65" stroke="url(#chd-ground)" stroke-width="1.6"/>
-                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#A6D86E" letter-spacing="3">CHANDIGARH</text>
+                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#9ADB6B" letter-spacing="3">CHANDIGARH</text>
                 </svg>
               }
             </div>
@@ -887,13 +902,79 @@
       }
     </div>
 
+    <article class="edu-card edu-card--grad fade-up" #fadeEl [attr.aria-label]="education.graduate.institution + ' — ' + education.graduate.degreeType">
+      <div class="edu-card-top">
+        @if (education.graduate.logo) {
+          <img class="edu-logo" [src]="education.graduate.logo" [alt]="education.graduate.institution + ' logo'" width="52" height="52" loading="lazy">
+        } @else {
+          <div class="edu-icon" aria-hidden="true">🎓</div>
+        }
+        <div class="edu-main">
+          <div class="edu-school">{{ education.graduate.institution }} ({{ education.graduate.institutionShort }})</div>
+          <div class="edu-deg">{{ education.graduate.degreeType }} · {{ education.graduate.field }}</div>
+          <div class="edu-year">Patna, India</div>
+        </div>
+        <span class="edu-status" [class.edu-status--confirmed]="pf.confirmed">{{ education.graduate.status }}</span>
+      </div>
+      <!-- Patna skyline: Golghar, Takht Sri Patna Sahib, the Ganga bridge, Buddha Smriti Park -->
+      <div class="edu-city" cityLights aria-label="Switch the city lights: Patna" title="Tap to switch the lights" style="display:block;width:100%;min-height:90px;overflow:visible">
+          <svg viewBox="0 0 600 82" width="100%" height="82" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" class="city-svg city-svg-strip city-svg-night city-svg-patna">
+                  <defs>
+                    <linearGradient id="pat-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000"/><stop offset="100%" stop-color="#0B1A05"/></linearGradient>
+                    <linearGradient id="pat-build" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6EC63A"/><stop offset="55%" stop-color="#1F7A0B"/><stop offset="100%" stop-color="#00ABAB"/></linearGradient>
+                    <linearGradient id="pat-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00ABAB" stop-opacity="0.9"/><stop offset="100%" stop-color="#1F7A0B" stop-opacity="0.35"/></linearGradient>
+                    <linearGradient id="pat-ground" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6EC63A" stop-opacity="0"/><stop offset="50%" stop-color="#6EC63A"/><stop offset="100%" stop-color="#00ABAB" stop-opacity="0"/></linearGradient>
+                  </defs>
+                  <rect x="0" y="0" width="600" height="82" fill="url(#pat-sky)"/>
+                  <!-- Ganga river -->
+                  <rect x="0" y="57" width="600" height="8" fill="url(#pat-glass)" opacity="0.2"/>
+                  <path d="M0,61 q12,-3 24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0 t24,0" stroke="#00ABAB" stroke-width="0.8" opacity="0.5"/>
+                  <!-- Golghar: the beehive granary with its two spiral stairways -->
+                  <path d="M40,65 Q46,26 84,15 Q122,26 128,65 Z" fill="url(#pat-build)" opacity="0.78"/>
+                  <path d="M36,65 L80,19 M132,65 L88,19" stroke="#6EC63A" stroke-width="1.4" opacity="0.75"/>
+                  <g stroke="#6EC63A" stroke-width="0.7" opacity="0.55"><line x1="46" y1="55" x2="54" y2="55"/><line x1="54" y1="46" x2="62" y2="46"/><line x1="62" y1="37" x2="70" y2="37"/><line x1="114" y1="55" x2="122" y2="55"/><line x1="106" y1="46" x2="114" y2="46"/><line x1="98" y1="37" x2="106" y2="37"/></g>
+                  <rect x="81" y="6" width="6" height="10" fill="url(#pat-build)" opacity="0.9"/>
+                  <circle cx="84" cy="5" r="2" fill="#6EC63A"/>
+                  <!-- Takht Sri Patna Sahib -->
+                  <rect x="160" y="46" width="64" height="19" fill="url(#pat-build)" opacity="0.55"/>
+                  <path d="M176,46 Q192,18 208,46 Z" fill="url(#pat-build)" opacity="0.9"/>
+                  <line x1="192" y1="26" x2="192" y2="14" stroke="#6EC63A" stroke-width="1.3"/>
+                  <circle cx="192" cy="13" r="1.6" fill="#6EC63A"/>
+                  <path d="M164,46 Q169,35 174,46 Z M210,46 Q215,35 220,46 Z" fill="url(#pat-build)" opacity="0.78"/>
+                  <g fill="#000" opacity="0.5"><path d="M170,65 v-9 q3,-4 6,0 v9 Z"/><path d="M186,65 v-9 q3,-4 6,0 v9 Z"/><path d="M202,65 v-9 q3,-4 6,0 v9 Z"/></g>
+                  <!-- Ganga bridge: deck on piers, steel spans above -->
+                  <line x1="244" y1="52" x2="472" y2="52" stroke="url(#pat-build)" stroke-width="3" opacity="0.9"/>
+                  <g fill="url(#pat-build)" opacity="0.7"><rect x="262" y="52" width="4" height="13"/><rect x="310" y="52" width="4" height="13"/><rect x="358" y="52" width="4" height="13"/><rect x="406" y="52" width="4" height="13"/><rect x="454" y="52" width="4" height="13"/></g>
+                  <path d="M264,52 L288,34 L312,52 M312,52 L336,34 L360,52 M360,52 L384,34 L408,52 M408,52 L432,34 L456,52 M288,34 L336,34 M336,34 L384,34 M384,34 L432,34" stroke="url(#pat-build)" stroke-width="1.5" fill="none" opacity="0.85"/>
+                  <g stroke="#6EC63A" stroke-width="0.7" opacity="0.55"><line x1="288" y1="34" x2="288" y2="52"/><line x1="336" y1="34" x2="336" y2="52"/><line x1="384" y1="34" x2="384" y2="52"/><line x1="432" y1="34" x2="432" y2="52"/></g>
+                  <!-- Buddha Smriti Park stupa -->
+                  <rect x="484" y="57" width="64" height="8" fill="url(#pat-build)" opacity="0.6"/>
+                  <rect x="494" y="49" width="44" height="8" fill="url(#pat-build)" opacity="0.7"/>
+                  <path d="M498,49 Q516,22 534,49 Z" fill="url(#pat-build)" opacity="0.9"/>
+                  <rect x="514" y="9" width="4" height="15" fill="url(#pat-build)" opacity="0.9"/>
+                  <rect x="510" y="14" width="12" height="2" fill="#6EC63A"/><rect x="511" y="19" width="10" height="2" fill="#6EC63A"/>
+                  <circle cx="516" cy="7" r="2" fill="#6EC63A"/>
+                  <!-- Patna towers -->
+                  <rect x="560" y="26" width="14" height="39" fill="url(#pat-glass)" opacity="0.55"/>
+                  <rect x="578" y="36" width="14" height="29" fill="url(#pat-glass)" opacity="0.45"/>
+                  <g fill="#B9E07A" opacity="0.85"><rect x="563" y="32" width="3" height="2"/><rect x="568" y="42" width="3" height="2"/><rect x="563" y="52" width="3" height="2"/><rect x="581" y="42" width="3" height="2"/><rect x="586" y="50" width="3" height="2"/><rect x="167" y="54" width="3" height="2"/><rect x="213" y="54" width="3" height="2"/><rect x="190" y="38" width="3" height="2"/><rect x="293" y="46" width="3" height="2"/><rect x="341" y="46" width="3" height="2"/><rect x="389" y="46" width="3" height="2"/><rect x="437" y="46" width="3" height="2"/><rect x="500" y="53" width="3" height="2"/><rect x="528" y="53" width="3" height="2"/><rect x="80" y="44" width="3" height="2"/><rect x="88" y="52" width="3" height="2"/></g>
+                  <line x1="0" y1="65" x2="600" y2="65" stroke="url(#pat-ground)" stroke-width="1.6"/>
+                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#6EC63A" letter-spacing="3">PATNA</text>
+                </svg>
+      </div>
+    </article>
+
     <div class="edu-card fade-up" #fadeEl>
       <div class="edu-card-top">
-        <div class="edu-icon">🎓</div>
-        <div>
-          <div class="edu-school">Future Institute of Engineering and Management</div>
-          <div class="edu-deg">B.Tech · CGPA: 8.7</div>
-          <div class="edu-year">2014 – 2018 · Kolkata, India</div>
+        @if (education.undergraduate.logo) {
+          <img class="edu-logo edu-logo--tile" [src]="education.undergraduate.logo" [alt]="education.undergraduate.institution + ' logo'" height="52" loading="lazy">
+        } @else {
+          <div class="edu-icon" aria-hidden="true">🎓</div>
+        }
+        <div class="edu-main">
+          <div class="edu-school">{{ education.undergraduate.institution }}</div>
+          <div class="edu-deg">{{ education.undergraduate.degree }} · CGPA: {{ education.undergraduate.cgpa }}</div>
+          <div class="edu-year">{{ education.undergraduate.start }} – {{ education.undergraduate.end }} · {{ education.undergraduate.city }}</div>
         </div>
       </div>
       <!-- Kolkata skyline — full width below -->
@@ -901,9 +982,9 @@
           <svg viewBox="0 0 600 82" width="100%" height="82" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg" class="city-svg city-svg-strip city-svg-night city-svg-kolkata">
                   <defs>
                     <linearGradient id="kol-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000"/><stop offset="100%" stop-color="#0B1A05"/></linearGradient>
-                    <linearGradient id="kol-build" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#86BC25"/><stop offset="55%" stop-color="#26890D"/><stop offset="100%" stop-color="#00ABAB"/></linearGradient>
-                    <linearGradient id="kol-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00ABAB" stop-opacity="0.9"/><stop offset="100%" stop-color="#26890D" stop-opacity="0.35"/></linearGradient>
-                    <linearGradient id="kol-ground" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#86BC25" stop-opacity="0"/><stop offset="50%" stop-color="#86BC25"/><stop offset="100%" stop-color="#00ABAB" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="kol-build" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6EC63A"/><stop offset="55%" stop-color="#1F7A0B"/><stop offset="100%" stop-color="#00ABAB"/></linearGradient>
+                    <linearGradient id="kol-glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00ABAB" stop-opacity="0.9"/><stop offset="100%" stop-color="#1F7A0B" stop-opacity="0.35"/></linearGradient>
+                    <linearGradient id="kol-ground" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6EC63A" stop-opacity="0"/><stop offset="50%" stop-color="#6EC63A"/><stop offset="100%" stop-color="#00ABAB" stop-opacity="0"/></linearGradient>
                   </defs>
                   <rect x="0" y="0" width="600" height="82" fill="url(#kol-sky)"/>
                   <!-- Hooghly river -->
@@ -913,8 +994,8 @@
                   <rect x="24" y="40" width="120" height="25" fill="url(#kol-build)" opacity="0.5"/>
                   <rect x="60" y="30" width="48" height="10" fill="url(#kol-build)" opacity="0.62"/>
                   <path d="M66,30 Q84,4 102,30 Z" fill="url(#kol-build)" opacity="0.9"/>
-                  <line x1="84" y1="12" x2="84" y2="4" stroke="#86BC25" stroke-width="1.3"/>
-                  <circle cx="84" cy="3" r="1.6" fill="#86BC25"/>
+                  <line x1="84" y1="12" x2="84" y2="4" stroke="#6EC63A" stroke-width="1.3"/>
+                  <circle cx="84" cy="3" r="1.6" fill="#6EC63A"/>
                   <path d="M26,40 Q32,30 38,40 Z M130,40 Q136,30 142,40 Z" fill="url(#kol-build)" opacity="0.75"/>
                   <g fill="#000" opacity="0.5"><path d="M36,65 v-12 q4,-5 8,0 v12 Z"/><path d="M52,65 v-12 q4,-5 8,0 v12 Z"/><path d="M108,65 v-12 q4,-5 8,0 v12 Z"/><path d="M124,65 v-12 q4,-5 8,0 v12 Z"/></g>
                   <!-- Shaheed Minar -->
@@ -926,7 +1007,7 @@
                   <path d="M210,54 L250,14 L262,14 L262,54 Z M478,54 L438,14 L426,14 L426,54 Z" fill="url(#kol-build)" opacity="0.7"/>
                   <path d="M262,22 Q344,40 426,22" stroke="url(#kol-build)" stroke-width="3" fill="none" opacity="0.9"/>
                   <line x1="200" y1="54" x2="490" y2="54" stroke="url(#kol-build)" stroke-width="2.6" opacity="0.85"/>
-                  <g stroke="#86BC25" stroke-width="0.8" opacity="0.6">
+                  <g stroke="#6EC63A" stroke-width="0.8" opacity="0.6">
                     <line x1="262" y1="22" x2="290" y2="54"/><line x1="290" y1="28" x2="318" y2="54"/><line x1="318" y1="32" x2="344" y2="54"/>
                     <line x1="344" y1="32" x2="370" y2="54"/><line x1="370" y1="32" x2="398" y2="54"/><line x1="398" y1="28" x2="426" y2="54"/>
                     <line x1="290" y1="28" x2="290" y2="54"/><line x1="318" y1="32" x2="318" y2="54"/><line x1="344" y1="33" x2="344" y2="54"/><line x1="370" y1="32" x2="370" y2="54"/><line x1="398" y1="28" x2="398" y2="54"/>
@@ -938,7 +1019,7 @@
                   <rect x="566" y="30" width="18" height="35" fill="url(#kol-glass)" opacity="0.45"/>
                   <g fill="#B9E07A" opacity="0.85"><rect x="504" y="30" width="3" height="2"/><rect x="510" y="42" width="3" height="2"/><rect x="546" y="24" width="3" height="2"/><rect x="554" y="36" width="3" height="2"/><rect x="546" y="48" width="3" height="2"/><rect x="570" y="38" width="3" height="2"/><rect x="526" y="42" width="3" height="2"/></g>
                   <line x1="0" y1="65" x2="600" y2="65" stroke="url(#kol-ground)" stroke-width="1.6"/>
-                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#86BC25" letter-spacing="3">KOLKATA</text>
+                  <text x="300" y="78" text-anchor="middle" font-size="8" font-family="'Fira Code', monospace" font-weight="700" fill="#6EC63A" letter-spacing="3">KOLKATA</text>
                 </svg>
       </div>
     </div>
@@ -1043,17 +1124,6 @@
     </svg>
 
     <div class="how-grid" role="list" aria-label="How I take a problem to production">
-      <div class="how-center" role="presentation">
-        <span class="how-center-kicker">The FDE delivery loop</span>
-        <h3 class="how-center-title">Forward Deployed Engineering</h3>
-        <p class="how-center-copy">Work alongside users to find the real problem, fit the solution into their workflow, and stay through launch.</p>
-        <p class="how-center-flow">Discover <i>→</i> Architect <i>→</i> Build <i>→</i> Ship <i>→</i> Demo</p>
-        <div class="how-center-proof" aria-label="Delivery evidence">
-          <span><b>3</b><small>live AI products</small></span>
-          <span><b>637</b><small>automated tests</small></span>
-          <span><b>13</b><small>Indian languages</small></span>
-        </div>
-      </div>
       @for (card of deployCards; track card.name; let i = $index) {
         <div class="how-item fade-up" role="listitem" #fadeEl [style.--c]="card.color" [style.--i]="$index">
           <article class="how-card" (pointermove)="howTilt($event)" (pointerleave)="howTiltReset($event)">
@@ -1080,11 +1150,11 @@
                     <rect x="170" y="12" width="144" height="122" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
                     <text x="182" y="34" font-family="'Fira Code', monospace" font-size="11.5" font-weight="700" fill="#1e293b">Client Problem</text>
                     <g font-family="'Fira Code', monospace" font-size="9" fill="#334155">
-                      <g class="fx-pop fx-p1"><circle cx="186" cy="50" r="2" fill="#43B02A"/><text x="194" y="53">Pain points?</text></g>
-                      <g class="fx-pop fx-p2"><circle cx="186" cy="66" r="2" fill="#43B02A"/><text x="194" y="69">Goals?</text></g>
-                      <g class="fx-pop fx-p3"><circle cx="186" cy="82" r="2" fill="#43B02A"/><text x="194" y="85">Users?</text></g>
-                      <g class="fx-pop fx-p4"><circle cx="186" cy="98" r="2" fill="#43B02A"/><text x="194" y="101">Current process?</text></g>
-                      <g class="fx-pop fx-p5"><circle cx="186" cy="114" r="2" fill="#43B02A"/><text x="194" y="117">Success metrics?</text></g>
+                      <g class="fx-pop fx-p1"><circle cx="186" cy="50" r="2" fill="#3CB54A"/><text x="194" y="53">Pain points?</text></g>
+                      <g class="fx-pop fx-p2"><circle cx="186" cy="66" r="2" fill="#3CB54A"/><text x="194" y="69">Goals?</text></g>
+                      <g class="fx-pop fx-p3"><circle cx="186" cy="82" r="2" fill="#3CB54A"/><text x="194" y="85">Users?</text></g>
+                      <g class="fx-pop fx-p4"><circle cx="186" cy="98" r="2" fill="#3CB54A"/><text x="194" y="101">Current process?</text></g>
+                      <g class="fx-pop fx-p5"><circle cx="186" cy="114" r="2" fill="#3CB54A"/><text x="194" y="117">Success metrics?</text></g>
                     </g>
                     <g class="fx-bob">
                       <path d="M258 203C258 183 270 175 288 173C306 175 318 183 318 203Z" fill="#cdb48f"/>
@@ -1114,20 +1184,20 @@
                     <rect x="168" y="12" width="148" height="140" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
                     <text x="176" y="30" font-family="'Fira Code', monospace" font-size="10.5" font-weight="700" fill="#1e293b">Requirements</text>
                     <g font-family="'Fira Code', monospace" font-size="8.5" fill="#334155">
-                      <circle cx="180" cy="42" r="1.8" fill="#43B02A"/><text x="187" y="45">User Stories</text>
-                      <circle cx="180" cy="55" r="1.8" fill="#43B02A"/><text x="187" y="58">Data Sources</text>
-                      <circle cx="180" cy="68" r="1.8" fill="#43B02A"/><text x="187" y="71">Constraints</text>
-                      <circle cx="180" cy="81" r="1.8" fill="#43B02A"/><text x="187" y="84">MVP Scope</text>
+                      <circle cx="180" cy="42" r="1.8" fill="#3CB54A"/><text x="187" y="45">User Stories</text>
+                      <circle cx="180" cy="55" r="1.8" fill="#3CB54A"/><text x="187" y="58">Data Sources</text>
+                      <circle cx="180" cy="68" r="1.8" fill="#3CB54A"/><text x="187" y="71">Constraints</text>
+                      <circle cx="180" cy="81" r="1.8" fill="#3CB54A"/><text x="187" y="84">MVP Scope</text>
                     </g>
                     <g class="fx-wiggle fx-w1"><rect x="262" y="22" width="22" height="18" fill="#d9f99d" transform="rotate(-6 273 31)"/></g><g class="fx-wiggle fx-w2"><rect x="288" y="40" width="22" height="18" fill="#99f6e4" transform="rotate(5 299 49)"/></g><g class="fx-wiggle fx-w3"><rect x="264" y="46" width="20" height="16" fill="#bbf7d0" transform="rotate(4 274 54)"/></g>
                     <g font-family="'Fira Code', monospace" font-size="8" fill="#1e293b">
-                      <rect class="fx-lit fx-l1" x="176" y="96" width="40" height="20" rx="3" fill="#f1f8e6" stroke="#43B02A"/><text x="196" y="109" text-anchor="middle">Frontend</text>
-                      <rect class="fx-lit fx-l2" x="226" y="96" width="26" height="20" rx="3" fill="#f1f8e6" stroke="#43B02A"/><text x="239" y="109" text-anchor="middle">API</text>
-                      <rect class="fx-lit fx-l3" x="262" y="96" width="28" height="20" rx="3" fill="#f1f8e6" stroke="#43B02A"/><text x="276" y="109" text-anchor="middle">LLM</text>
-                      <rect class="fx-lit fx-l4" x="222" y="128" width="40" height="18" rx="3" fill="#f1f8e6" stroke="#43B02A"/><text x="242" y="140" text-anchor="middle">VectorDB</text>
-                      <rect class="fx-lit fx-l5" x="270" y="128" width="40" height="18" rx="3" fill="#f1f8e6" stroke="#43B02A"/><text x="290" y="140" text-anchor="middle">Tools</text>
+                      <rect class="fx-lit fx-l1" x="176" y="96" width="40" height="20" rx="3" fill="#f1f8e6" stroke="#3CB54A"/><text x="196" y="109" text-anchor="middle">Frontend</text>
+                      <rect class="fx-lit fx-l2" x="226" y="96" width="26" height="20" rx="3" fill="#f1f8e6" stroke="#3CB54A"/><text x="239" y="109" text-anchor="middle">API</text>
+                      <rect class="fx-lit fx-l3" x="262" y="96" width="28" height="20" rx="3" fill="#f1f8e6" stroke="#3CB54A"/><text x="276" y="109" text-anchor="middle">LLM</text>
+                      <rect class="fx-lit fx-l4" x="222" y="128" width="40" height="18" rx="3" fill="#f1f8e6" stroke="#3CB54A"/><text x="242" y="140" text-anchor="middle">VectorDB</text>
+                      <rect class="fx-lit fx-l5" x="270" y="128" width="40" height="18" rx="3" fill="#f1f8e6" stroke="#3CB54A"/><text x="290" y="140" text-anchor="middle">Tools</text>
                     </g>
-                    <path class="fx-flow" d="M216 106h10M252 106h10M239 116v12M276 116v12" stroke="#43B02A" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/><path d="M222 102l5 4-5 4zM258 102l5 4-5 4z" fill="#43B02A"/>
+                    <path class="fx-flow" d="M216 106h10M252 106h10M239 116v12M276 116v12" stroke="#3CB54A" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/><path d="M222 102l5 4-5 4zM258 102l5 4-5 4z" fill="#3CB54A"/>
                     <g transform="translate(4 20) scale(.76)"><g class="fx-breathe">
                       <use href="#fx-body"/>
                       <g class="fx-headmove"><use href="#fx-head"/><ng-container *ngTemplateOutlet="fxEyes; context: {dx: 3, dy: -2.5}"/><ng-container *ngTemplateOutlet="fxExThink"/></g>
@@ -1143,11 +1213,11 @@
                     <rect x="150" y="46" width="160" height="100" rx="7" fill="url(#fx-screen)" stroke="#475569" stroke-width="3"/>
                     <circle cx="160" cy="55" r="2.2" fill="#f87171"/><circle cx="168" cy="55" r="2.2" fill="#fbbf24"/><circle cx="176" cy="55" r="2.2" fill="#4ade80"/>
                     <g stroke-width="4.2" stroke-linecap="round" fill="none">
-                      <path class="fx-type fx-t1" d="M160 70h34" stroke="#86BC25"/><path class="fx-type fx-t2" d="M160 82h58" stroke="#2dd4bf"/><path class="fx-type fx-t3" d="M172 94h42" stroke="#d9f99d"/><path class="fx-type fx-t4" d="M172 106h30" stroke="#e2e8f0"/><path class="fx-type fx-t5" d="M160 118h50" stroke="#86BC25"/>
+                      <path class="fx-type fx-t1" d="M160 70h34" stroke="#6EC63A"/><path class="fx-type fx-t2" d="M160 82h58" stroke="#2dd4bf"/><path class="fx-type fx-t3" d="M172 94h42" stroke="#d9f99d"/><path class="fx-type fx-t4" d="M172 106h30" stroke="#e2e8f0"/><path class="fx-type fx-t5" d="M160 118h50" stroke="#6EC63A"/>
                       <path class="fx-type fx-t6" d="M226 70h66" stroke="#5eead4"/><path class="fx-type fx-t7" d="M226 82h40" stroke="#bef264"/><path class="fx-type fx-t8" d="M238 94h48" stroke="#2dd4bf"/><path class="fx-type fx-t9" d="M226 106h58" stroke="#d9f99d"/><path class="fx-type fx-t10" d="M226 118h30" stroke="#e2e8f0"/>
                     </g>
                     <path d="M138 148H318L328 166H128Z" fill="#cbd5e1"/><path d="M138 148H318" stroke="#94a3b8" stroke-width="2"/>
-                    <path class="fx-flash" d="M286 8l-16 26h12l-7 24 21-31h-13z" fill="#a3e635" stroke="#43B02A" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path class="fx-flash" d="M286 8l-16 26h12l-7 24 21-31h-13z" fill="#a3e635" stroke="#3CB54A" stroke-width="1.6" stroke-linejoin="round"/>
                     <path class="fx-twinkle" d="M214 20l2.6 7.4 7.4 2.6-7.4 2.6-2.6 7.4-2.6-7.4-7.4-2.6 7.4-2.6z M246 36l1.8 5 5 1.8-5 1.8-1.8 5-1.8-5-5-1.8 5-1.8z" fill="#fff" opacity=".95"/>
                     <g transform="translate(4 20) scale(.76)"><g class="fx-breathe">
                       <use href="#fx-body"/>
@@ -1163,11 +1233,11 @@
                     <rect x="164" y="10" width="152" height="140" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
                     <text x="172" y="28" font-family="'Fira Code', monospace" font-size="8.5" font-weight="700" fill="#1e293b">Testing &amp; Deploy</text>
                     <g font-family="'Fira Code', monospace" font-size="8" fill="#334155">
-                      <g class="fx-pop fx-p1"><circle cx="178" cy="44" r="5" fill="#43B02A"/><path d="M175.5 44l2 2 3.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="47">API Integration</text></g>
-                      <g class="fx-pop fx-p2"><circle cx="178" cy="62" r="5" fill="#43B02A"/><path d="M175.5 62l2 2 3.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="65">AI Evaluation</text></g>
-                      <g class="fx-pop fx-p3"><circle cx="178" cy="80" r="5" fill="#43B02A"/><path d="M175.5 80l2 2 3.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="83">Security Checks</text></g>
-                      <g class="fx-pop fx-p4"><circle cx="178" cy="98" r="5" fill="#43B02A"/><path d="M175.5 98l2 2 3.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="101">Performance</text></g>
-                      <g class="fx-pop fx-p5"><circle cx="178" cy="116" r="5" fill="#43B02A"/><path d="M175.5 116l2 2 3.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="119">Deploy to Cloud</text></g>
+                      <g class="fx-pop fx-p1"><circle cx="178" cy="44" r="5" fill="#3CB54A"/><path d="M175.5 44l2 2 3.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="47">API Integration</text></g>
+                      <g class="fx-pop fx-p2"><circle cx="178" cy="62" r="5" fill="#3CB54A"/><path d="M175.5 62l2 2 3.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="65">AI Evaluation</text></g>
+                      <g class="fx-pop fx-p3"><circle cx="178" cy="80" r="5" fill="#3CB54A"/><path d="M175.5 80l2 2 3.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="83">Security Checks</text></g>
+                      <g class="fx-pop fx-p4"><circle cx="178" cy="98" r="5" fill="#3CB54A"/><path d="M175.5 98l2 2 3.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="101">Performance</text></g>
+                      <g class="fx-pop fx-p5"><circle cx="178" cy="116" r="5" fill="#3CB54A"/><path d="M175.5 116l2 2 3.6-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="187" y="119">Deploy to Cloud</text></g>
                     </g>
                     <path d="M264 18V140" stroke="#e2e8f0" stroke-width="2"/>
                     <text x="290" y="42" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="800" fill="#232f3e">aws</text><path d="M276 47Q290 55 304 47" stroke="#ff9900" stroke-width="2.4" fill="none" stroke-linecap="round"/>
@@ -1187,12 +1257,12 @@
                     <rect x="158" y="12" width="156" height="128" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
                     <text x="168" y="31" font-family="'Fira Code', monospace" font-size="11" font-weight="700" fill="#1e293b">Final Demo</text>
                     <g font-family="'Fira Code', monospace" font-size="8.5" fill="#334155">
-                      <g class="fx-pop fx-p1"><rect x="168" y="40" width="8" height="8" rx="1.5" fill="#43B02A"/><path d="M169.6 44l2 2 3-3.6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="47.5">Working Product</text></g>
-                      <g class="fx-pop fx-p2"><rect x="168" y="54" width="8" height="8" rx="1.5" fill="#43B02A"/><path d="M169.6 58l2 2 3-3.6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="61.5">Business Impact</text></g>
-                      <g class="fx-pop fx-p3"><rect x="168" y="68" width="8" height="8" rx="1.5" fill="#43B02A"/><path d="M169.6 72l2 2 3-3.6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="75.5">Cost &amp; Scalability</text></g>
-                      <g class="fx-pop fx-p4"><rect x="168" y="82" width="8" height="8" rx="1.5" fill="#43B02A"/><path d="M169.6 86l2 2 3-3.6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="89.5">Next Steps</text></g>
+                      <g class="fx-pop fx-p1"><rect x="168" y="40" width="8" height="8" rx="1.5" fill="#3CB54A"/><path d="M169.6 44l2 2 3-3.6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="47.5">Working Product</text></g>
+                      <g class="fx-pop fx-p2"><rect x="168" y="54" width="8" height="8" rx="1.5" fill="#3CB54A"/><path d="M169.6 58l2 2 3-3.6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="61.5">Business Impact</text></g>
+                      <g class="fx-pop fx-p3"><rect x="168" y="68" width="8" height="8" rx="1.5" fill="#3CB54A"/><path d="M169.6 72l2 2 3-3.6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="75.5">Cost &amp; Scalability</text></g>
+                      <g class="fx-pop fx-p4"><rect x="168" y="82" width="8" height="8" rx="1.5" fill="#3CB54A"/><path d="M169.6 86l2 2 3-3.6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="89.5">Next Steps</text></g>
                     </g>
-                    <g fill="#86BC25"><rect class="fx-grow fx-g1" x="236" y="110" width="12" height="18" rx="2"/><rect class="fx-grow fx-g2" x="252" y="102" width="12" height="26" rx="2"/><rect class="fx-grow fx-g3" x="268" y="94" width="12" height="34" rx="2"/><rect class="fx-grow fx-g4" x="284" y="84" width="12" height="44" rx="2"/></g>
+                    <g fill="#6EC63A"><rect class="fx-grow fx-g1" x="236" y="110" width="12" height="18" rx="2"/><rect class="fx-grow fx-g2" x="252" y="102" width="12" height="26" rx="2"/><rect class="fx-grow fx-g3" x="268" y="94" width="12" height="34" rx="2"/><rect class="fx-grow fx-g4" x="284" y="84" width="12" height="44" rx="2"/></g>
                     <path class="fx-draw" d="M232 106L256 96L274 90L300 68" stroke="#00ABAB" stroke-width="3" stroke-dasharray="80" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="fx-arrowhead" d="M290 66L302 66L302 78" stroke="#00ABAB" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
                     <path d="M168 128H224" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
                     <g transform="translate(4 20) scale(.76)"><g class="fx-breathe">
@@ -1236,7 +1306,7 @@
     </ul>
 
     <div class="skills-grid fde-grid">
-      @for (skill of skills; track skill.title) {
+      @for (skill of skillsShown; track skill.title) {
         <div class="skill-card fde-card fade-up" #fadeEl>
           <div class="fde-card-top">
             <div class="skill-title" [ngClass]="'color-' + skill.color">{{ skill.title }}</div>
@@ -1251,7 +1321,7 @@
           }
           <p class="fde-what">{{ skill.what }}</p>
           <div class="skill-items">
-            @for (item of skill.labels; track item) {
+            @for (item of skill.labels.slice(0, 4); track item) {
               <span class="skill-item tag" [ngClass]="'tag-' + skill.color">{{ item }}</span>
             }
           </div>
@@ -1273,7 +1343,7 @@
       </div>
       <div>
         <h2 class="oss-h">I Don't Just Use Open Source. I Contribute to It.</h2>
-        <p class="oss-sub"><b>{{ openSource.length }} merged contributions</b> to libraries that Python and AI developers use every day: pypdf · fontTools · Pillow · fpdf2 · trafilatura · pydantic-extra-types · txtai · kornia · tox · mistune · Docling · docTR · Joblib · Sentence Transformers · NLTK · Authlib.</p>
+        <p class="oss-sub"><b>{{ pf.ctx['claimPRs'] }} merged contributions</b> to libraries that Python and AI developers use every day: pypdf · fontTools · Pillow · fpdf2 · trafilatura · pydantic-extra-types · txtai · kornia · tox · mistune · Docling · docTR · Joblib · Sentence Transformers · NLTK · Authlib.</p>
       </div>
     </div>
     <!-- Community recognition: NeuML's txtai v9.15.0 release announcement -->
@@ -1301,7 +1371,7 @@
           <b class="rec-hl" style="--d:5s">learning</b> together.</p>
         <div class="rec-links">
           <a href="https://github.com/neuml/txtai/releases/tag/v9.15.0" target="_blank" rel="noopener">Release notes ↗</a>
-          <a href="https://github.com/RavSinghChandan" target="_blank" rel="noopener">GitHub profile ↗</a>
+          <a [href]="profile.links.github" target="_blank" rel="noopener">GitHub profile ↗</a>
         </div>
       </div>
       <figure class="rec-fig">
@@ -1400,7 +1470,7 @@
 
     <div class="oss-grid">
       @for (o of ossVisible(); track o.pr) {
-        <a class="oss-card" [href]="o.pr" target="_blank" rel="noopener" [style.--lib]="libColor(o.repo)">
+        <a class="oss-card" [href]="o.pr" target="_blank" rel="noopener" [style.--lib]="libColor(o.repo)" [attr.title]="o.desc">
           <div class="oss-top">
             <span class="oss-repo">
               <i class="oss-lib-dot ck-spark" aria-hidden="true"></i>
@@ -1531,8 +1601,8 @@
             <path d="M28 10 L30 12 L33 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </span>
-        <div class="stl-label">Deloitte USI</div>
-        <div class="stl-sub">Agentic AI × Security<br>enterprise engineering</div>
+        <div class="stl-label">{{ profile.role.employer }}</div>
+        <div class="stl-sub">{{ profile.role.focus }}<br>{{ education.graduate.institutionShort }} {{ education.graduate.degreeShort }}</div>
         <div class="stl-year">NOW ✦</div>
       </div>
     </div>
@@ -1545,11 +1615,17 @@
       <div class="story-text-col">
         <div class="eyebrow">The Person Behind the Code</div>
         <h2 class="story-headline">Backend engineer → Forward Deployed Engineer</h2>
-        <p class="story-body">I spent 4 years building software for banks and airlines. Now I build AI that real people use.</p>
+        <p class="story-body">I spent {{ pf.ctx['years'] }} years building software for banks and airlines. Now I build AI that real people use.</p>
+        <div class="story-links">
+          <a class="story-link" [href]="profile.resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="story-link" [href]="profile.links.github" target="_blank" rel="noopener">GitHub</a>
+          <a class="story-link" [href]="profile.links.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
         <div class="story-stats">
-          <div class="st-stat"><span class="st-num">4+</span><span class="st-lbl">Years</span></div>
-          <div class="st-stat"><span class="st-num">3</span><span class="st-lbl">Live AI products</span></div>
-          <div class="st-stat"><span class="st-num">{{ openSource.length }}</span><span class="st-lbl">Merged PRs</span></div>
+          <div class="st-stat"><span class="st-num">{{ profile.role.yearsExperience }}</span><span class="st-lbl">Years</span></div>
+          <div class="st-stat"><span class="st-num">{{ profile.products.length }}</span><span class="st-lbl">Live AI products</span></div>
+          <div class="st-stat"><span class="st-num">{{ pf.ctx['claimPRs'] }}</span><span class="st-lbl">Merged PRs</span></div>
+          <div class="st-stat"><span class="st-num">{{ education.graduate.degreeShort }}</span><span class="st-lbl">{{ education.graduate.institutionShort }} · {{ education.graduate.fieldShort }}</span></div>
         </div>
       </div>
     </div>
@@ -1567,14 +1643,7 @@
         <span class="kg-key"><i class="kg-dot ck-spark" style="background:#FFB81C;box-shadow:0 0 10px #FFB81C"></i>Experience ({{ experience.length }})</span>
         <span class="kg-key"><i class="kg-dot ck-spark" style="background:#62B5E5;box-shadow:0 0 10px #62B5E5"></i>Technologies</span>
         <span class="kg-key"><i class="kg-dot ck-spark" style="background:#C4D600;box-shadow:0 0 10px #C4D600"></i>How I work</span>
-        <span class="kg-key"><i class="kg-dot ck-spark" style="background:#86BC25;box-shadow:0 0 10px #86BC25"></i>pypdf</span>
-        <span class="kg-key"><i class="kg-dot ck-spark" style="background:#fb7185"></i>joblib</span>
-        <span class="kg-key"><i class="kg-dot ck-spark" style="background:#f472b6"></i>sentence-transformers</span>
-        <span class="kg-key"><i class="kg-dot ck-spark" style="background:#E3E48D;box-shadow:0 0 10px #E3E48D"></i>NLTK</span>
-        <span class="kg-key"><i class="kg-dot ck-spark" style="background:#A0DCFF;box-shadow:0 0 10px #A0DCFF"></i>Authlib</span>
-        <span class="kg-key"><i class="kg-dot ck-spark" style="background:#7C9CFF;box-shadow:0 0 10px #7C9CFF"></i>fontTools</span>
-        <span class="kg-key"><i class="kg-dot ck-spark" style="background:#F87171;box-shadow:0 0 10px #F87171"></i>fpdf2</span>
-        <span class="kg-key"><i class="kg-dot ck-spark" style="background:#FB923C;box-shadow:0 0 10px #FB923C"></i>Pillow</span>
+        <span class="kg-key"><i class="kg-dot ck-spark" style="background:#6EC63A;box-shadow:0 0 10px #6EC63A"></i>Open source</span>
       </div>
     </div>
 
@@ -1599,7 +1668,7 @@
     <p class="kg-a11y">
       Projects: @for (p of projects; track p.num) { {{ p.title }}{{ $last ? '.' : ', ' }} }
       Experience: @for (e of experience; track e.company) { {{ e.company }}{{ $last ? '.' : ', ' }} }
-      Open source: {{ openSource.length }} pull requests merged by maintainers of pypdf, fontTools, Pillow, fpdf2, trafilatura, txtai, kornia, tox, mistune, Docling, docTR, pydantic-extra-types, joblib, Sentence Transformers, NLTK and Authlib.
+      Open source: {{ pf.ctx['claimPRs'] }} pull requests merged by maintainers of pypdf, fontTools, Pillow, fpdf2, trafilatura, txtai, kornia, tox, mistune, Docling, docTR, pydantic-extra-types, joblib, Sentence Transformers, NLTK and Authlib.
       How I work: @for (s of deployCards; track s.name) { {{ s.name }}{{ $last ? '.' : ', ' }} }
     </p>
   </div>
@@ -1614,69 +1683,69 @@
     <h2>Let's Build Something Real</h2>
     <p class="section-sub">Are you hiring for a Forward Deployed or AI agent role? Let's talk.</p>
     <div class="contact-cta">
-      <a href="mailto:ravchandan15@gmail.com" class="btn btn-primary" magnetic>
+      <a [href]="'mailto:' + profile.person.email" class="btn btn-primary" magnetic>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
         Email me
       </a>
-      <a href="Chandan_Kumar_Forward_Deployed_Engineer_Resume.pdf" target="_blank" class="btn btn-ghost">
+      <a [href]="profile.resume.pdf" target="_blank" class="btn btn-ghost">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Resume
       </a>
     </div>
 
     <div class="contact-grid fade-up" #fadeEl>
-      <a href="mailto:ravchandan15@gmail.com" class="contact-card" magnetic (pointermove)="spot($event)">
+      <a [href]="'mailto:' + profile.person.email" class="contact-card" magnetic (pointermove)="spot($event)">
         <div class="cc-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </div>
         <div class="cc-text">
           <div class="cc-label">Email</div>
-          <div class="cc-value">ravchandan15&#64;gmail.com</div>
+          <div class="cc-value">{{ profile.person.email }}</div>
         </div>
       </a>
-      <a href="https://www.linkedin.com/in/rav-chandan-kumar-singh-767374315/" target="_blank" class="contact-card" magnetic (pointermove)="spot($event)">
+      <a [href]="profile.links.linkedin" target="_blank" class="contact-card" magnetic (pointermove)="spot($event)">
         <div class="cc-icon" style="color:#0A66C2">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </div>
         <div class="cc-text">
           <div class="cc-label">LinkedIn</div>
-          <div class="cc-value">rav-chandan-kumar-singh</div>
+          <div class="cc-value">{{ slugOf(profile.links.linkedin) }}</div>
         </div>
       </a>
-      <a href="https://github.com/RavSinghChandan" target="_blank" class="contact-card" magnetic (pointermove)="spot($event)">
+      <a [href]="profile.links.github" target="_blank" class="contact-card" magnetic (pointermove)="spot($event)">
         <div class="cc-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
         </div>
         <div class="cc-text">
           <div class="cc-label">GitHub</div>
-          <div class="cc-value">RavSinghChandan</div>
+          <div class="cc-value">{{ profile.links.githubHandle }}</div>
         </div>
       </a>
-      <a href="https://www.youtube.com/@aiwithrav" target="_blank" class="contact-card">
+      <a [href]="profile.links.youtube" target="_blank" class="contact-card">
         <div class="cc-icon" style="color:#ef4444">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
         </div>
         <div class="cc-text">
           <div class="cc-label">YouTube</div>
-          <div class="cc-value">&#64;aiwithrav</div>
+          <div class="cc-value">{{ handleOf(profile.links.youtube) }}</div>
         </div>
       </a>
-      <a href="https://www.instagram.com/ai_with_rav/" target="_blank" class="contact-card">
+      <a [href]="profile.links.instagram" target="_blank" class="contact-card">
         <div class="cc-icon" style="color:#E1306C">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>
         </div>
         <div class="cc-text">
           <div class="cc-label">Instagram</div>
-          <div class="cc-value">&#64;ai_with_rav</div>
+          <div class="cc-value">{{ handleOf(profile.links.instagram) }}</div>
         </div>
       </a>
-      <a href="tel:+916290909518" class="contact-card">
+      <a [href]="'tel:' + profile.person.phoneHref" class="contact-card">
         <div class="cc-icon" style="color:var(--green)">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16z"/></svg>
         </div>
         <div class="cc-text">
           <div class="cc-label">Mobile</div>
-          <div class="cc-value">+91 62909 09518</div>
+          <div class="cc-value">{{ profile.person.phone }}</div>
         </div>
       </a>
     </div>
@@ -1748,11 +1817,11 @@
           </div>
           <div class="demo-guide-bubble">
             <div class="demo-guide-speech">{{ demoProject()!.slides[demoSlide()].speech }}</div>
-            <div class="demo-caption">{{ demoProject()!.slides[demoSlide()].caption }}</div>
+            <div class="demo-caption">{{ brief(demoProject()!.slides[demoSlide()].caption) }}</div>
           </div>
         </div>
       } @else {
-        <div class="demo-caption">{{ demoProject()!.slides[demoSlide()].caption }}</div>
+        <div class="demo-caption">{{ brief(demoProject()!.slides[demoSlide()].caption) }}</div>
       }
 
       <!-- Nav row -->
@@ -1776,17 +1845,58 @@
   </div>
 }
 
-<footer>
-  <div class="container footer-row">
-    <div class="footer-logo">ck<span>.</span></div>
-    <div class="footer-copy">&copy; 2026 Chandan Kumar</div>
-    <nav class="footer-social" aria-label="Elsewhere">
-      <a href="https://www.linkedin.com/in/rav-chandan-kumar-singh-767374315/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-      <a href="https://github.com/RavSinghChandan" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
-      <a href="https://www.youtube.com/@aiwithrav" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg></a>
-      <a href="https://www.instagram.com/ai_with_rav/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
-      <a href="mailto:ravchandan15@gmail.com" aria-label="Email" title="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></a>
-    </nav>
+<footer class="ft" aria-label="Footer">
+  <div class="ft-aurora" aria-hidden="true"></div>
+  <div class="container">
+
+    <div class="ft-top">
+      <p class="ft-status"><span class="ft-pulse" aria-hidden="true"></span>Open to roles<span class="ft-time"> · {{ istTime() }} IST</span></p>
+      <button type="button" class="ft-mail" (click)="copyEmail()" [attr.aria-label]="'Copy email ' + profile.person.email">
+        <span class="ft-mail-addr">{{ profile.person.email }}</span>
+        <span class="ft-mail-tag" [class.is-done]="emailCopied()">{{ emailCopied() ? 'Copied ✓' : 'Copy' }}</span>
+      </button>
+    </div>
+
+    <div class="ft-mark" aria-hidden="true">
+      @for (w of profile.person.name.split(' '); track w) { <span>{{ w }}</span> }
+    </div>
+
+    <div class="ft-grid">
+      <div class="ft-id">
+        <img class="ft-photo" [src]="profile.person.photo" [alt]="profile.person.name" width="56" height="56" loading="lazy">
+        <div class="ft-id-text">
+          <strong>{{ profile.person.name }}</strong>
+          <span>{{ profile.role.title }}</span>
+          <div class="ft-creds">
+            <span class="ft-cred">
+              @if (profile.logos.deloitte) { <img [src]="profile.logos.deloitte" alt="" height="16"> }
+              {{ profile.role.employer }}
+            </span>
+            <span class="ft-cred">
+              @if (education.graduate.logo) { <img class="ft-cred-round" [src]="education.graduate.logo" alt="" width="18" height="18"> }
+              {{ education.graduate.institutionShort }} {{ education.graduate.degreeShort }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="ft-nav" aria-label="Footer">
+        @for (l of footerNav; track l.id) { <a [href]="'#' + l.id">{{ l.label }}</a> }
+      </nav>
+
+      <nav class="ft-dock" aria-label="Elsewhere">
+        <a class="ft-tile ft-tile--github" [href]="profile.links.github" target="_blank" rel="noopener" aria-label="GitHub" magnetic><svg width="22" height="22" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg><span class="ft-tip">GitHub</span></a>
+        <a class="ft-tile ft-tile--linkedin" [href]="profile.links.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn" magnetic><svg width="22" height="22" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span class="ft-tip">LinkedIn</span></a>
+        <a class="ft-tile ft-tile--youtube" [href]="profile.links.youtube" target="_blank" rel="noopener" aria-label="YouTube" magnetic><svg width="22" height="22" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg><span class="ft-tip">YouTube</span></a>
+        <a class="ft-tile ft-tile--instagram" [href]="profile.links.instagram" target="_blank" rel="noopener" aria-label="Instagram" magnetic><svg width="22" height="22" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg><span class="ft-tip">Instagram</span></a>
+        <a class="ft-tile ft-tile--mail" [href]="'mailto:' + profile.person.email" aria-label="Email" magnetic><svg width="22" height="22" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span class="ft-tip">Email</span></a>
+        <a class="ft-tile ft-tile--phone" [href]="'tel:' + profile.person.phoneHref" aria-label="Call" magnetic><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l1.06-1.06a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="ft-tip">Call</span></a>
+      </nav>
+    </div>
+
+    <div class="ft-bottom">
+      <span>&copy; {{ year }} {{ profile.person.name }} · {{ profile.person.location }}</span>
+    </div>
   </div>
 </footer>
 

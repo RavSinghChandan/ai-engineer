@@ -352,3 +352,78 @@ def test_approve_endpoint_records_the_approval_and_the_guarded_call(client):
     ]
     assert rows[1]["arguments"]["approved_count"] == 2
     assert rows[1]["tenant_id"] == "tenant_policy_a"
+
+
+# ── Agent Action Risk Score ──────────────────────────────────────────────────
+
+from policy import risk as risk_score
+
+
+def _guard_with(factors, approval=False):
+    rule = {"approval": approval, "risk": factors, "arguments": {}}
+    return DefaultAgentPolicyGuard(policy={"a": {"tools": {"t": rule}}})
+
+
+def test_risk_score_formula_and_bands():
+    assert risk_score.assess({f: 1 for f in risk_score.FACTORS}).score == 0
+    assert risk_score.assess({f: 4 for f in risk_score.FACTORS}).score == 100
+    # weights: data sensitivity and impact weigh 0.30, permission and tool type 0.20
+    assert risk_score.assess({"permission_level": 4, "data_sensitivity": 1,
+                              "tool_type": 1, "action_impact": 1}).score == 20
+    assert risk_score.assess({"permission_level": 1, "data_sensitivity": 4,
+                              "tool_type": 1, "action_impact": 1}).score == 30
+    bands = [(24, "low"), (25, "medium"), (49, "medium"), (50, "high"), (74, "high"), (75, "critical")]
+    assert [risk_score.band_for(s) for s, _ in bands] == [b for _, b in bands]
+
+
+def test_missing_or_invalid_factor_counts_as_worst_case():
+    assert risk_score.assess({}).score == 100
+    assert risk_score.assess({"permission_level": 1, "data_sensitivity": 1, "tool_type": 1,
+                              "action_impact": "high"}).factors["action_impact"] == 4
+    assert risk_score.assess({"permission_level": 9, "data_sensitivity": 0, "tool_type": 1,
+                              "action_impact": 1}).factors["permission_level"] == 4
+    assert risk_score.assess(None).band == "critical"
+
+
+def test_low_risk_action_is_allowed_and_score_is_logged():
+    d = _evaluate("holistic_agent", "llm.chat", LLM_ARGS)
+    assert d.outcome == policy.ALLOW
+    assert d.risk["band"] == "low" and d.risk["score"] == 20
+    [row] = _rows()
+    assert row["checks"]["risk"]["score"] == 20 and row["checks"]["risk"]["band"] == "low"
+
+
+def test_high_risk_action_needs_human_approval_even_if_the_tool_does_not_ask():
+    guard = _guard_with({"permission_level": 3, "data_sensitivity": 3, "tool_type": 3, "action_impact": 3})
+    policy.set_guard(guard)
+    d = _evaluate("a", "t", {})
+    assert d.risk["band"] == "high"
+    assert d.outcome == policy.REQUIRE_APPROVAL
+    assert d.reasons == ("human_approval_required", f"risk_high:{d.risk['score']}")
+    guard.grant_approval("sess-1", "a", "t", approver="admin")
+    assert _evaluate("a", "t", {}).outcome == policy.ALLOW
+
+
+def test_critical_risk_action_is_denied_and_approval_does_not_unlock_it():
+    guard = _guard_with({f: 4 for f in risk_score.FACTORS}, approval=True)
+    policy.set_guard(guard)
+    guard.grant_approval("sess-1", "a", "t", approver="admin")
+    d = _evaluate("a", "t", {})
+    assert d.outcome == policy.DENY
+    assert d.reasons == ("risk_critical:100",)
+    assert _rows(outcome="deny")[0]["checks"]["risk"]["band"] == "critical"
+
+
+def test_tools_without_risk_factors_behave_as_before():
+    guard = DefaultAgentPolicyGuard(policy={"a": {"tools": {"t": {"arguments": {}}}}})
+    policy.set_guard(guard)
+    d = _evaluate("a", "t", {})
+    assert d.outcome == policy.ALLOW and d.risk is None
+
+
+def test_every_declared_tool_in_the_real_policy_has_risk_factors():
+    from policy import config
+    for agent, entry in config.TOOL_POLICY.items():
+        for tool, rule in entry["tools"].items():
+            assert "risk" in rule, f"{agent}/{tool} has no risk factors"
+    assert risk_score.assess(config.REPORT_GENERATE["risk"]).band == "high"

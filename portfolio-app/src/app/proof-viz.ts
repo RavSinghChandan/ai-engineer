@@ -1,16 +1,17 @@
 import { AfterViewInit, Component, ElementRef, OnDestroy, PLATFORM_ID, computed, inject, input, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { LiveStatus } from './live-status.service';
+import { FACTS } from './profile';
 
 /**
  * Each Engineering Proof card acts out its own claim: the LIVE card beats with the
  * real health check, the merged-PR card is one square per curated PR, the tests card runs
- * 637 dots green, and so on. Animations only play while the card is on screen.
+ * one dot per test going green, and so on. Animations only play while the card is on screen.
  */
 export interface MergedPr { repo: string; title: string; pr: string; }
 
 export const REPO_COLOR: Record<string, string> = {
-  'py-pdf/pypdf': '#86BC25', 'joblib/joblib': '#62B5E5', 'UKPLab/sentence-transformers': '#FFB81C',
+  'py-pdf/pypdf': '#6EC63A', 'joblib/joblib': '#62B5E5', 'UKPLab/sentence-transformers': '#FFB81C',
   'huggingface/sentence-transformers': '#FFB81C', 'nltk/nltk': '#00ABAB', 'authlib/authlib': '#C084FC',
   'fonttools/fonttools': '#7C9CFF', 'py-pdf/fpdf2': '#F87171', 'python-pillow/Pillow': '#FB923C', 'pydantic/pydantic-extra-types': '#E92063',
   'neuml/txtai': '#14B8A6', 'kornia/kornia': '#A78BFA', 'tox-dev/tox': '#38BDF8', 'lepture/mistune': '#F472B6', 'docling-project/docling-core': '#6366F1', 'mindee/doctr': '#22D3EE', 'adbar/trafilatura': '#FACC15',
@@ -49,7 +50,7 @@ export const REPO_COLOR: Record<string, string> = {
                [style.background]="color(m.repo)" [style.animation-delay]="i * 18 + 'ms'"></a>
           }
         </div>
-        <span class="pv-cap">one square per merged PR · point at one</span>
+        <span class="pv-cap">one square per PR</span>
       }
       @case ('FAST') {
         <svg viewBox="0 0 300 64" class="pv" aria-hidden="true">
@@ -60,7 +61,7 @@ export const REPO_COLOR: Record<string, string> = {
           <rect x="44" y="39" width="246" height="11" rx="2" class="pv-track"/>
           <rect x="44" y="39" width="246" height="11" rx="2" class="pv-bar fast"/>
         </svg>
-        <span class="pv-cap">same request · 78 s before, 4 s after</span>
+        <span class="pv-cap">{{ facts.latency.beforeSeconds }} s before, {{ facts.latency.afterSeconds }} s after</span>
       }
       @case ('AFFORDABLE') {
         <svg viewBox="0 0 300 64" class="pv" aria-hidden="true">
@@ -82,7 +83,7 @@ export const REPO_COLOR: Record<string, string> = {
             </g>
           }
         </svg>
-        <span class="pv-cap">sample runbook commands · made up by the AI: 0</span>
+        <span class="pv-cap">made-up commands: 0</span>
       }
       @case ('SECURE') {
         <svg viewBox="0 0 300 64" class="pv" aria-hidden="true">
@@ -96,13 +97,13 @@ export const REPO_COLOR: Record<string, string> = {
           <circle r="4" cy="30" class="pv-req"/>
           <circle r="4" cy="30" class="pv-bad"/>
         </svg>
-        <span class="pv-cap">every answer passes 5 checks · attacks stop at G2</span>
+        <span class="pv-cap">{{ gates.length }} checks per answer</span>
       }
       @case ('RELIABLE') {
         <div class="pv-tests" aria-hidden="true">
           @for (t of tests; track t) { <i [style.animation-delay]="t * 6 + 'ms'"></i> }
         </div>
-        <span class="pv-cap pv-count">{{ testCount() }} passed{{ testCount() === 637 ? ' · under 4 s' : '' }}</span>
+        <span class="pv-cap pv-count">{{ testCount() }} passed{{ testCount() === facts.tests.total ? ' · under ' + facts.tests.seconds + ' s' : '' }}</span>
       }
       @case ('ORCHESTRATED') {
         <svg viewBox="0 0 300 64" class="pv" aria-hidden="true">
@@ -115,7 +116,7 @@ export const REPO_COLOR: Record<string, string> = {
             @if (!n.l.startsWith('agent')) { <text [attr.x]="n.x" [attr.y]="n.y + 19" text-anchor="middle" class="pv-lbl">{{ n.l }}</text> }
           }
         </svg>
-        <span class="pv-cap">plan → 3 agents at once → combine → a person approves → send</span>
+        <span class="pv-cap">plan → agents → merge → approve</span>
       }
 
       @case ('STEPS') {
@@ -146,7 +147,7 @@ export const REPO_COLOR: Record<string, string> = {
             </g>
           }
         </svg>
-        <span class="pv-cap">think → call a tool → observe → answer, until the task is done</span>
+        <span class="pv-cap">think → tool → observe → answer</span>
       }
       @case ('SECURITY') {
         <svg viewBox="0 0 300 64" class="pv" aria-hidden="true">
@@ -159,7 +160,7 @@ export const REPO_COLOR: Record<string, string> = {
             </g>
           }
         </svg>
-        <span class="pv-cap">attacks blocked · private data hidden · safe requests go through</span>
+        <span class="pv-cap">attacks blocked · data hidden</span>
       }
       @case ('MONTHS') {
         <div class="pv-months">
@@ -217,8 +218,9 @@ export class ProofViz implements AfterViewInit, OnDestroy {
 
   readonly apps = ['FastAPI', 'Angular', 'React', 'HTML'];
   readonly commands = ['kubectl rollout undo', 'pg_cancel_backend(pid)', 'systemctl restart nginx'];
-  readonly gates = ['G1', 'G2', 'G3', 'G4', 'G5'];
-  readonly tests = Array.from({ length: 637 }, (_, i) => i);
+  readonly facts = FACTS;
+  readonly gates = Array.from({ length: FACTS.guardrailLayers }, (_, i) => 'G' + (i + 1));
+  readonly tests = Array.from({ length: FACTS.tests.total }, (_, i) => i);
   readonly nodes = [
     { x: 14, y: 32, l: 'plan' }, { x: 92, y: 10, l: 'agent' }, { x: 92, y: 32, l: 'agent' }, { x: 92, y: 54, l: 'agent' },
     { x: 170, y: 32, l: 'merge' }, { x: 230, y: 32, l: 'human' }, { x: 288, y: 32, l: 'out' },
@@ -248,7 +250,7 @@ export class ProofViz implements AfterViewInit, OnDestroy {
   cap = computed(() => {
     if (this.kind() === 'STEPS' && this.liveLast()) {
       const s = this.live.apiState();
-      return s === 'ok' ? `${this.caption()} · live API ${this.live.apiMs()} ms` : `${this.caption()} · ${s === 'checking' ? 'checking the live API…' : 'live API not answering'}`;
+      return s === 'ok' ? `${this.caption()} · live API ${this.live.apiMs()} ms` : `${this.caption()} · ${s === 'checking' ? 'checking…' : 'API offline'}`;
     }
     return this.caption();
   });
@@ -285,17 +287,17 @@ export class ProofViz implements AfterViewInit, OnDestroy {
     switch (this.live.apiState()) {
       case 'ok': return `heartbeat from the live API · ${this.live.apiMs()} ms`;
       case 'slow': return 'live API waking up';
-      case 'down': return 'live API not answering right now';
+      case 'down': return 'API offline';
       default: return 'checking the live API…';
     }
   });
 
-  color(repo: string) { return this.colorOf()?.(repo) ?? REPO_COLOR[repo] ?? '#86BC25'; }
+  color(repo: string) { return this.colorOf()?.(repo) ?? REPO_COLOR[repo] ?? '#6EC63A'; }
 
   ngAfterViewInit() {
     if (!this.browser) return;
     this.live.start();
-    if (this.calm || !('IntersectionObserver' in window)) { this.playing.set(true); this.testCount.set(637); return; }
+    if (this.calm || !('IntersectionObserver' in window)) { this.playing.set(true); this.testCount.set(FACTS.tests.total); return; }
     this.io = new IntersectionObserver(([e]) => {
       this.playing.set(e.isIntersecting);
       if (this.kind() === 'RELIABLE') e.isIntersecting ? this.runTests() : this.stopTests();
@@ -305,15 +307,15 @@ export class ProofViz implements AfterViewInit, OnDestroy {
 
   ngOnDestroy() { this.io?.disconnect(); this.stopTests(); }
 
-  /** The counter follows the dots: 637 tests in about 3.8 s. */
+  /** The counter follows the dots: the whole suite in about 3.8 s. */
   private runTests() {
     this.stopTests();
     this.testCount.set(0);
     const t0 = performance.now();
     this.countTimer = setInterval(() => {
-      const n = Math.min(637, Math.round(((performance.now() - t0) / 3822) * 637));
+      const n = Math.min(FACTS.tests.total, Math.round(((performance.now() - t0) / 3822) * FACTS.tests.total));
       this.testCount.set(n);
-      if (n >= 637) this.stopTests();
+      if (n >= FACTS.tests.total) this.stopTests();
     }, 60);
   }
   private stopTests() { clearInterval(this.countTimer); }

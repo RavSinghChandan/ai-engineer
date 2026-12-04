@@ -20,6 +20,9 @@ within which argument boundaries.
 Default deny: an agent that is not listed, a tool that is not listed for the
 agent, and an argument that is not listed for the tool are all refused.
 
+Optional "risk": {permission_level, data_sensitivity, tool_type, action_impact}, each 1-4,
+feeds the Agent Action Risk Score (policy/risk.py): "high" needs approval, "critical" is denied.
+
 Argument rules: type ("str" | "int" | "number" | "bool"), min / max (numbers),
 max_len (strings), one_of (allowed values), required (default True).
 """
@@ -34,6 +37,8 @@ MAX_DENIALS_PER_SESSION = 3
 # length of system + user prompt, so a runaway prompt is refused before it is sent.
 LLM_CHAT: Dict[str, Any] = {
     "approval": False,
+    # birth details are personal data (3); the call only reads and drafts text (1, 1, 1)  → score 20, low
+    "risk": {"permission_level": 1, "data_sensitivity": 3, "tool_type": 1, "action_impact": 1},
     "arguments": {
         "model":        {"type": "str", "one_of": ["deepseek-chat"]},
         "temperature":  {"type": "number", "min": 0.0, "max": 1.0},
@@ -47,6 +52,8 @@ LLM_CHAT: Dict[str, Any] = {
 REPORT_GENERATE: Dict[str, Any] = {
     "approval": True,
     "high_risk": True,
+    # writes a customer-facing report (2) from personal data (3) through a write path (3), visible to the client (3)  → score 60, high
+    "risk": {"permission_level": 2, "data_sensitivity": 3, "tool_type": 3, "action_impact": 3},
     "arguments": {
         "approved_count": {"type": "int", "min": 0, "max": 1000},
         "rejected_count": {"type": "int", "min": 0, "max": 1000},
@@ -57,6 +64,7 @@ REPORT_GENERATE: Dict[str, Any] = {
 # The admin translate endpoint sends a whole report section, so it gets a larger budget.
 LLM_CHAT_TRANSLATE: Dict[str, Any] = {
     "approval": False,
+    "risk": {"permission_level": 1, "data_sensitivity": 3, "tool_type": 1, "action_impact": 1},
     "arguments": {
         "model":        {"type": "str", "one_of": ["deepseek-chat"]},
         "temperature":  {"type": "number", "min": 0.0, "max": 1.0},

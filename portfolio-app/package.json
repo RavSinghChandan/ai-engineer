@@ -3,7 +3,13 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "profile": "node scripts/build-profile.mjs",
+    "profile:cv": "node scripts/build-profile.mjs --pdf",
+    "profile:check": "node scripts/build-profile.mjs --check",
+    "profile:guard": "node scripts/check-hardcoded.mjs",
+    "prestart": "npm run profile && npm run profile:guard",
     "start": "ng serve",
+    "prebuild": "npm run profile && npm run profile:guard",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"

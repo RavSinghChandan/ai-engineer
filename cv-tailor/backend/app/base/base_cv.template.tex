@@ -1,6 +1,6 @@
 \documentclass[10pt, letterpaper]{article}
 
-\usepackage[top=0.32in, bottom=0.32in, left=0.55in, right=0.55in]{geometry}
+\usepackage[top=0.26in, bottom=0.26in, left=0.55in, right=0.55in]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{hyperref}
@@ -9,6 +9,7 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{tabularx}
+\usepackage{graphicx}
 
 % Contact icons drawn straight from the Font Awesome 5 fonts. The fontawesome5
 % package scans every glyph name at load time, which crashes current Tectonic.
@@ -44,7 +45,7 @@
   {}{0em}{}
   [\vspace{1pt}\color{rule}{\titlerule[0.5pt]}]
 
-\titlespacing{\section}{0pt}{5pt}{2pt}
+\titlespacing{\section}{0pt}{3.5pt}{1.5pt}
 
 \newcommand{\resumeitem}[1]{\item\small{#1}}
 
@@ -78,26 +79,31 @@
 
 \begin{document}
 \begin{center}
-{\LARGE\bfseries\color{primary} Chandan Kumar}\\[3pt]
-{\normalsize\color{primary} Software Engineer \,\textbar\, Agentic AI $\cdot$ AI Security $\cdot$ Full-Stack Engineering}\\[4pt]
+{\LARGE\bfseries\color{primary} <<name>>}\\[3pt]
+{\normalsize\color{primary} <<headline>>}\\[2pt]
+{\small\color{primary} <<iitpHeader>>}\\[4pt]
 
 \footnotesize\color{subtle}
-\faMapMarkerAlt\ Bengaluru, India \hspace{0.55em}
-\faPhone\ \href{tel:+916290909518}{+91 62909 09518} \hspace{0.55em}
-\faEnvelope\ \href{mailto:ravchandan15@gmail.com}{ravchandan15@gmail.com} \hspace{0.55em}
-\faGithub\ \href{https://github.com/RavSinghChandan}{github.com/RavSinghChandan} \hspace{0.55em}
-\faLinkedin\ \href{https://www.linkedin.com/in/rav-chandan-kumar-singh-767374315/}{LinkedIn} \hspace{0.55em}
-\faGlobe\ \href{https://chandankumar-engineer.vercel.app/}{Portfolio}
+\faMapMarkerAlt\ <<location>> \quad
+\faPhone\ \href{tel:<<phoneHref>>}{<<phone>>} \quad
+\faEnvelope\ \href{mailto:<<email>>}{<<email>>} \quad
+\faGithub\ \href{<<githubUrl>>}{<<githubHandle>>} \quad
+\faLinkedin\ \href{<<linkedin>>}{LinkedIn} \quad
+\faGlobe\ \href{<<siteUrl>>}{Portfolio}
 \end{center}
 \vspace{-4pt}
 
 \section{Summary}
 
-\noindent Engineer who takes a messy, real-world problem from first conversation to a product people use. \textbf{4+ years} building backend and distributed systems for banking and aviation; now on \textbf{Agentic AI and AI Security at Deloitte USI}. Built \textbf{AstroIntel}, a live multi-agent AI product, and \textbf{Bench Resource Optimizer} solo, measured on outcomes: success rate, cost per successful task and model evals. \textbf{344 pull requests merged} into open-source libraries such as pypdf and fontTools.
+\noindent <<summary>>
+
+\section{Education}
+
+<<education>>
 
 \section{Experience}
 
-\jobheading{Deloitte USI}{Software Engineer II, Agentic AI \& AI Security}{Sep 2026 -- Present}{Bengaluru}
+\jobheading{<<employer>>}{<<roleTitle>>, <<focus>>}{<<since>> -- Present}{<<city>>}
 
 \begin{jobitems}
 \resumeitem{Build agentic AI capabilities on an enterprise agent platform used for engineering and security workflows.}
@@ -147,28 +153,20 @@
 
 \section{Open Source}
 
-\noindent\textbf{354 merged pull requests across 29 libraries}, each a bug fix with a regression test, merged by maintainers. \hfill \href{https://github.com/pulls?q=is\%3Apr+author\%3ARavSinghChandan+is\%3Amerged}{See~all}
+\noindent<<ossHeadline>>, each a bug fix with a regression test, merged by maintainers. \hfill \href{<<mergedPRsUrl>>}{See~all}
 
 \begin{projectitems}
-\resumeitem{\textbf{pypdf} (86): hardened PDF parsing against malformed files: crash fixes, text extraction and image decoding.}
+\resumeitem{\textbf{pypdf} (<<oss.py-pdf/pypdf>>): hardened PDF parsing against malformed files: crash fixes, text extraction and image decoding.}
 \resumeitem{\textbf{Pillow} (13.9k$\star$): \href{https://github.com/python-pillow/Pillow/pull/10174}{invert, posterize and solarize for palette images} in ImageOps, previously ``coming soon''.}
 \resumeitem{\textbf{txtai} (13k$\star$): \href{https://github.com/neuml/txtai/pull/1422}{lists} and \href{https://github.com/neuml/txtai/pull/1408}{paragraphs} inside blockquotes kept intact in HTML-to-Markdown.}
 \resumeitem{\textbf{kornia} (11.4k$\star$): \href{https://github.com/kornia/kornia/pull/5946}{unsharp\_mask works on uint8 images} $\cdot$ \textbf{tox} (4k$\star$): \href{https://github.com/tox-dev/tox/pull/4161}{env files accept \texttt{export KEY=value}}, like dotenv.}
-\resumeitem{\textbf{fontTools} (7), \textbf{fpdf2} (134), \textbf{trafilatura}, \textbf{Authlib}, \textbf{Joblib}, \textbf{pydantic-extra-types}: clear errors for malformed fonts, browser-matching HTML/SVG rendering, input validation.}
+\resumeitem{\textbf{fontTools} (<<oss.fonttools/fonttools>>), \textbf{fpdf2} (<<oss.py-pdf/fpdf2>>), \textbf{trafilatura}, \textbf{Authlib}, \textbf{Joblib}, \textbf{pydantic-extra-types}: clear errors for malformed fonts, browser-matching HTML/SVG rendering, input validation.}
 \end{projectitems}
 
 \section{Skills}
 
 \begin{tabularx}{\textwidth}{@{} l X @{}}
-\textbf{AI Security} & Prompt-injection defence, PII protection, output validation, guardrails, multi-tenant auth (JWT / RBAC) \\[1pt]
-\textbf{AI \& Agents} & LLMs, LangGraph, LangChain, multi-agent systems, tool calling, RAG, LLM evals, model comparison \\[1pt]
-\textbf{Backend} & Python, Java, FastAPI, Spring Boot, Kafka, REST, SSE / WebSockets, PostgreSQL, Redis \\[1pt]
-\textbf{Frontend} & TypeScript, Angular, React \\[1pt]
-\textbf{Cloud \& Ops} & Docker, Kubernetes, AWS, Vercel, Render, CI/CD, observability \\
+<<skills>>
 \end{tabularx}
-
-\section{Education}
-
-\jobheading{Future Institute of Engineering and Management}{Bachelor of Technology (Mechanical Engineering)}{2014 -- 2018}{CGPA: 8.7}
 
 \end{document}

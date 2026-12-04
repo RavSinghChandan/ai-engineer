@@ -1,7 +1,7 @@
 :host {
   display: block; margin: 0 0 1rem; padding: 0.7rem 0.75rem 0.55rem;
   border: 1px solid var(--border); background: rgba(127, 127, 127, 0.04);
-  --pv-a: var(--dl-green, #86BC25); --pv-b: var(--dl-teal, #00ABAB);
+  --pv-a: var(--dl-green, #6EC63A); --pv-text: var(--dl-green-text, #1F7A0B); --pv-b: var(--dl-teal, #00ABAB);
 }
 /* nothing moves until the card is on screen */
 :host:not(.play) * { animation-play-state: paused !important; }
@@ -13,7 +13,7 @@
 .pv-grid { stroke: var(--border); stroke-width: 1; }
 .pv-wire { fill: none; stroke: var(--border); stroke-width: 1.4; }
 .pv-hub { fill: none; stroke: var(--pv-a); stroke-width: 1.5; }
-.pv-hub-t { font-family: 'Fira Code', monospace; font-size: 11.5px; font-weight: 700; fill: var(--pv-a); }
+.pv-hub-t { font-family: 'Fira Code', monospace; font-size: 11.5px; font-weight: 700; fill: var(--pv-text); }
 
 /* packets travel along their wire (offset-path is set inline) */
 .pv-packet { fill: var(--pv-a); offset-distance: 0%; animation: pv-travel 1.6s ease-in infinite; }
@@ -28,7 +28,7 @@
 @keyframes pv-travel-lin { 0% { offset-distance: 0%; } 70%, 100% { offset-distance: 100%; } }
 
 /* One square per merged PR, filling in like a contribution graph. */
-.pv-squares { display: grid; grid-template-columns: repeat(22, 1fr); gap: 3px; }
+.pv-squares { display: grid; grid-template-columns: repeat(32, 1fr); gap: 2px; }
 .pv-sq {
   aspect-ratio: 1; border-radius: 2px; opacity: 0.15; transform: scale(0.6);
   animation: pv-pop 0.35s ease-out forwards; transition: transform 0.15s, outline-color 0.15s; outline: 2px solid transparent;
@@ -51,13 +51,13 @@
 
 /* 0: commands come out of SQL exactly as stored */
 .pv-code { font-family: 'Fira Code', monospace; font-size: 10.5px; fill: var(--text); }
-.pv-ok { font-family: 'Fira Code', monospace; font-size: 10px; fill: var(--pv-a); font-weight: 700; }
+.pv-ok { font-family: 'Fira Code', monospace; font-size: 10px; fill: var(--pv-text); font-weight: 700; }
 .pv-cmd { opacity: 0; animation: pv-in 3.3s ease-out infinite; }
 @keyframes pv-in { 0% { opacity: 0; transform: translateX(-10px); } 12%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
 /* G1-G5: a request clears every gate; an injection is stopped at G2 */
 .pv-gate rect { fill: none; stroke: var(--muted); stroke-width: 1.4; animation: pv-gate 4s linear infinite; }
-@keyframes pv-gate { 0% { stroke: var(--muted); } 8%, 40% { stroke: var(--pv-a); fill: rgba(134, 188, 37, 0.18); } 60%, 100% { stroke: var(--muted); fill: none; } }
+@keyframes pv-gate { 0% { stroke: var(--muted); } 8%, 40% { stroke: var(--pv-a); fill: rgba(110, 198, 58, 0.18); } 60%, 100% { stroke: var(--muted); fill: none; } }
 .pv-req { fill: var(--pv-a); offset-path: path('M8 30 H292'); animation: pv-req 4s linear infinite; }
 @keyframes pv-req { 0% { offset-distance: 0%; opacity: 0; } 5% { opacity: 1; } 95% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 .pv-bad { fill: var(--red, #DA291C); offset-path: path('M8 30 H96'); animation: pv-bad 8s linear infinite; animation-delay: 4s; opacity: 0; }
@@ -67,7 +67,7 @@
 .pv-tests { display: grid; grid-template-columns: repeat(49, 1fr); gap: 2px; }
 .pv-tests i { aspect-ratio: 1; border-radius: 50%; background: var(--border); animation: pv-pass 0.2s linear forwards; }
 @keyframes pv-pass { to { background: var(--pv-a); } }
-.pv-count { color: var(--pv-a); font-weight: 700; }
+.pv-count { color: var(--pv-text); font-weight: 700; }
 
 /* 18+: an agent graph with a human approval step */
 .pv-node { fill: var(--bg); stroke: var(--pv-a); stroke-width: 1.6; }
@@ -88,7 +88,7 @@
 }
 .pv-step .pv-step-t { animation-name: pv-step-text; }
 @keyframes pv-step-text { 0%, 24% { fill: var(--text); } 30%, 100% { fill: var(--muted); } }
-.pv-step-live rect { stroke: var(--green, #86BC25); }
+.pv-step-live rect { stroke: var(--green, #6EC63A); }
 .pv-packet-lin { animation-name: pv-travel-lin2; animation-timing-function: linear; }
 @keyframes pv-travel-lin2 { 0% { offset-distance: 0%; } 100% { offset-distance: 100%; } }
 .pv.pv-compact { height: 30px; }
@@ -97,11 +97,11 @@
 .pv-orbit { fill: var(--pv-a); offset-path: path('M150 10 A118 22 0 0 1 268 32 A118 22 0 0 1 150 54 A118 22 0 0 1 32 32 A118 22 0 0 1 150 10'); animation: pv-travel-lin2 3.6s linear infinite; }
 
 /* SECURITY: inputs meet the guard */
-.pv-shield { fill: rgba(134, 188, 37, 0.08); stroke: var(--pv-a); stroke-width: 1.4; }
-.pv-shield-t { font-family: 'Fira Code', monospace; font-size: 12px; font-weight: 800; fill: var(--pv-a); }
+.pv-shield { fill: rgba(110, 198, 58, 0.08); stroke: var(--pv-a); stroke-width: 1.4; }
+.pv-shield-t { font-family: 'Fira Code', monospace; font-size: 12px; font-weight: 800; fill: var(--pv-text); }
 .pv-verdict { font-family: 'Fira Code', monospace; font-size: 10px; font-weight: 700; }
 .pv-input { opacity: 0; animation: pv-in 3.6s ease-out infinite; }
-.pv-input.ok .pv-verdict { fill: var(--pv-a); }
+.pv-input.ok .pv-verdict { fill: var(--pv-text); }
 .pv-input.bad .pv-verdict, .pv-input.bad .pv-code { fill: var(--red, #DA291C); }
 .pv-input.pii .pv-verdict { fill: var(--amber, #FFB81C); }
 

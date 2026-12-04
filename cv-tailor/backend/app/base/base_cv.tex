@@ -1,6 +1,6 @@
 \documentclass[10pt, letterpaper]{article}
 
-\usepackage[top=0.32in, bottom=0.32in, left=0.55in, right=0.55in]{geometry}
+\usepackage[top=0.26in, bottom=0.26in, left=0.55in, right=0.55in]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{hyperref}
@@ -9,6 +9,7 @@
 \usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{tabularx}
+\usepackage{graphicx}
 
 % Contact icons drawn straight from the Font Awesome 5 fonts. The fontawesome5
 % package scans every glyph name at load time, which crashes current Tectonic.
@@ -44,7 +45,7 @@
   {}{0em}{}
   [\vspace{1pt}\color{rule}{\titlerule[0.5pt]}]
 
-\titlespacing{\section}{0pt}{5pt}{2pt}
+\titlespacing{\section}{0pt}{3.5pt}{1.5pt}
 
 \newcommand{\resumeitem}[1]{\item\small{#1}}
 
@@ -79,7 +80,8 @@
 \begin{document}
 \begin{center}
 {\LARGE\bfseries\color{primary} Chandan Kumar}\\[3pt]
-{\normalsize\color{primary} Forward Deployed AI Engineer \,\textbar\, Agentic AI $\cdot$ Full-Stack $\cdot$ AI Security}\\[4pt]
+{\normalsize\color{primary} Forward Deployed AI Engineer \,\textbar\, Agentic AI $\cdot$ Full-Stack $\cdot$ AI Security}\\[2pt]
+{\small\color{primary} \textbf{M.S. in Artificial Intelligence \& Cyber Security}, IIT Patna \textbar{} Pursuing}\\[4pt]
 
 \footnotesize\color{subtle}
 \faMapMarkerAlt\ Bengaluru, India \quad
@@ -93,7 +95,18 @@
 
 \section{Summary}
 
-\noindent Engineer who takes a messy, real-world problem from first conversation to a product people use. \textbf{4+ years} building backend and distributed systems for banking and aviation; now on \textbf{Agentic AI and AI Security at Deloitte USI}. Built \textbf{AstroIntel}, a live multi-agent AI product, and \textbf{Bench Resource Optimizer} solo, measured on outcomes: success rate, cost per successful task and model evals. \textbf{344 pull requests merged} into open-source libraries such as pypdf and fontTools.
+\noindent Engineer who takes a messy, real-world problem from first conversation to a product people use. \textbf{4+ years} building backend and distributed systems for banking and aviation; now on \textbf{Agentic AI and AI Security at Deloitte USI}. Built \textbf{three live AI products} (Aura with Rav, Aaina and Poultry 360) and Bench Resource Optimizer solo, measured on outcomes: success rate, cost per successful task and model evals. \textbf{430+ pull requests merged} across \textbf{37+ open-source AI/ML and document-processing libraries}, such as pypdf and fontTools. \textbf{M.S. in AI \& Cyber Security, IIT Patna}.
+
+\section{Education}
+
+\noindent\begin{tabularx}{\textwidth}{@{}X r@{}}
+  \IfFileExists{logo-iitp.png}{\raisebox{-0.1in}{\includegraphics[height=0.32in]{logo-iitp.png}}\ }{}\textbf{\color{primary}Indian Institute of Technology Patna (IIT Patna)} &
+  \small\color{subtle}\textbf{Pursuing}
+\end{tabularx}\\[-1pt]
+{\small\color{subtle}Master of Science (M.S.), Artificial Intelligence \& Cyber Security}
+
+\vspace{2pt}
+\jobheading{Future Institute of Engineering and Management}{B.Tech}{2014 -- 2018}{CGPA: 8.7}
 
 \section{Experience}
 
@@ -147,14 +160,14 @@
 
 \section{Open Source}
 
-\noindent\textbf{354 merged pull requests across 29 libraries}, each a bug fix with a regression test, merged by maintainers. \hfill \href{https://github.com/pulls?q=is\%3Apr+author\%3ARavSinghChandan+is\%3Amerged}{See~all}
+\noindent\textbf{430+ merged pull requests across 37+ libraries}, each a bug fix with a regression test, merged by maintainers. \hfill \href{https://github.com/pulls?q=is\%3Apr+author\%3ARavSinghChandan+is\%3Amerged}{See~all}
 
 \begin{projectitems}
-\resumeitem{\textbf{pypdf} (86): hardened PDF parsing against malformed files: crash fixes, text extraction and image decoding.}
+\resumeitem{\textbf{pypdf} (90): hardened PDF parsing against malformed files: crash fixes, text extraction and image decoding.}
 \resumeitem{\textbf{Pillow} (13.9k$\star$): \href{https://github.com/python-pillow/Pillow/pull/10174}{invert, posterize and solarize for palette images} in ImageOps, previously ``coming soon''.}
 \resumeitem{\textbf{txtai} (13k$\star$): \href{https://github.com/neuml/txtai/pull/1422}{lists} and \href{https://github.com/neuml/txtai/pull/1408}{paragraphs} inside blockquotes kept intact in HTML-to-Markdown.}
 \resumeitem{\textbf{kornia} (11.4k$\star$): \href{https://github.com/kornia/kornia/pull/5946}{unsharp\_mask works on uint8 images} $\cdot$ \textbf{tox} (4k$\star$): \href{https://github.com/tox-dev/tox/pull/4161}{env files accept \texttt{export KEY=value}}, like dotenv.}
-\resumeitem{\textbf{fontTools} (7), \textbf{fpdf2} (134), \textbf{trafilatura}, \textbf{Authlib}, \textbf{Joblib}, \textbf{pydantic-extra-types}: clear errors for malformed fonts, browser-matching HTML/SVG rendering, input validation.}
+\resumeitem{\textbf{fontTools} (7), \textbf{fpdf2} (138), \textbf{trafilatura}, \textbf{Authlib}, \textbf{Joblib}, \textbf{pydantic-extra-types}: clear errors for malformed fonts, browser-matching HTML/SVG rendering, input validation.}
 \end{projectitems}
 
 \section{Skills}
@@ -166,9 +179,5 @@
 \textbf{Cloud \& Ops} & Docker, Kubernetes, AWS, Vercel, Render, CI/CD, observability \\[1pt]
 \textbf{AI Security} & Prompt-injection defence, PII protection, output validation, guardrails, multi-tenant auth (JWT / RBAC) \\
 \end{tabularx}
-
-\section{Education}
-
-\jobheading{Future Institute of Engineering and Management}{B.Tech}{2014 -- 2018}{CGPA: 8.7}
 
 \end{document}

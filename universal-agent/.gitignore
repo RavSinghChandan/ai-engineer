@@ -11,3 +11,7 @@ logs/
 *.log
 faiss_index/
 chroma_db/
+
+# Agent identity registry state (hashes, audit trail)
+config/agent_identities.json
+config/agent_audit.jsonl

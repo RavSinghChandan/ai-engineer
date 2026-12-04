@@ -81,6 +81,7 @@
 .lm-tag {
   font-family: inherit; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   padding: 0.1rem 0.4rem; background: color-mix(in srgb, #8957e5 22%, transparent); color: #a371f7;
+  :host-context(html[data-theme="light"]) & { color: #6D28D9; }
 }
 .lm-ago { margin-left: auto; color: var(--muted); }
 
@@ -132,7 +133,7 @@
   font-size: 0.64rem; color: var(--muted); letter-spacing: 0.02em;
   span { display: inline-flex; align-items: center; gap: 0.3rem; }
   i { width: 6px; height: 6px; border-radius: 1px; display: inline-block; }
-  .lm-rainbow { background: linear-gradient(90deg, #86BC25, #7C9CFF, #62B5E5, #FFB81C, #C084FC); width: 14px; }
+  .lm-rainbow { background: linear-gradient(90deg, #6EC63A, #7C9CFF, #62B5E5, #FFB81C, #C084FC); width: 14px; }
 }
 @media (max-width: 420px) {
   .lm-dots { grid-template-columns: repeat(var(--cols, 6), 4px); gap: 2px; i { width: 4px; height: 4px; } }

@@ -1,0 +1,149 @@
+{
+  "_readme": "SINGLE SOURCE OF TRUTH for the portfolio, the SEO tags in index.html and both downloadable CVs. Edit values here, then run `npm run profile` (it also runs before every build and start). Merged-PR and library counts are NOT stored here: they are derived from the openSource array in app.ts, and the 'claims' below are the public floor ('350+') that the derived numbers must meet or the build fails.",
+  "person": {
+    "name": "Chandan Kumar",
+    "alias": "Rav",
+    "email": "ravchandan15@gmail.com",
+    "phone": "+91 62909 09518",
+    "phoneHref": "+916290909518",
+    "location": "Bengaluru, India",
+    "siteUrl": "https://chandankumar-engineer.vercel.app/",
+    "photo": "chandan-photo.jpg"
+  },
+  "role": {
+    "title": "Software Engineer II",
+    "employer": "Deloitte USI",
+    "team": "Cyber Team",
+    "focus": "Agentic AI & AI Security",
+    "since": "Sep 2026",
+    "location": "Bengaluru, India",
+    "displayRole": "Agentic AI Engineer",
+    "yearsExperience": "4+"
+  },
+  "positioning": [
+    "Agentic AI Engineering",
+    "AI Security and Cybersecurity",
+    "Applied AI and multi-agent systems",
+    "Production-ready AI applications",
+    "Open-source AI/ML engineering"
+  ],
+  "facts": {
+    "_help": "Every number the site and the chat assistant quote about the products. Change it here once. tests.total is NOT stored: it is tests.aura + tests.bench, so it cannot drift from the per-project counts.",
+    "tests": {
+      "aura": 415,
+      "bench": 222,
+      "seconds": 4
+    },
+    "agents": {
+      "inGraph": 16,
+      "production": 18
+    },
+    "languages": {
+      "aura": 23,
+      "aaina": 11,
+      "poultry": 13
+    },
+    "latency": {
+      "beforeSeconds": 78,
+      "afterSeconds": 4
+    },
+    "costPerAnalysis": "0.000137",
+    "guardrailLayers": 5,
+    "apps": 4
+  },
+  "claims": {
+    "_help": "A number is used as written. \"auto\" follows openSource: PRs rounded down to the nearest ten, libraries exact. Either way the build fails if a claim is higher than the evidence.",
+    "mergedPRs": "auto",
+    "libraries": "auto"
+  },
+  "products": [
+    {
+      "name": "Aura with Rav",
+      "url": "https://aurawithrav.com",
+      "note": "multi-agent astrology and numerology readings"
+    },
+    {
+      "name": "Aaina",
+      "url": "https://aaina-ai.vercel.app",
+      "note": "AI salon consultation"
+    },
+    {
+      "name": "Poultry 360",
+      "url": "https://poultry-360.vercel.app",
+      "note": "farm management"
+    }
+  ],
+  "education": {
+    "graduate": {
+      "institution": "Indian Institute of Technology Patna",
+      "institutionShort": "IIT Patna",
+      "degreeType": "Master of Science (M.S.)",
+      "degreeShort": "M.S.",
+      "field": "Artificial Intelligence & Cyber Security",
+      "fieldShort": "AI & Cyber Security",
+      "status": "Pursuing",
+      "_statusHelp": "ONE field controls every place the status appears (site, SEO, CVs). Shown as 'Pursuing' with NO dates, as instructed by Chandan (2026-11-30).",
+      "startDate": null,
+      "expectedCompletion": null,
+      "_datesHelp": "No dates are shown anywhere (Chandan removed the timeline 2026-11-30). Add startDate only if he asks.",
+      "logo": "logo-iitp.png"
+    },
+    "undergraduate": {
+      "institution": "Future Institute of Engineering and Management",
+      "degree": "B.Tech",
+      "logo": "logo-fiem.png",
+      "cgpa": "8.7",
+      "start": "2014",
+      "end": "2018",
+      "city": "Kolkata, India"
+    }
+  },
+  "logos": {
+    "_help": "Org logos shown on the experience cards and career strip. null = a neutral initial badge. Deloitte, Infosys, Texala (texala.net) and Future Education (FIEM homepage) are the logos published on their own sites; Nexsys and Flyboard Ventures have no verified official logo, so they use simple wordmarks drawn for this site. Drop an official file in /public and set its name here.",
+    "deloitte": "logo-deloitte.svg",
+    "infosys": "logo-infosys.svg",
+    "nexsys": "logo-nexsys.svg",
+    "texala": "logo-texala.svg",
+    "flyboard": "logo-flyboard.svg"
+  },
+  "links": {
+    "github": "https://github.com/RavSinghChandan",
+    "githubHandle": "RavSinghChandan",
+    "linkedin": "https://www.linkedin.com/in/rav-chandan-kumar-singh-767374315/",
+    "youtube": "https://www.youtube.com/@aiwithrav",
+    "instagram": "https://www.instagram.com/ai_with_rav/",
+    "mergedPRs": "https://github.com/pulls?q=is%3Apr+author%3ARavSinghChandan+is%3Amerged"
+  },
+  "resume": {
+    "pdf": "Chandan_Kumar_Forward_Deployed_Engineer_Resume.pdf",
+    "headline": "Forward Deployed AI Engineer | Agentic AI · Full-Stack · AI Security"
+  },
+  "skills": {
+    "AI & Agents": "LLMs, LangGraph, LangChain, multi-agent systems, tool calling, RAG, LLM evals, model comparison",
+    "Backend": "Python, Java, FastAPI, Spring Boot, Kafka, REST, SSE / WebSockets, PostgreSQL, Redis",
+    "Frontend": "TypeScript, Angular, React",
+    "Cloud & Ops": "Docker, Kubernetes, AWS, Vercel, Render, CI/CD, observability",
+    "AI Security": "Prompt-injection defence, PII protection, output validation, guardrails, multi-tenant auth (JWT / RBAC)"
+  },
+  "seo": {
+    "title": "{{name}} — {{roleTitle}}, {{employer}} | M.S. AI & Cyber Security, {{institutionShort}}",
+    "shortTitle": "{{name}} — {{roleTitle}}, {{employer}} · M.S. AI & Cyber Security, {{institutionShort}}",
+    "description": "{{roleTitle}} at {{employer}} (Agentic AI, AI Security), working on the cyber team. {{liveProductsWord}} live AI products ({{productNames}}), {{claimPRs}} merged open-source pull requests across {{claimLibs}} AI/ML and document-processing libraries, and {{years}} years building LLM-powered multi-agent systems. {{academicSentence}}",
+    "social": "Agentic AI engineer on the {{employer}} cyber team, with {{liveProductsWord}} AI products live in production and {{claimPRs}} merged open-source PRs across {{claimLibs}} libraries. {{academicShort}}. LangGraph · RAG · FastAPI · Angular.",
+    "keywords": "Agentic AI, AI Security, Cybersecurity, Software Engineer II, Deloitte USI, Forward Deployed Engineer, Multi-Agent Systems, LangGraph, RAG, FastAPI, Angular, LangChain, Python, Open Source, IIT Patna, Chandan Kumar",
+    "knowsAbout": [
+      "Agentic AI",
+      "AI Security",
+      "Cybersecurity",
+      "LangGraph",
+      "RAG Pipelines",
+      "Multi-Agent Systems",
+      "FastAPI",
+      "Angular",
+      "Python",
+      "LangChain",
+      "FAISS",
+      "Apache Kafka"
+    ]
+  }
+}

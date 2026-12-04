@@ -6,12 +6,15 @@
    nav toggle (html[data-theme="light"]). Component styles only read these
    tokens, because Angular's emulated encapsulation cannot match html[...]. */
 :root {
-  --dl-green:   #86BC25;
+  --dl-green:   #6EC63A;
   --dl-teal:    #00ABAB;
   --dl-blue:    #62B5E5;
-  --dl-grad:    linear-gradient(100deg, #86BC25 0%, #43B02A 45%, #00ABAB 100%);
+  --dl-grad:    linear-gradient(100deg, #6EC63A 0%, #3CB54A 45%, #00ABAB 100%);
   --ease:       cubic-bezier(0.4, 0, 0.2, 1);
   --red:        #DA291C;
+  /* text-safe variants: the bright brand colours are for fills and large shapes; these are for words */
+  --dl-green-text: var(--dl-green);
+  --red-text:      #F2605A;
 }
 
 :root, html[data-theme="dark"] {
@@ -27,21 +30,21 @@
   --text2:   #C8C9C7;
   --text3:   #8E9093;
   --muted:   #A7A8AA;
-  --accent:   #86BC25;
-  --accent-2: #A6D86E;
-  --purple:    #86BC25;
-  --purple-lt: #A6D86E;
-  --green:     #86BC25;
+  --accent:   #6EC63A;
+  --accent-2: #9ADB6B;
+  --purple:    #6EC63A;
+  --purple-lt: #9ADB6B;
+  --green:     #6EC63A;
   --cyan:      #00ABAB;
   --amber:     #FFB81C;
   --blue:      #62B5E5;
-  --glow:    rgba(134,188,37,0.22);
+  --glow:    rgba(110, 198, 58,0.22);
   --shadow:  0 0 0 1px rgba(255,255,255,0.06), 0 10px 30px -12px rgba(0,0,0,0.8);
   --card-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 18px 40px -20px rgba(0,0,0,0.9);
-  --card-shadow-hover: inset 0 3px 0 #86BC25, inset 0 1px 0 rgba(255,255,255,0.05), 0 28px 60px -24px rgba(134,188,37,0.25);
+  --card-shadow-hover: inset 0 3px 0 #6EC63A, inset 0 1px 0 rgba(255,255,255,0.05), 0 28px 60px -24px rgba(110, 198, 58,0.25);
   --chip-active-bg: #FFFFFF;
   --chip-active-fg: #000000;
-  --geo-a: #86BC25; --geo-b: #00ABAB; --geo-c: #62B5E5; --geo-line: rgba(255,255,255,0.6); --geo-opacity: 0.55; --geo-opacity-badge: 0.85;
+  --geo-a: #6EC63A; --geo-b: #00ABAB; --geo-c: #62B5E5; --geo-line: rgba(255,255,255,0.6); --geo-opacity: 0.55; --geo-opacity-badge: 0.85;
 }
 
 html[data-theme="light"] {
@@ -55,27 +58,29 @@ html[data-theme="light"] {
   --border2: #D0D0CE;
   --text:    #000000;
   --text2:   #53565A;
-  --text3:   #75787B;
+  --text3:   #5B6165;
   --muted:   #53565A;
-  --accent:   #26890D;
+  --accent:   #1F7A0B;
   --accent-2: #046A38;
-  --purple:    #26890D;
+  --purple:    #1F7A0B;
   --purple-lt: #046A38;
-  --green:     #26890D;
+  --green:     #1F7A0B;
+  --dl-green-text: #1F7A0B;
+  --red-text:      #C4271B;
   --cyan:      #0D8390;
   --amber:     #B35A00;
   --blue:      #007CB0;
-  --glow:    rgba(134,188,37,0.18);
+  --glow:    rgba(110, 198, 58,0.18);
   --shadow:  0 0 0 1px #E1E1DF, 0 2px 12px rgba(0,0,0,0.05);
   --card-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 10px 30px -12px rgba(0,0,0,0.12);
-  --card-shadow-hover: inset 0 3px 0 #86BC25, 0 2px 4px rgba(0,0,0,0.04), 0 24px 48px -16px rgba(0,0,0,0.22);
+  --card-shadow-hover: inset 0 3px 0 #6EC63A, 0 2px 4px rgba(0,0,0,0.04), 0 24px 48px -16px rgba(0,0,0,0.22);
   --chip-active-bg: #000000;
   --chip-active-fg: #FFFFFF;
-  --geo-a: #26890D; --geo-b: #0D8390; --geo-c: #007CB0; --geo-line: rgba(0,0,0,0.5); --geo-opacity: 0.4; --geo-opacity-badge: 0.7;
+  --geo-a: #1F7A0B; --geo-b: #0D8390; --geo-c: #007CB0; --geo-line: rgba(0,0,0,0.5); --geo-opacity: 0.4; --geo-opacity-badge: 0.7;
 }
 
 /* Tags: tinted on dark, pastel on light */
-.tag-purple, .tag-green { background: rgba(134,188,37,0.12); color: #A6D86E; border: 1px solid rgba(134,188,37,0.28); }
+.tag-purple, .tag-green { background: rgba(110, 198, 58,0.12); color: #9ADB6B; border: 1px solid rgba(110, 198, 58,0.28); }
 .tag-cyan   { background: rgba(0,171,171,0.12);  color: #5FD3D3; border: 1px solid rgba(0,171,171,0.3); }
 .tag-amber  { background: rgba(255,184,28,0.10); color: #FFCF66; border: 1px solid rgba(255,184,28,0.28); }
 .tag-red    { background: rgba(218,41,28,0.12);  color: #FF8A80; border: 1px solid rgba(218,41,28,0.3); }
@@ -229,12 +234,12 @@ h2 {
   /* Code */
   code {
     font-family: 'Fira Code', monospace; font-size: 0.71rem;
-    background: rgba(134,188,37,0.14); color: #26890D;
-    border: 1px solid rgba(134,188,37,0.25); border-radius: 4px;
+    background: rgba(110, 198, 58,0.14); color: #1F7A0B;
+    border: 1px solid rgba(110, 198, 58,0.25); border-radius: 4px;
     padding: 0.05rem 0.32rem;
   }
   pre {
-    background: #0d0d1a; border: 1px solid rgba(134,188,37,0.22);
+    background: #0d0d1a; border: 1px solid rgba(110, 198, 58,0.22);
     border-radius: 8px; padding: 0.7rem 0.9rem; margin: 0.5rem 0;
     font-size: 0.71rem; line-height: 1.6;
     white-space: pre-wrap; word-break: break-all; max-width: 100%;
@@ -253,8 +258,8 @@ h2 {
   --cb-text2:        #94a3b8;
   --cb-text3:        #64748b;
   --cb-head-bg:      #1e1b4b;
-  --cb-head-color:   #26890D;
-  --cb-head-border:  #26890D;
+  --cb-head-color:   #1F7A0B;
+  --cb-head-border:  #1F7A0B;
   --cb-chip-bg:      #312e81;
   --cb-chip-color:   #c7d2fe;
   --cb-btn-bg:       #312e81;
@@ -262,9 +267,9 @@ h2 {
   --cb-btn-border:   #4338ca;
   /* outline chips — same as btn in dark mode */
   --cb-chip-ol-bg:      #1e1b4b;
-  --cb-chip-ol-color:   #26890D;
+  --cb-chip-ol-color:   #1F7A0B;
   --cb-chip-ol-border:  #4338ca;
-  --cb-link:         #26890D;
+  --cb-link:         #1F7A0B;
   --cb-divider:      rgba(255,255,255,0.1);
   --cb-input-bg:     #1a1a2e;
   --cb-input-color:  #f1f5f9;
@@ -281,16 +286,16 @@ html[data-theme="light"] {
   --cb-text3:        #94a3b8;
   --cb-head-bg:      #EEF6E0;
   --cb-head-color:   #4c1d95;
-  --cb-head-border:  #26890D;
-  --cb-chip-bg:      #26890D;
+  --cb-head-border:  #1F7A0B;
+  --cb-chip-bg:      #1F7A0B;
   --cb-chip-color:   #ffffff;
-  --cb-btn-bg:       #26890D;
+  --cb-btn-bg:       #1F7A0B;
   --cb-btn-color:    #ffffff;
   --cb-btn-border:   #046A38;
   /* outline chips (followup + quick prompt) — dark text on tinted bg */
   --cb-chip-ol-bg:      #EEF6E0;
   --cb-chip-ol-color:   #4c1d95;
-  --cb-chip-ol-border:  #26890D;
+  --cb-chip-ol-border:  #1F7A0B;
   --cb-link:         #046A38;
   --cb-divider:      #e2e8f0;
   --cb-input-bg:     #f8fafc;
@@ -383,7 +388,7 @@ html[data-theme="light"] {
 .cfx-car { animation-timing-function: linear; animation-iteration-count: infinite; }
 .cfx-car.east { animation-name: cfx-east; }
 .cfx-car.west { animation-name: cfx-west; }
-.cfx-body { fill: #86BC25; opacity: 0.85; }
+.cfx-body { fill: #6EC63A; opacity: 0.85; }
 .cfx-car.west .cfx-body { fill: #00ABAB; }
 .cfx-head { fill: #FFE9A8; filter: drop-shadow(0 0 1.5px rgba(255, 233, 168, 0.9)); }
 .cfx-tail { fill: #FF4D4D; }
@@ -412,7 +417,7 @@ html[data-theme="light"] {
 
 /* Light theme: the proof figure uses Deloitte's deep green for contrast on white (global, because
    Angular's scoping would also tag the leading html selector and never match). */
-html[data-theme="light"] .how-item .how-card .how-proof b { color: #26890D; }
+html[data-theme="light"] .how-item .how-card .how-proof b { color: #1F7A0B; }
 
 /* ═══════════════════════════════════════════════════════════════
    HOW I WORK: the five scenes are alive.
@@ -476,7 +481,7 @@ html[data-theme="light"] .how-item .how-card .how-proof b { color: #26890D; }
   .how-deliver { position: relative; overflow: hidden; }
   .how-deliver::after {
     content: ''; position: absolute; inset: 0; pointer-events: none; translate: -100% 0;
-    background: linear-gradient(100deg, transparent 38%, rgba(134, 188, 37, 0.16) 50%, transparent 62%);
+    background: linear-gradient(100deg, transparent 38%, rgba(110, 198, 58, 0.16) 50%, transparent 62%);
     animation: fx-sheen 7s ease-in-out infinite;
   }
 }

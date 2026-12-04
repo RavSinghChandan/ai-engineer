@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universal CV Maker</title>
+<style>
+  :root { --bg:#f6f7f5; --card:#fff; --ink:#15181a; --mute:#5b6165; --line:#e1e4e0; --brand:#1f7a0b; --brand-ink:#fff; --bad:#b3261e; --warn:#8a5a00; --chip:#eef1ec; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1210; --card:#171b18; --ink:#eef1ec; --mute:#9aa29c; --line:#2a302b; --brand:#6ec63a; --brand-ink:#0b1a05; --bad:#ff8a80; --warn:#f2c14e; --chip:#212722; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:20px 24px 4px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; }
+  header span { color:var(--mute); font-size:13px; }
+  main { display:grid; grid-template-columns: minmax(320px, 420px) 1fr; gap:16px; padding:16px 24px 32px; align-items:start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding:12px 16px 24px; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  label { display:block; font-size:12px; font-weight:600; color:var(--mute); margin:12px 0 4px; text-transform:uppercase; letter-spacing:.04em; }
+  label:first-child { margin-top:0; }
+  input, textarea { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink); font:inherit; }
+  textarea { resize:vertical; }
+  #jd { min-height:420px; }
+  #notes { min-height:60px; }
+  input:focus, textarea:focus { outline:2px solid var(--brand); outline-offset:0; }
+  button { cursor:pointer; font:inherit; border-radius:8px; border:1px solid var(--line); padding:10px 16px; background:var(--card); color:var(--ink); }
+  button.primary { background:var(--brand); color:var(--brand-ink); border-color:var(--brand); font-weight:600; width:100%; margin-top:14px; padding:12px; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  a.btn { text-decoration:none; padding:9px 14px; border-radius:8px; border:1px solid var(--line); color:var(--ink); background:var(--card); font-weight:600; }
+  a.btn.primary { background:var(--brand); color:var(--brand-ink); border-color:var(--brand); }
+  .score { display:flex; align-items:center; gap:14px; margin:4px 0 10px; }
+  .big { font-size:34px; font-weight:700; line-height:1; }
+  .mute { color:var(--mute); font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 12px; }
+  .chip { background:var(--chip); border-radius:999px; padding:3px 10px; font-size:12px; }
+  .chip.ok { border:1px solid var(--brand); }
+  .chip.gap { border:1px solid var(--bad); color:var(--bad); }
+  .chip.miss { border:1px solid var(--warn); color:var(--warn); }
+  iframe { width:100%; height:78vh; min-height:560px; border:1px solid var(--line); border-radius:8px; background:#fff; margin-top:12px; }
+  details { margin-top:10px; } summary { cursor:pointer; font-weight:600; }
+  .chg { border-top:1px solid var(--line); padding:8px 0; font-size:13px; }
+  .chg b { color:var(--mute); font-weight:600; }
+  .before { color:var(--mute); text-decoration:line-through; }
+  .after { color:var(--ink); }
+  .err { color:var(--bad); white-space:pre-wrap; margin-top:10px; }
+  .warn { color:var(--warn); font-size:13px; margin:2px 0; }
+  .hist { margin-top:16px; }
+  .hist a { display:flex; justify-content:space-between; gap:8px; padding:8px 0; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:13px; cursor:pointer; }
+  .hist a:hover { color:var(--brand); }
+  .hist .item { display:flex; align-items:center; gap:8px; border-top:1px solid var(--line); }
+  .hist .item a { flex:1; border-top:0; }
+  button.del { padding:4px 10px; font-size:12px; color:var(--bad); border-color:var(--bad); background:transparent; }
+  button.del:hover { background:var(--bad); color:var(--brand-ink); }
+  .spin { display:inline-block; width:14px; height:14px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:s 0.8s linear infinite; vertical-align:-2px; margin-right:6px; }
+  @keyframes s { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Universal CV Maker</h1>
+  <span>Paste a job posting. Click once. Get your master CV, reworded for it, on one page.</span>
+</header>
+<main>
+  <section class="card">
+    <label for="jd">Paste the whole job posting</label>
+    <textarea id="jd" placeholder="Copy the entire page or message and paste it here. The company, the role and the requirements are found for you." autofocus></textarea>
+    <button id="go" class="primary">Create CV</button>
+    <div id="err" class="err"></div>
+    <div class="hist"><div class="mute" style="font-weight:600;margin-bottom:2px">Your CVs <span style="font-weight:400">(only the latest 3 are kept; older ones are deleted automatically)</span></div><div id="hist"></div></div>
+  </section>
+  <section class="card" id="out">
+    <div class="mute" id="empty">Your CV appears here. It keeps the master's layout exactly; only the wording changes.</div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function loadHistory() {
+  try {
+    const h = await (await fetch('/api/history')).json();
+    renderHistory(h);
+  } catch (e) {}
+}
+
+function renderHistory(h) {
+  $('hist').innerHTML = h.length ? h.map(x =>
+    `<div class="item"><a data-f="${esc(x.folder)}"><span>${esc(x.company)} · ${esc(x.role)}</span><span class="mute">${x.holdable_percent}% · ${esc(x.created.slice(0,10))}</span></a><button class="del" data-del="${esc(x.folder)}" title="Delete this CV">Delete</button></div>`).join('')
+    : '<div class="mute">None yet.</div>';
+  document.querySelectorAll('.hist a').forEach(a => a.onclick = async () => show(await (await fetch('/api/cv/' + a.dataset.f)).json()));
+  document.querySelectorAll('button[data-del]').forEach(b => b.onclick = () => removeCv(b.dataset.del));
+}
+
+async function removeCv(folder) {
+  if (!confirm('Delete this CV? The PDF and .tex are removed from disk and cannot be restored.')) return;
+  try {
+    const r = await fetch('/api/cv/' + encodeURIComponent(folder), { method: 'DELETE' });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || 'Could not delete');
+    renderHistory(j.history);
+    if ($('out').dataset.folder === folder) {
+      $('out').dataset.folder = '';
+      $('out').innerHTML = '<div class="mute" id="empty">Deleted. Your next CV appears here.</div>';
+    }
+  } catch (e) { $('err').textContent = e.message; }
+}
+
+function show(m) {
+  $('out').dataset.folder = m.folder;
+  const f = encodeURIComponent(m.folder), p = '/files/' + f + '/' + encodeURIComponent(m.pdf), t = '/files/' + f + '/' + encodeURIComponent(m.tex);
+  const a = m.ats;
+  $('out').innerHTML = `
+    <div class="score"><div class="big" style="color:${m.target_met ? 'var(--brand)' : 'var(--bad)'}">${a.holdable_percent}%</div>
+      <div><b>ATS match ${m.target_met ? '\u2714 target ' + m.target + '% met' : '\u2716 below the ' + m.target + '% target'}</b>
+      <div class="mute">Share of the job's requirements that you really have and that are now in this CV (it was ${(m.ats_before || {}).holdable_percent ?? '-'}% before tailoring). Counting every requirement, including skills your CV does not show: ${a.percent}%. ${m.pages} page \u00b7 ${esc(m.company)} \u00b7 ${esc(m.role)}</div></div></div>
+    <div class="row">
+      <a class="btn primary" href="${p}?download=true">Download PDF</a>
+      <a class="btn" href="${t}?download=true">Download .tex</a>
+      <a class="btn" href="${p}" target="_blank">Open</a>
+      <button class="del" onclick="removeCv('${esc(m.folder)}')">Delete this CV</button>
+    </div>
+    <div class="chips">${a.found.map(k => `<span class="chip ok">${esc(k)}</span>`).join('')}${a.missing.map(k => `<span class="chip miss" title="You have this, but it is not in the CV text yet">${esc(k)}</span>`).join('')}${a.gaps.map(k => `<span class="chip gap" title="The job asks for it; it is not in your CV, so it was not added">${esc(k)}</span>`).join('')}</div>
+    <div class="mute">Green: in the CV. Orange: you have it, not placed yet. Red: the job asks for it, your CV does not show it, so it was not added (if you really have it, add it to my_extra_skills.txt).</div>
+    ${m.notes ? `<p>${esc(m.notes)}</p>` : ''}
+    ${(m.warnings || []).map(w => `<div class="warn">${esc(w)}</div>`).join('')}
+    <iframe src="${p}#view=FitH" title="CV preview"></iframe>
+    <details><summary>What changed (${m.changes.length} places)</summary>
+      ${m.changes.map(c => `<div class="chg"><b>${esc(c.where)}</b><div class="before">${esc(c.before)}</div><div class="after">${esc(c.after)}</div></div>`).join('')}
+    </details>`;
+}
+
+$('go').onclick = async () => {
+  $('err').textContent = '';
+  const body = { jd: $('jd').value };
+  $('go').disabled = true; $('go').innerHTML = '<span class="spin"></span>Tailoring (about a minute)';
+  try {
+    const r = await fetch('/api/generate', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || 'Failed');
+    show(j); loadHistory();
+  } catch (e) { $('err').textContent = e.message; }
+  finally { $('go').disabled = false; $('go').textContent = 'Create CV'; }
+};
+loadHistory();
+</script>
+</body>
+</html>

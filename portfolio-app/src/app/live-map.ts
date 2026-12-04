@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit, PLATFORM_ID, computed, inject, input, sig
 import { isPlatformBrowser } from '@angular/common';
 import { CheckState, LiveStatus } from './live-status.service';
 import { MergedPr, REPO_COLOR } from './proof-viz';
+import { PROFILE } from './profile';
 
 /**
  * The hero's live proof as a diagram: the visitor's browser at the top, wired to
@@ -12,7 +13,7 @@ interface Dot { color: string; label: string; href?: string; }
 interface Box { key: string; name: string; href: string; icon: string; state: CheckState; value: string; dots: Dot[]; cols: number; }
 
 /** What each live product is made of: one square per part, coloured by layer. */
-const C = { ui: '#00ABAB', api: '#F5A524', ai: '#86BC25', guard: '#E5484D', lang: '#7C9CFF', vision: '#C084FC' };
+const C = { ui: '#00ABAB', api: '#F5A524', ai: '#6EC63A', guard: '#E5484D', lang: '#7C9CFF', vision: '#C084FC' };
 const times = (n: number, color: string, label: (i: number) => string): Dot[] => Array.from({ length: n }, (_, i) => ({ color, label: label(i) }));
 const STACK: Record<string, Dot[]> = {
   aura: [{ color: C.ui, label: 'UI · Angular' }, { color: C.api, label: 'API · FastAPI' },
@@ -87,12 +88,12 @@ export class LiveMap implements OnInit, OnDestroy {
     const aura = this.live.stateOf('01'), aaina = this.live.stateOf('08'), poultry = this.live.stateOf('09');
     const count = this.live.liveCount() ?? this.fallbackCount();
     return [
-      { key: 'aura', name: 'Aura', href: 'https://aurawithrav.com', icon: 'globe', state: aura.state, value: this.ms(aura), dots: STACK['aura'], cols: 6 },
-      { key: 'aaina', name: 'Aaina', href: 'https://aaina-ai.vercel.app', icon: 'mirror', state: aaina.state, value: this.ms(aaina), dots: STACK['aaina'], cols: 6 },
-      { key: 'poultry', name: 'Poultry', href: 'https://poultry-360.vercel.app', icon: 'leaf', state: poultry.state, value: this.ms(poultry), dots: STACK['poultry'], cols: 6 },
+      { key: 'aura', name: 'Aura', href: PROFILE.products.find(x => x.name === 'Aura with Rav')!.url, icon: 'globe', state: aura.state, value: this.ms(aura), dots: STACK['aura'], cols: 6 },
+      { key: 'aaina', name: 'Aaina', href: PROFILE.products.find(x => x.name === 'Aaina')!.url, icon: 'mirror', state: aaina.state, value: this.ms(aaina), dots: STACK['aaina'], cols: 6 },
+      { key: 'poultry', name: 'Poultry', href: PROFILE.products.find(x => x.name === 'Poultry 360')!.url, icon: 'leaf', state: poultry.state, value: this.ms(poultry), dots: STACK['poultry'], cols: 6 },
       { key: 'gh', name: 'GitHub', href: 'https://github.com/search?type=pullrequests&q=' + encodeURIComponent(this.live.query),
         icon: 'git', state: this.live.ghState() === 'down' ? 'ok' : this.live.ghState(), value: `${count} PRs`,
-        dots: this.prs().map(p => ({ color: REPO_COLOR[p.repo] ?? '#86BC25', label: `${p.repo}: ${p.title}` })), cols: 12 },
+        dots: this.prs().map(p => ({ color: REPO_COLOR[p.repo] ?? '#6EC63A', label: `${p.repo}: ${p.title}` })), cols: 12 },
     ];
   });
 
