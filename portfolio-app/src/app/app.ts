@@ -690,6 +690,16 @@ export class App implements OnInit, AfterViewInit {
       merged: 'Dec 2026',
     },
     {
+      repo: 'PyCQA/docformatter',
+      logo: 'docformatter-logo.svg',
+      org: 'PyCQA',
+      stars: '601★',
+      title: 'fix: split the summary on the first run when the second line starts a new sentence',
+      desc: 'The summary is now split on the first run, so a second run no longer changes the file again. Merged by weibullguy.',
+      pr: 'https://github.com/PyCQA/docformatter/pull/425',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'pypa/distlib',
       logo: 'distlib-logo.svg',
       org: 'pypa',
