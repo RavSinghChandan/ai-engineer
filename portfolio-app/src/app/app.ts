@@ -660,6 +660,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'mindee/doctr',
+      logo: 'doctr-logo.png',
+      org: 'mindee',
+      stars: '6.4k★',
+      title: '[io] Remove the characters that XML does not allow from the text of the hOCR export',
+      desc: 'A control character in the OCR text gave an hOCR file that could not be parsed. These characters are now removed from the exported text. Merged by mindee.',
+      pr: 'https://github.com/mindee/doctr/pull/2255',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'BrianPugh/cyclopts',
       logo: 'cyclopts-logo.png',
       org: 'BrianPugh',
