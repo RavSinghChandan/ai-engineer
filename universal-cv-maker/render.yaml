@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: cv-maker
+    runtime: docker
+    region: oregon
+    plan: free
+    autoDeploy: false
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        scope: run
+        sync: false
+      - key: CVM_ENV
+        value: prod
+      - key: CVM_DATA_DIR
+        value: /data
+      - key: CVM_DATABASE_URL
+        value: sqlite:////data/app.db
+      - key: CVM_CHECKPOINT_DB
+        value: /data/checkpoints.db
