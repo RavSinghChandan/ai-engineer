@@ -5536,6 +5536,9 @@ export class App implements OnInit, AfterViewInit {
       logo: PROFILE.logos.deloitte,
       role: `${PROFILE.role.title} · ${PROFILE.role.focus}`,
       location: PROFILE.role.location,
+      short: 'Deloitte',
+      start: PROFILE.role.since,
+      end: 'Present',
       period: `${PROFILE.role.since} – Present`,
       color: 'purple',
       isPresent: true,
@@ -5552,6 +5555,9 @@ export class App implements OnInit, AfterViewInit {
       logoAlt: 'Infosys',
       role: 'Senior Software Engineer',
       location: 'Pune, India',
+      short: 'Infosys',
+      start: 'Nov 2025',
+      end: 'Sep 2026',
       period: 'Nov 2025 – Sep 2026',
       color: 'cyan',
       isPresent: false,
@@ -5566,6 +5572,9 @@ export class App implements OnInit, AfterViewInit {
       logo: PROFILE.logos.nexsys,
       role: 'Software Engineer',
       location: 'Mumbai, India',
+      short: 'Nexsys',
+      start: 'Dec 2023',
+      end: 'Oct 2025',
       period: 'Dec 2023 – Oct 2025',
       color: 'green',
       isPresent: false,
@@ -5580,6 +5589,9 @@ export class App implements OnInit, AfterViewInit {
       logo: PROFILE.logos.texala,
       role: 'Software Engineer',
       location: 'Pune, India',
+      short: 'Texala',
+      start: 'May 2023',
+      end: 'Dec 2023',
       period: 'May 2023 – Dec 2023',
       color: 'amber',
       isPresent: false,
@@ -5594,6 +5606,9 @@ export class App implements OnInit, AfterViewInit {
       logo: PROFILE.logos.flyboard,
       role: 'Software Engineer',
       location: 'Chandigarh, India',
+      short: 'Flyboard',
+      start: 'Aug 2022',
+      end: 'May 2023',
       period: 'Aug 2022 – May 2023',
       color: 'amber',
       isPresent: false,
@@ -5604,6 +5619,24 @@ export class App implements OnInit, AfterViewInit {
       companyBadge: 'https://img.shields.io/badge/Flyboard-f59e0b?style=flat-square&logoColor=white',
     },
   ];
+
+  /** Months since year 0 for a "Mon YYYY" label; "Present" is this month. */
+  private monthIndex(label: string): number {
+    const d = /present/i.test(label) ? new Date() : new Date(`1 ${label}`);
+    return d.getFullYear() * 12 + d.getMonth();
+  }
+
+  /**
+   * One line for the gap between two jobs, from their own dates: where one role ended and the next began.
+   * `experience` is newest first, so job i + 1 is the role before job i.
+   */
+  handoff(i: number): string {
+    const newer = this.experience[i], older = this.experience[i + 1];
+    if (!older) return '';
+    const gap = this.monthIndex(newer.start) - this.monthIndex(older.end);
+    const note = gap === 0 ? 'same month' : gap === 1 ? 'next month' : `${gap} months later`;
+    return `${older.short} ended ${older.end} · ${newer.short} started ${newer.start} (${note})`;
+  }
 
   // ── FLOATING GUIDE CHARACTER — AARAV ────────────────────────────
   fgVisible = signal(false);

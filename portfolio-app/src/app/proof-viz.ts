@@ -103,7 +103,7 @@ export const REPO_COLOR: Record<string, string> = {
         <div class="pv-tests" aria-hidden="true">
           @for (t of tests; track t) { <i [style.animation-delay]="t * 6 + 'ms'"></i> }
         </div>
-        <span class="pv-cap pv-count">{{ testCount() }} passed{{ testCount() === facts.tests.total ? ' · under ' + facts.tests.seconds + ' s' : '' }}</span>
+        <span class="pv-cap pv-count">{{ testCount() === facts.tests.total ? 'all passing' : testCount() + ' passed' }}</span>
       }
       @case ('ORCHESTRATED') {
         <svg viewBox="0 0 300 64" class="pv" aria-hidden="true">

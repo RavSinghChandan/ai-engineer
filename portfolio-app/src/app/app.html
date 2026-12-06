@@ -89,18 +89,18 @@
         </a>
       </div>
       <div class="hero-stats">
-        <div class="stat">
-          <div class="stat-num">{{ statOss() }}<span>+</span></div>
+        <div class="stat stat--key">
+          <div class="stat-num"><span class="stat-fig">{{ statOss() }}+</span></div>
           <div class="stat-label">Merged PRs</div>
         </div>
         <div class="stat-sep"></div>
         <div class="stat">
-          <div class="stat-num">{{ profile.products.length }}</div>
+          <div class="stat-num"><span class="stat-fig">{{ profile.products.length }}</span></div>
           <div class="stat-label">Live AI products</div>
         </div>
         <div class="stat-sep"></div>
         <div class="stat">
-          <div class="stat-num">{{ statTests() }}<span>+</span></div>
+          <div class="stat-num"><span class="stat-fig">{{ statTests() }}+</span></div>
           <div class="stat-label">Tests passing</div>
         </div>
       </div>
@@ -491,7 +491,7 @@
 
     <div class="proof-grid">
       @for (p of proofStats; track p.stat) {
-        <div class="proof-card" (pointermove)="spot($event)">
+        <div class="proof-card" [class.proof-card--key]="p.tag === 'TRUSTED'" (pointermove)="spot($event)">
 
           <!-- SVG icon top-right — hardcoded, safe to bypass sanitizer -->
           <div class="proof-icon" [innerHTML]="safeIcon(p.svgIcon)"></div>
@@ -547,7 +547,7 @@
         </span>
         <div class="ers-role">Software Engineer</div>
         <div class="ers-logo"><ng-container *ngTemplateOutlet="orgTile; context: { $implicit: experience[4] }" /></div>
-        <div class="ers-year">Aug 2022</div>
+        <div class="ers-year">{{ experience[4].start }} – {{ experience[4].end }}</div>
       </div>
 
       <!-- Step 2: Texala — gear / backend engineering -->
@@ -573,7 +573,7 @@
         </span>
         <div class="ers-role">Software Engineer</div>
         <div class="ers-logo"><ng-container *ngTemplateOutlet="orgTile; context: { $implicit: experience[3] }" /></div>
-        <div class="ers-year">May 2023</div>
+        <div class="ers-year">{{ experience[3].start }} – {{ experience[3].end }}</div>
       </div>
 
       <!-- Step 3: Accelya — aviation / circuit board hybrid -->
@@ -598,7 +598,7 @@
         </span>
         <div class="ers-role">SWE · Aviation AI</div>
         <div class="ers-logo"><ng-container *ngTemplateOutlet="orgTile; context: { $implicit: experience[2] }" /></div>
-        <div class="ers-year">Dec 2023</div>
+        <div class="ers-year">{{ experience[2].start }} – {{ experience[2].end }}</div>
       </div>
 
       <!-- Step 4: Infosys / BoA — AI brain / neural network -->
@@ -631,7 +631,7 @@
         </span>
         <div class="ers-role">Senior Software Engineer</div>
         <div class="ers-logo"><ng-container *ngTemplateOutlet="orgTile; context: { $implicit: experience[1] }" /></div>
-        <div class="ers-year">Nov 2025</div>
+        <div class="ers-year">{{ experience[1].start }} – {{ experience[1].end }}</div>
       </div>
 
       <!-- Step 5: Deloitte Cyber — shield / secure agents -->
@@ -651,14 +651,14 @@
         </span>
         <div class="ers-role">{{ profile.role.title }}</div>
         <div class="ers-logo"><ng-container *ngTemplateOutlet="orgTile; context: { $implicit: experience[0] }" /></div>
-        <div class="ers-year">NOW ✦</div>
+        <div class="ers-year">{{ experience[0].start }} – {{ experience[0].end }}</div>
       </div>
 
       <div class="ers-quip">I didn't start with AI. I earned my way into it. &nbsp;Next → <b>Forward Deployed Engineering</b></div>
     </div>
 
     <div class="timeline" scrollFill>
-      @for (job of experience; track job.company) {
+      @for (job of experience; track job.company; let i = $index) {
         <div class="tl-item fade-up" #fadeEl>
           <div class="tl-dot" [ngClass]="'dot-' + job.color"></div>
           <div class="tl-body">
@@ -671,7 +671,11 @@
                 </div>
                 <div class="tl-role">{{ job.role }} · {{ job.location }}</div>
               </div>
-              <div class="tl-period">{{ job.period }}</div>
+              <div class="tl-period" role="group" [attr.aria-label]="job.company + ' dates: ' + job.start + ' to ' + job.end">
+                <span class="tl-date"><small>Start</small>{{ job.start }}</span>
+                <span class="tl-date-arrow" aria-hidden="true">→</span>
+                <span class="tl-date" [class.tl-date--now]="job.isPresent"><small>End</small>{{ job.end }}</span>
+              </div>
             </div>
             <proof-viz kind="TENURE" [period]="job.period" [maxMonths]="24" class="tl-tenure" />
             <div class="tl-content-row">
@@ -898,6 +902,9 @@
               }
             </div>
           </div>
+          @if (!$last) {
+            <p class="tl-handoff"><span aria-hidden="true">↕</span> {{ handoff(i) }}</p>
+          }
         </div>
       }
     </div>
