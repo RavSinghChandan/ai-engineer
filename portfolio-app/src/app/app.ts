@@ -9,6 +9,7 @@ import { LiveMap } from './live-map';
 import { Magnetic } from './magnetic';
 import { ProofViz, REPO_COLOR } from './proof-viz';
 import { HeroBlueprint } from './hero-blueprint';
+import { DesignMode } from './design-mode';
 import { CityLights, CycleRows, ScrollFill } from './motion';
 import { ProjectReel } from './project-reel';
 import { LiveStatus } from './live-status.service';
@@ -39,7 +40,7 @@ interface GraphBody extends GraphNode {
 
 @Component({
   selector: 'app-root',
-  imports: [CommonModule, FormsModule, LiveMap, Magnetic, ProofViz, HeroBlueprint, CycleRows, ScrollFill, CityLights, ProjectReel, CkGuide, CkJourney],
+  imports: [CommonModule, FormsModule, LiveMap, Magnetic, ProofViz, HeroBlueprint, CycleRows, ScrollFill, CityLights, ProjectReel, CkGuide, CkJourney, DesignMode],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
