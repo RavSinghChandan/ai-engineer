@@ -39,7 +39,7 @@ const px = (v: string) => Math.round(parseFloat(v) || 0);
   selector: 'design-mode',
   standalone: true,
   template: `
-    <button type="button" class="dm-pill" [class.on]="on()" [attr.aria-pressed]="on()" (click)="toggle()"
+    <button type="button" class="dm-pill" [class.on]="on()" [class.away]="!on() && !past()" [attr.aria-pressed]="on()" [attr.tabindex]="!on() && !past() ? -1 : 0" (click)="toggle()"
             aria-label="Design mode: inspect the grid, spacing, colour and type of this page. Shortcut: D">
       <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 3h6v6H3zM11 3h6v6h-6zM3 11h6v6H3zM11 11h6v6h-6z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
       <span>Design mode</span><kbd>D</kbd>
@@ -102,6 +102,7 @@ const px = (v: string) => Math.round(parseFloat(v) || 0);
       border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(10px);
       transition: transform .2s, background .2s, border-color .2s;
     }
+    .dm-pill.away { opacity: 0; pointer-events: none; transform: translateY(8px); }
     .dm-pill:hover { transform: translateY(-2px); border-color: var(--dm); }
     .dm-pill:focus-visible { outline: 2px solid var(--dm2); outline-offset: 3px; }
     .dm-pill.on { background: var(--dm); border-color: var(--dm); }
@@ -157,6 +158,8 @@ const px = (v: string) => Math.round(parseFloat(v) || 0);
 })
 export class DesignMode implements OnDestroy {
   readonly on = signal(false);
+  /** The pill waits until the hero is behind you, so it never sits on the front page's blueprint. */
+  readonly past = signal(false);
   readonly grid = signal(true);
   readonly p = signal<Probe | null>(null);
   readonly side = signal<'left' | 'right'>('left');
@@ -191,13 +194,17 @@ export class DesignMode implements OnDestroy {
   @HostListener('window:pointermove', ['$event'])
   move(e: PointerEvent) {
     if (!this.on()) return;
+    if ((e.target as HTMLElement | null)?.closest?.('design-mode')) { this.p.set(null); return; }
     this.last = { x: e.clientX, y: e.clientY };
     const want = e.clientX < window.innerWidth * 0.42 ? 'right' : e.clientX > window.innerWidth * 0.58 ? 'left' : this.side();
     if (want !== this.side()) this.side.set(want);
     this.schedule();
   }
   @HostListener('window:scroll')
-  scrolled() { if (this.on()) this.schedule(); }
+  scrolled() {
+    this.past.set(window.scrollY > window.innerHeight * 0.7);
+    if (this.on()) this.schedule();
+  }
   @HostListener('window:resize')
   resized() { if (this.on()) { this.measure(); this.schedule(); } }
 

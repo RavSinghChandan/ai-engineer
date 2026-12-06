@@ -131,7 +131,7 @@ nav[aria-label="Main navigation"] {
 
 /* ── HERO ── */
 .hero {
-  min-height: 100vh; display: flex; align-items: center; padding: 5rem 0 3rem; position: relative; overflow: hidden;
+  min-height: 100vh; display: flex; align-items: center; padding: 7.5rem 0 4.5rem; position: relative; overflow: hidden;
   &::before {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(ellipse 70% 55% at 60% 10%, rgba(110, 198, 58,0.14) 0%, transparent 65%),
@@ -140,9 +140,17 @@ nav[aria-label="Main navigation"] {
 }
 .hero-inner {
   display: grid; grid-template-columns: 1fr 380px; gap: 4rem; align-items: center;
+  @media (max-width: 1180px) { grid-template-columns: 1fr 340px; gap: 2.5rem; }
+  @media (max-width: 1000px) { grid-template-columns: 1fr 310px; gap: 2rem; }
   @media (max-width: 900px) { grid-template-columns: 1fr; }
   @media (max-width: 640px) { gap: 2rem; }
 }
+/* Two-column but narrow: keep all four buttons on one line. */
+@media (min-width: 901px) and (max-width: 1000px) {
+  .hero .hero-cta { gap: 0.5rem; .btn { padding-inline: 0.85rem; font-size: 0.86rem; } .btn-icon { padding-inline: 0; } }
+}
+/* The decorative blueprint never runs through content on a phone. */
+@media (max-width: 700px) { .hero hero-blueprint { display: none; } }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.9rem;
   border: 1px solid rgba(110, 198, 58,0.3); border-radius: 999px; font-size: 0.75rem; font-weight: 600;

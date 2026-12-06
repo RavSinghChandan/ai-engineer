@@ -90,7 +90,8 @@ export class HeroBlueprint implements OnInit, AfterViewInit, OnDestroy {
       { x: across(3, 4), y: b, t: 'container', s: 'Docker · CI', layer: 'ship' },
       { x: across(2, 4), y: b, t: 'deploy', s: 'Render', layer: 'ship' },
       { x: across(1, 4), y: b, t: 'edge', s: 'Vercel · HTTPS', layer: 'ship' },
-    ].map(n => ({ ...n, hit: this.hitDelay(n.x, n.y) }) as Node);
+    ].filter(n => !(this.w() < 1200 && n.x === r && n.y !== t && n.y !== b))
+     .map(n => ({ ...n, hit: this.hitDelay(n.x, n.y) }) as Node);
   });
 
   /** Seconds until a packet reaches (x, y): packets lap the loop in 18 s, one every 4.5 s. */
