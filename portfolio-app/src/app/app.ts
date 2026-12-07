@@ -661,6 +661,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'pypa/distlib',
+      logo: 'distlib-logo.svg',
+      org: 'pypa',
+      stars: '68★',
+      title: 'Accept a file:/// URL in a requirement',
+      desc: 'parserequirement(\'a @ file:///path/to/a.tar.gz\') raised SyntaxError: Invalid URL, because a file URL usually has an empty netloc. Such URLs are now accepted. Merged by vsajip.',
+      pr: 'https://github.com/pypa/distlib/pull/311',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'Salamek/cron-descriptor',
+      logo: 'cron-descriptor-logo.svg',
+      org: 'Salamek',
+      stars: '187★',
+      title: 'fix: raise FormatError for an unknown name in a list',
+      desc: 'ExpressionValidator().validate(" MON,XXX") or " FOO,JAN " raised a bare KeyError instead of FormatError. Merged by Salamek.',
+      pr: 'https://github.com/Salamek/cron-descriptor/pull/144',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'deeplook/svglib',
       logo: 'svglib-logo.svg',
       org: 'deeplook',
