@@ -661,6 +661,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '374★',
+      title: 'Limit the radii of a rect after copying the missing one',
+      desc: 'Limit the radii of a rect after copying the missing one. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/619',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'pypa/distlib',
       logo: 'distlib-logo.svg',
       org: 'pypa',
