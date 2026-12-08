@@ -661,6 +661,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'dgilland/pydash',
+      logo: 'pydash-logo.svg',
+      org: 'dgilland',
+      stars: '1.4k★',
+      title: 'Remove a whole HTML comment in strip_tags',
+      desc: 'striptags("a<!-- <b>old</b> -->c") returned "aold -->c" or similar leftovers, because a comment was matched only up to its first >. A comment is now removed as a whole. Merged by dgilland.',
+      pr: 'https://github.com/dgilland/pydash/pull/519',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'mkdocstrings/griffe',
       logo: 'griffe-logo.jpg',
       org: 'mkdocstrings',
