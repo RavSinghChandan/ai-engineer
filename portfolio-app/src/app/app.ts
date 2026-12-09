@@ -661,6 +661,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'Salamek/cron-descriptor',
+      logo: 'cron-descriptor-logo.svg',
+      org: 'Salamek',
+      stars: '187★',
+      title: 'fix: reject a weekday occurrence outside 1-5 when describing',
+      desc: 'fix: reject a weekday occurrence outside 1-5 when describing. Merged by Salamek.',
+      pr: 'https://github.com/Salamek/cron-descriptor/pull/151',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '374★',
+      title: 'Ignore a fill or stroke that is not a paint, as if it was not set',
+      desc: 'Ignore a fill or stroke that is not a paint, as if it was not set. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/620',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'pypa/distlib',
       logo: 'distlib-logo.svg',
       org: 'pypa',
