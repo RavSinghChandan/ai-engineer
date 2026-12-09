@@ -661,6 +661,36 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'pypa/distlib',
+      logo: 'distlib-logo.svg',
+      org: 'pypa',
+      stars: '69★',
+      title: 'Reject a variable or a string alone as a marker',
+      desc: 'Reject a variable or a string alone as a marker. Merged by vsajip.',
+      pr: 'https://github.com/pypa/distlib/pull/316',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'Salamek/cron-descriptor',
+      logo: 'cron-descriptor-logo.svg',
+      org: 'Salamek',
+      stars: '187★',
+      title: 'fix: accept ranges in a day of the month list in the validator',
+      desc: 'The day-of-month validator only accepted a comma list of single numbers. 0 0 1-5,10-15 , 1,10-15 and 1-5,10 raised FormatError. Merged by Salamek.',
+      pr: 'https://github.com/Salamek/cron-descriptor/pull/146',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '374★',
+      title: 'Draw a path up to a character that is not part of a number',
+      desc: 'Draw a path up to a character that is not part of a number. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/621',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'deeplook/svglib',
       logo: 'svglib-logo.svg',
       org: 'deeplook',
