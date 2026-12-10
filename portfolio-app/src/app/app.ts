@@ -661,6 +661,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'BrianPugh/cyclopts',
+      logo: 'cyclopts-logo.png',
+      org: 'BrianPugh',
+      stars: '1.3k★',
+      title: 'fix: read each token of a bool *args as one value',
+      desc: 'fix: read each token of a bool *args as one value. Merged by BrianPugh.',
+      pr: 'https://github.com/BrianPugh/cyclopts/pull/1132',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'weblyzard/inscriptis',
       logo: 'inscriptis-logo.png',
       org: 'weblyzard',
