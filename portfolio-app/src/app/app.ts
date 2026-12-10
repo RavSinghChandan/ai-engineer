@@ -661,6 +661,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'SVG: read the context-fill and context-stroke paints',
+      desc: 'The icons of Firefox set fill="context-fill" fill-opacity="context-fill-opacity" on the root <svg>, as in the icons of Firefox-UI-Fix. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2198',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'weblyzard/inscriptis',
+      logo: 'inscriptis-logo.png',
+      org: 'weblyzard',
+      stars: '345★',
+      title: 'fix: read the align and valign attributes in any case',
+      desc: '<td align="RIGHT"> and valign="Bottom" were ignored, because the value is looked up case-sensitively. Merged by AlbertWeichselbraun.',
+      pr: 'https://github.com/weblyzard/inscriptis/pull/148',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'Salamek/cron-descriptor',
       logo: 'cron-descriptor-logo.svg',
       org: 'Salamek',
