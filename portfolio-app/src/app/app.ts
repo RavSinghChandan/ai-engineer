@@ -661,6 +661,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '374★',
+      title: 'Apply the fill-opacity and opacity of text',
+      desc: 'Apply the fill-opacity and opacity of text. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/622',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '374★',
+      title: 'Ignore an invalid baseline-shift',
+      desc: '<tspan baseline-shift="x"> failed the whole conversion with ValueError: Can\'t convert \'x\' to length. The same happened for x%, and 1 2 gave a list. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/615',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'pypa/distlib',
       logo: 'distlib-logo.svg',
       org: 'pypa',
