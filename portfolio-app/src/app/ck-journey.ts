@@ -65,7 +65,7 @@ const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 export class CkJourney {
   /**
    * Widen the staircase into the free room beside it, never under the text or the big me, and
-   * size each step's text to fit its face (from 12.5px, never below 9px).
+   * size each step's text to fit its face (from 14px, never below 9px).
    */
   private layoutStairs(el: HTMLElement): void {
     const climb = el.querySelector<HTMLElement>('.ckj-climb');
@@ -108,7 +108,7 @@ export class CkJourney {
       ctx.letterSpacing = `${spacing * size}px`;
       return Math.max(minCol, ...ws.map(w => ctx.measureText(w).width + 5));
     });
-    let size = 12.5;
+    let size = 14;
     while (size > 9 && need(size).reduce((a, b) => a + b, 0) > total) size -= 0.5;
     const widths = need(size);
     const spare = Math.max(0, total - widths.reduce((a, b) => a + b, 0));

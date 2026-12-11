@@ -94,7 +94,7 @@
 }
 .ckj-host .ckg { width: 100%; height: 100%; }
 .ckj-climb {
-  position: relative; width: min(400px, 100%); aspect-ratio: 366 / 180; justify-self: end; container-type: inline-size;
+  position: relative; width: min(440px, 100%); aspect-ratio: 366 / 196; justify-self: end; container-type: inline-size;
   --mini-h: 9.5cqw;
   --stairs: 66%; /* height of the top step; the rest is sky for the little ones */
   --base: 20%;   /* height of the first step, so even it has room for a line */
@@ -171,6 +171,14 @@ a.ckj-win:hover, a.ckj-win:focus-visible { border-bottom-style: solid; outline: 
 @keyframes ckj-hop { from { transform: translateY(0) scale(1); } to { transform: translateY(-14%) scale(1.08); } }
 @keyframes ckj-flutter { 0%, 100% { scale: 1 1; } 50% { scale: 0.9 1.06; } }
 
+@media (min-width: 961px) {
+  /* the big me stands at the right edge of the text: the role line may run up to him, but the
+     chips wrap into a second row before they reach him instead of going behind him */
+  .ckj--stairs .ckj-card { height: auto; gap: 0.35rem; }
+  .ckj--stairs .ckj-facts { flex-wrap: wrap; max-width: calc(100% - 6.2rem); }
+  .ckj--stairs .ckj-facts li { font-size: 0.74rem; padding: 0.12rem 0.55rem; }
+  .ckj--stairs .ckj-role { font-size: 1.02rem; white-space: normal; max-width: calc(100% - 6.2rem); overflow: visible; }
+}
 @media (min-width: 761px) and (max-width: 960px) {
   /* two narrow columns leave no room beside the name: the seven little ones carry the band */
   .ckj-host { display: none; }
@@ -179,7 +187,7 @@ a.ckj-win:hover, a.ckj-win:focus-visible { border-bottom-style: solid; outline: 
 @media (max-width: 760px) {
   .ckj, .ckj--stairs { grid-template-columns: minmax(0, 1fr); }
   .ckj-note { max-width: none; }
-  .ckj-climb { justify-self: center; --stairs: 66%; --base: 27%; --mini-h: 8.5cqw; }
+  .ckj-climb { justify-self: center; aspect-ratio: 366 / 214; --stairs: 68%; --base: 27%; --mini-h: 8.5cqw; }
   /* seven steps across a phone: a touch lighter and tighter, so the words stay big */
   .ckj-face-text { font-weight: 700; letter-spacing: -0.015em; }
   /* one column: the big me stands beside the title, the steps below */
@@ -198,4 +206,12 @@ a.ckj-win:hover, a.ckj-win:focus-visible { border-bottom-style: solid; outline: 
   /* a little room above the path, so the flag carried on the high steps clears the note above */
   .ckj-scene { margin-top: 0.4rem; }
   .ckj--stairs .ckj-welcome { letter-spacing: 0.05em; }
+}
+
+/* tablet and small phone: the role and the chips wrap instead of being cut ("Deloit…") or hidden
+   behind the stairs */
+@media (min-width: 761px) and (max-width: 960px), (max-width: 402px) {
+  .ckj--stairs .ckj-card { height: auto; gap: 0.35rem; }
+  .ckj--stairs .ckj-facts { flex-wrap: wrap; }
+  .ckj--stairs .ckj-role { white-space: normal; overflow: visible; }
 }

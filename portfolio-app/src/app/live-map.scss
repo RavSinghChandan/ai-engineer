@@ -30,12 +30,12 @@
   svg { color: var(--accent); }
 }
 .lm-bus {
-  position: relative; height: 16px; margin: 0 12.5%;
+  position: relative; height: 16px; margin: 0 16.667%;
   border-bottom: 1px solid var(--border);
   &::before { content: ''; position: absolute; left: 50%; top: 0; height: 100%; border-left: 1px solid var(--border); }
 }
 
-.lm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+.lm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
 
 .lm-box {
   --p: 0;
@@ -85,10 +85,11 @@
 }
 .lm-ago { margin-left: auto; color: var(--muted); }
 
-@media (max-width: 380px) {
-  .lm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lm-bus, .lm-wire { display: none; }
-  .lm-box { margin-top: 0.5rem; }
+/* GitHub holds hundreds of squares, so it gets its own full-width row under the three products
+   instead of stretching their boxes to its height */
+.lm-box:nth-child(4) {
+  grid-column: 1 / -1; margin-top: 0;
+  .lm-wire { display: none; }
 }
 
 @keyframes lm-pulse { 0% { top: 0; opacity: 0; } 20% { opacity: 1; } 100% { top: 14px; opacity: 0; } }
@@ -124,7 +125,10 @@
     &.on { opacity: 1; transform: none; }
   }
 }
-.lm-box:nth-child(4) .lm-dots { gap: 2px; grid-template-columns: repeat(var(--cols, 12), 4px); i { width: 4px; height: 4px; } }
+.lm-box:nth-child(4) .lm-dots {
+  gap: 2px; grid-template-columns: repeat(auto-fill, 4px); width: 100%; padding: 0 0.6rem; box-sizing: border-box;
+  i { width: 4px; height: 4px; }
+}
 .lm-box.down .lm-dots i { opacity: 0.1; }
 @media (hover: hover) { .lm-box:hover .lm-dots i.on { transform: scale(1.15); } }
 
@@ -137,5 +141,5 @@
 }
 @media (max-width: 420px) {
   .lm-dots { grid-template-columns: repeat(var(--cols, 6), 4px); gap: 2px; i { width: 4px; height: 4px; } }
-  .lm-box:nth-child(4) .lm-dots { grid-template-columns: repeat(10, 3px); i { width: 3px; height: 3px; } }
+  .lm-box:nth-child(4) .lm-dots { grid-template-columns: repeat(auto-fill, 3px); gap: 2px; i { width: 3px; height: 3px; } }
 }
