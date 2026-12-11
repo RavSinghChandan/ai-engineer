@@ -661,6 +661,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'pypa/distlib',
+      logo: 'distlib-logo.svg',
+      org: 'pypa',
+      stars: '69★',
+      title: 'Read requires.txt and top_level.txt of a zipped egg independently of each other',
+      desc: 'For a zipped .egg, requires.txt and toplevel.txt were read in the same try, with the except IOError setting requires = None. Merged by vsajip.',
+      pr: 'https://github.com/pypa/distlib/pull/322',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'BrianPugh/cyclopts',
       logo: 'cyclopts-logo.png',
       org: 'BrianPugh',
