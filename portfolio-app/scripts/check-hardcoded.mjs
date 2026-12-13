@@ -42,7 +42,10 @@ for (const name of files) {
     if (/\bd="[^"]*"|\bpoints="[^"]*"|\bviewBox=|<path\b/.test(line) && !/@|mailto/.test(line)) return; // SVG geometry
     for (const [label, re, kinds] of RULES) {
       if (/^(test total|Aura test count|Bench test count|latency before)$/.test(label) && !numericOk) continue;
-      if (kinds.includes(kind) && re.test(line)) found.push(`${name}:${i + 1}  ${label}  ->  ${t.slice(0, 110)}`);
+      // A pull request number can equal a test count, so PR links are not scanned for numbers.
+      const text = /^(test total|Aura test count|Bench test count)$/.test(label)
+        ? line.replace(/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+/g, '') : line;
+      if (kinds.includes(kind) && re.test(text)) found.push(`${name}:${i + 1}  ${label}  ->  ${t.slice(0, 110)}`);
     }
   });
 }

@@ -146,7 +146,7 @@ def entry_for(url):
         "    {\n"
         f"      repo: '{repo}',\n      logo: '{logo}',\n      org: '{meta['owner']['login']}',\n"
         f"      stars: '{stars_label(meta['stargazers_count'])}',\n"
-        f"      title: '{ts_str(pr['title'])}',\n      desc: '{ts_str(desc)}',\n"
+        f"      title: '{ts_str(re.sub(r"\s*\(#\d+\)$", "", pr['title']))}',\n      desc: '{ts_str(desc)}',\n"
         f"      pr: '{url}',\n      merged: '{merged.strftime('%b %Y')}',\n    }},\n"
     )
     return block, logo if fetched else None, merged.strftime("%b")
