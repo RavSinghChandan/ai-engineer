@@ -661,6 +661,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '374★',
+      title: 'Size a nested svg without width or height like its parent viewport',
+      desc: 'Size a nested svg without width or height like its parent viewport. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/643',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'embeddings-benchmark/mteb',
       logo: 'mteb-logo.png',
       org: 'embeddings-benchmark',
