@@ -661,6 +661,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'embeddings-benchmark/mteb',
+      logo: 'mteb-logo.png',
+      org: 'embeddings-benchmark',
+      stars: '3.5k★',
+      title: 'fix: load saved results that hold the loader by name',
+      desc: 'Results from ResultCache.loadresults() can be saved with todisk, but fromdisk then fails with modelmeta.loader Input should be callable. This affects ModelResult and BenchmarkResults. Merged by Samoed.',
+      pr: 'https://github.com/embeddings-benchmark/mteb/pull/6248',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'yukinarit/pyserde',
       logo: 'pyserde-logo.jpg',
       org: 'yukinarit',
