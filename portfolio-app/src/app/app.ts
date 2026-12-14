@@ -661,6 +661,36 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'embeddings-benchmark/mteb',
+      logo: 'mteb-logo.png',
+      org: 'embeddings-benchmark',
+      stars: '3.5k★',
+      title: 'fix: do not repeat the mteb tag when a model card is regenerated',
+      desc: 'Running create-model-results --from-existing on a card that already has the mteb tag added it a second time. It is now added only when missing. Merged by Samoed.',
+      pr: 'https://github.com/embeddings-benchmark/mteb/pull/6264',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'weblyzard/inscriptis',
+      logo: 'inscriptis-logo.png',
+      org: 'weblyzard',
+      stars: '345★',
+      title: 'fix: render hr as a block and do not render template, datalist, rp and noframes',
+      desc: 'Browsers draw a horizontal rule on its own line, so a<hr>b was run together as ab; it is now a\\nb, like the innerText of Chrome. Merged by AlbertWeichselbraun.',
+      pr: 'https://github.com/weblyzard/inscriptis/pull/157',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'yukinarit/pyserde',
+      logo: 'pyserde-logo.jpg',
+      org: 'yukinarit',
+      stars: '855★',
+      title: 'Pass skip_none through to_pickle and to_msgpack',
+      desc: 'Pass skip_none through to_pickle and to_msgpack. Merged by yukinarit.',
+      pr: 'https://github.com/yukinarit/pyserde/pull/879',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'Python-Markdown/markdown',
       logo: 'python-markdown-logo.png',
       org: 'Python-Markdown',
