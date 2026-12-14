@@ -661,6 +661,36 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '374★',
+      title: 'Align text split by a tspan as a whole with text-anchor',
+      desc: 'With text-anchor="middle" or "end", text such as ab<tspan fill="red">cd</tspan>ef had each part aligned on its own, so the parts moved apart or overlapped. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/647',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '374★',
+      title: 'Paint a stroke that refers to a gradient with one stop',
+      desc: 'stroke="url(#g)" was not drawn, even when the gradient has a single stop and is therefore a solid color (Inkscape writes its swatches this way). Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/648',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'deeplook/svglib',
+      logo: 'svglib-logo.svg',
+      org: 'deeplook',
+      stars: '374★',
+      title: 'Apply the transform of a clipPath to its shapes',
+      desc: 'Apply the transform of a clipPath to its shapes. Merged by deeplook.',
+      pr: 'https://github.com/deeplook/svglib/pull/645',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'embeddings-benchmark/mteb',
       logo: 'mteb-logo.png',
       org: 'embeddings-benchmark',
