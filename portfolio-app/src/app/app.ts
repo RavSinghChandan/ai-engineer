@@ -661,6 +661,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'embeddings-benchmark/mteb',
+      logo: 'mteb-logo.png',
+      org: 'embeddings-benchmark',
+      stars: '3.5k★',
+      title: 'fix: read language, script and eval split iterators once in get_tasks',
+      desc: 'Passing a generator (or map/filter) to languages, script or evalsplits of gettasks gave a different result than a list, with no error: the first task used it up. For example, script= returned no tasks. Merged by Samoed.',
+      pr: 'https://github.com/embeddings-benchmark/mteb/pull/6267',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'deeplook/svglib',
       logo: 'svglib-logo.svg',
       org: 'deeplook',
