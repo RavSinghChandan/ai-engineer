@@ -661,6 +661,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'SVG: fit the viewBox of a symbol in a use with its preserveAspectRatio',
+      desc: 'A <use> of a <symbol> with a viewBox scaled the viewBox to the width and height of the <use> on each axis, so a symbol drawn in a <use> that is not as wide as it is high was stretched: with viewBox="0 0 10 10" in a width="60" height="80", a circle became an ellipse. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2240',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'SVG: read a stroke-width in em and ex',
+      desc: 'A stroke-width in em or ex (stroke-width="0.1em", or stroke-width: 1.5em in a style) made the SVG fail with ValueError: 1.5em uses unsupported relative length em. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2223',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'dgilland/pydash',
       logo: 'pydash-logo.svg',
       org: 'dgilland',
