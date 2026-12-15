@@ -167,6 +167,18 @@ function skills(first) {
   return keys.map((k, i) => `\\textbf{${tex(k)}} & ${tex(profile.skills[k])} \\\\${i < keys.length - 1 ? '[1pt]' : ''}`).join('\n');
 }
 
+// Europe CV only (Europass layout). The default and the UK CV never use these tokens.
+const variants = profile.cvVariants ?? {};
+const entry = (left, right) => `\\entry{${left}}{${right}}`;
+const europeEducation = [
+  entry(tex(g.status), `\\textbf{${tex(g.degreeType)}, ${tex(g.field)}}\\newline\n{\\small\\color{subtle}${tex(g.institution)} (${tex(g.institutionShort)})}`),
+  entry(`${tex(profile.education.undergraduate.start)} -- ${tex(profile.education.undergraduate.end)}`,
+    `\\textbf{${tex(profile.education.undergraduate.degree)}}\\newline\n{\\small\\color{subtle}${tex(profile.education.undergraduate.institution)}, ${tex(profile.education.undergraduate.city)} \\textbar{} CGPA ${tex(profile.education.undergraduate.cgpa)}}`),
+].join('\n');
+const europeSkills = Object.entries(profile.skills).map(([k, v]) => entry(`\\textbf{${tex(k)}}`, tex(v))).join('\n');
+const europeLanguages = (variants.europe?.languages ?? [])
+  .map(l => entry(`\\textbf{${tex(l.name)}}`, `${tex(l.level)}${l.note ? ` --- ${tex(l.note)}` : ''}`)).join('\n');
+
 function render(templateName, outName, extra) {
   const tplPath = join(BASE_DIR, templateName);
   let t = readFileSync(tplPath, 'utf8');
@@ -181,6 +193,7 @@ function render(templateName, outName, extra) {
     ossHeadline: `\\textbf{${tex(claimPRs)} merged pull requests across ${tex(claimLibs)} libraries}`,
     mergedPRsUrl: profile.links.mergedPRs.replace(/%/g, '\\%'),
     skills: skills(extra.skillsFirst),
+    europeEducation, europeSkills, languages: europeLanguages,
   };
   t = t.replace(/<<([\w./-]+)>>/g, (_m, k) => {
     if (k.startsWith('oss.')) {
@@ -199,11 +212,17 @@ if (existsSync(BASE_DIR) && existsSync(join(BASE_DIR, 'base_cv.template.tex'))) 
   const texFiles = [
     render('base_cv.template.tex', 'base_cv.tex', { headline: profile.resume.headline }),
   ];
+  // The UK and Europe CVs sit next to the default one. They are optional: without a
+  // "cvVariants" block in profile.json (or without their templates) only the default is built.
+  const variantTargets = Object.values(variants).filter(v => existsSync(join(BASE_DIR, `${v.template}.template.tex`)));
+  for (const v of variantTargets) {
+    texFiles.push(render(`${v.template}.template.tex`, `${v.template}.tex`, { headline: profile.resume.headline }));
+  }
 
   // ── 4. compile + copy PDFs ─────────────────────────────────────────────────────────────
   if (args.has('--pdf') && !CHECK) {
     const tectonic = ['/opt/homebrew/bin/tectonic', 'tectonic'].find(p => p === 'tectonic' || existsSync(p));
-    const targets = [[texFiles[0], profile.resume.pdf]];
+    const targets = [[texFiles[0], profile.resume.pdf], ...variantTargets.map((v, i) => [texFiles[i + 1], v.pdf])];
     for (const [texPath, pdfName] of targets) {
       const out = mkdtempSync(join(tmpdir(), 'cv-'));
       const log = execFileSync(tectonic, ['--outdir', out, texPath], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -211,11 +230,27 @@ if (existsSync(BASE_DIR) && existsSync(join(BASE_DIR, 'base_cv.template.tex'))) 
       const pages = Number(execFileSync('pdfinfo', [built], { encoding: 'utf8' }).match(/Pages:\s+(\d+)/)[1]);
       if (pages > 2) fail(`${pdfName} is ${pages} pages; the limit is 2`);
       const text = execFileSync('pdftotext', [built, '-'], { encoding: 'utf8' }).replace(/ﬁ/g, 'fi').replace(/ﬂ/g, 'fl').replace(/\s+/g, ' ');
-      for (const needle of [claimPRs, claimLibs, g.status, g.institutionShort]) {
+      const isDefault = pdfName === profile.resume.pdf;
+      for (const needle of isDefault ? [claimPRs, claimLibs, g.status, g.institutionShort] : [claimPRs, claimLibs, profile.person.name, profile.person.email]) {
         if (!text.includes(needle)) fail(`${pdfName} is missing "${needle}"`);
       }
       copyFileSync(built, join(ROOT, 'public', pdfName));
       console.log(`built public/${pdfName} (${pages} page${pages === 1 ? '' : 's'})`);
+    }
+  }
+
+  // --check: all CV PDFs must exist and must quote the current claims, so a stale PDF fails the check.
+  if (CHECK) {
+    const pdfs = [profile.resume.pdf, ...variantTargets.map(v => v.pdf)];
+    for (const pdfName of pdfs) {
+      const pdfPath = join(ROOT, 'public', pdfName);
+      if (!existsSync(pdfPath)) { console.error(`missing CV PDF: public/${pdfName} (run npm run profile:cv)`); process.exitCode = 1; continue; }
+      let text;
+      try { text = execFileSync('pdftotext', [pdfPath, '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).replace(/\s+/g, ' '); }
+      catch { console.error(`unreadable CV PDF: public/${pdfName} (run npm run profile:cv)`); process.exitCode = 1; continue; }
+      // every CV carries the same summary sentence, which quotes the current claims
+      const needle = `${claimPRs} pull requests merged across ${claimLibs}`;
+      if (!text.includes(needle)) { console.error(`stale CV PDF: public/${pdfName} does not say "${needle}" (run npm run profile:cv)`); process.exitCode = 1; }
     }
   }
 } else {

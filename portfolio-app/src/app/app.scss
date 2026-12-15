@@ -3193,6 +3193,13 @@ footer {
 /* ---------- contact: one line, two buttons, the cards ---------- */
 .contact-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.4rem 0 2rem; }
 
+/* "CV for: India (default) · UK · Europe": a quiet line under the CV buttons, on its own row */
+.cv-choice {
+  flex: 0 0 100%; margin: 0; font-size: 0.8rem; color: var(--text2); line-height: 1.5;
+  a { color: var(--text2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border2); }
+  a:hover, a:focus-visible { color: var(--green); text-decoration-color: currentColor; }
+}
+
 /* ---------- footer: one row ---------- */
 footer .footer-row { display: flex; align-items: center; gap: 1rem; padding-top: 1.4rem; padding-bottom: 1.4rem; }
 footer .footer-copy { color: var(--muted); font-size: 0.85rem; }

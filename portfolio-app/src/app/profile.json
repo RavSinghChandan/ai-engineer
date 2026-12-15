@@ -118,6 +118,19 @@
     "pdf": "Chandan_Kumar_Forward_Deployed_Engineer_Resume.pdf",
     "headline": "Forward Deployed AI Engineer | Agentic AI · Full-Stack · AI Security"
   },
+  "cvVariants": {
+    "_help": "Extra CVs next to the default (India) one in resume.pdf. Optional: the default CV never reads this block. uk reuses the default schema; europe may add its own fields (languages).",
+    "uk": { "label": "UK", "pdf": "Chandan_Kumar_UK_CV.pdf", "template": "base_cv_uk" },
+    "europe": {
+      "label": "Europe",
+      "pdf": "Chandan_Kumar_Europe_CV.pdf",
+      "template": "base_cv_europe",
+      "languages": [
+        { "name": "Hindi", "level": "C2", "note": "Mother tongue" },
+        { "name": "English", "level": "C1", "note": "Professional working proficiency" }
+      ]
+    }
+  },
   "skills": {
     "AI & Agents": "LLMs, LangGraph, LangChain, multi-agent systems, tool calling, RAG, LLM evals, model comparison",
     "Backend": "Python, Java, FastAPI, Spring Boot, Kafka, REST, SSE / WebSockets, PostgreSQL, Redis",

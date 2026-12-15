@@ -36,6 +36,8 @@ DERIVED = os.path.join(APP, "src/app/derived.json")
 GEN = os.path.join(PROFILE, "tools/gen_profile_extra.py")
 README = os.path.join(PROFILE, "README.md")
 CV_PDF = "portfolio-app/public/Chandan_Kumar_Forward_Deployed_Engineer_Resume.pdf"
+# the UK and Europe CVs are rebuilt by the same `npm run profile:cv`, so they are committed with it
+CV_VARIANT_PDFS = ["portfolio-app/public/Chandan_Kumar_UK_CV.pdf", "portfolio-app/public/Chandan_Kumar_Europe_CV.pdf"]
 ALIASES = ["chandan-kumar-ai-engineer.vercel.app", "chandankumar-engineer.vercel.app"]
 SINCE = "2026-07-01"                              # earlier merges are college projects
 NOISE = {"coveralls", "codecov-commenter", "codecov", "github-actions", "pre-commit-ci"}
@@ -217,7 +219,7 @@ def cmd_run(a):
         return
     repos = ", ".join(sorted({r.split("/")[1] for _c, r, _n, _u in new}))
     files = ["portfolio-app/src/app/app.ts", "portfolio-app/src/app/derived.json",
-             "portfolio-app/src/index.html", CV_PDF] + [f"portfolio-app/public/{l}" for l in logos]
+             "portfolio-app/src/index.html", CV_PDF, *CV_VARIANT_PDFS] + [f"portfolio-app/public/{l}" for l in logos]
     sh(["git", "add"] + files, cwd=ROOT)
     sh(["git", "commit", "-q", "-m", f"portfolio: {merged} merged ({repos})"], cwd=ROOT)
     sh(["git", "push", "origin", "light-ui"], cwd=ROOT, quiet=True)
