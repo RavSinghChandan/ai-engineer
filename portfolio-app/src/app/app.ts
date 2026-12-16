@@ -57,6 +57,11 @@ export class App implements OnInit, AfterViewInit {
 
   toggleMobileNav() { this.mobileNavOpen.update(v => !v); }
   closeMobileNav() { this.mobileNavOpen.set(false); }
+  /** The CV dropdown in the top bar: India (default), UK, Europe. */
+  cvMenuOpen = signal(false);
+  toggleCvMenu() { this.cvMenuOpen.update(v => !v); }
+  closeCvMenu() { this.cvMenuOpen.set(false); }
+  @HostListener('document:click') onDocClick() { this.cvMenuOpen.set(false); }
 
   // ── Project tag filtering — Optimisation ─────────────────────────────────
   // Lets visitors filter projects by tech stack tag with a single click.
@@ -191,8 +196,6 @@ export class App implements OnInit, AfterViewInit {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // PDF resume — user to replace with actual hosted PDF URL
-  readonly RESUME_PDF = 'Chandan_Kumar_Forward_Deployed_Engineer_Resume.pdf';
 
 
   @ViewChildren('fadeEl') fadeEls!: QueryList<ElementRef>;

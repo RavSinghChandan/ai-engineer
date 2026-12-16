@@ -17,6 +17,20 @@
       <a href="#contact"    [class.nav-active]="activeSection()==='contact'"    (click)="closeMobileNav()">Contact</a>
     </div>
     <div class="nav-actions">
+      <div class="nav-cv" (click)="$event.stopPropagation()">
+        <button type="button" class="btn btn-ghost nav-cv-btn" (click)="toggleCvMenu()" [attr.aria-expanded]="cvMenuOpen()" aria-haspopup="true" aria-controls="nav-cv-menu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          CV
+          <svg class="nav-cv-chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        @if (cvMenuOpen()) {
+          <div class="nav-cv-menu" id="nav-cv-menu" role="menu" aria-label="Download my CV">
+            <a role="menuitem" [href]="profile.resume.pdf" target="_blank" rel="noopener" (click)="closeCvMenu()">India <em>default</em></a>
+            <a role="menuitem" [href]="profile.cvVariants.uk.pdf" target="_blank" rel="noopener" (click)="closeCvMenu()">UK</a>
+            <a role="menuitem" [href]="profile.cvVariants.europe.pdf" target="_blank" rel="noopener" (click)="closeCvMenu()">Europe</a>
+          </div>
+        }
+      </div>
       <button class="theme-btn" type="button" (click)="toggleTheme()"
               [attr.aria-label]="theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
               [title]="theme() === 'dark' ? 'Light mode' : 'Dark mode'">
@@ -78,10 +92,6 @@
         <a href="#projects" class="btn btn-primary" magnetic>
           View Engineering Work
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
-        </a>
-        <a [href]="profile.resume.pdf" target="_blank" class="btn btn-ghost">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download Resume
         </a>
         <a [href]="profile.links.github" target="_blank" rel="noopener" class="btn btn-ghost btn-icon" aria-label="GitHub" title="GitHub">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1632,7 +1642,6 @@
         <h2 class="story-headline">Backend engineer → Forward Deployed Engineer</h2>
         <p class="story-body">I spent {{ pf.ctx['years'] }} years building software for banks and airlines. Now I build AI that real people use.</p>
         <div class="story-links">
-          <a class="story-link" [href]="profile.resume.pdf" target="_blank" rel="noopener">Resume</a>
           <a class="story-link" [href]="profile.links.github" target="_blank" rel="noopener">GitHub</a>
           <a class="story-link" [href]="profile.links.linkedin" target="_blank" rel="noopener">LinkedIn</a>
         </div>
@@ -1701,10 +1710,6 @@
       <a [href]="'mailto:' + profile.person.email" class="btn btn-primary" magnetic>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
         Email me
-      </a>
-      <a [href]="profile.resume.pdf" target="_blank" class="btn btn-ghost">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Resume
       </a>
       <div class="cv-choice" role="group" aria-label="Download my CV in a regional format">
           <span class="cv-choice-label">Download CV for</span>
