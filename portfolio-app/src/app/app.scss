@@ -3193,11 +3193,18 @@ footer {
 /* ---------- contact: one line, two buttons, the cards ---------- */
 .contact-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1.4rem 0 2rem; }
 
-/* "CV for: India (default) · UK · Europe": a quiet line under the CV buttons, on its own row */
+/* "Download CV for: India · UK · Europe": three clearly visible buttons on their own row under the CV buttons */
 .cv-choice {
-  flex: 0 0 100%; margin: 0; font-size: 0.8rem; color: var(--text2); line-height: 1.5;
-  a { color: var(--text2); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border2); }
-  a:hover, a:focus-visible { color: var(--green); text-decoration-color: currentColor; }
+  flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.35rem 0 0;
+  .cv-choice-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text2); margin-right: 0.2rem; }
+  a {
+    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 0.95rem; font-size: 0.9rem; font-weight: 600;
+    color: var(--text); text-decoration: none; border: 1.5px solid color-mix(in srgb, var(--text) 55%, transparent);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+    &::before { content: "\2193"; font-weight: 700; color: var(--green); }
+    em { font-style: normal; font-weight: 500; font-size: 0.72rem; color: var(--text2); padding: 0.05rem 0.4rem; border: 1px solid var(--border2); }
+  }
+  a:hover, a:focus-visible { color: var(--green); border-color: var(--green); background: color-mix(in srgb, var(--green) 10%, transparent); outline: none; }
 }
 
 /* ---------- footer: one row ---------- */
