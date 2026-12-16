@@ -664,6 +664,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'camelot-dev/camelot',
+      logo: 'camelot-logo.png',
+      org: 'camelot-dev',
+      stars: '3.9k★',
+      title: 'Write no workbook or database when exporting an empty TableList',
+      desc: 'Write no workbook or database when exporting an empty TableList. Merged by bosd.',
+      pr: 'https://github.com/camelot-dev/camelot/pull/915',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'embeddings-benchmark/mteb',
+      logo: 'mteb-logo.png',
+      org: 'embeddings-benchmark',
+      stars: '3.5k★',
+      title: 'let --prediction-folder win over the deprecated --save_predictions in mteb evaluate',
+      desc: 'mteb evaluate --savepredictions --prediction-folder preds writes the predictions to the output folder and ignores preds: the deprecated flag overwrote the folder that was passed explicitly. Merged by Samoed.',
+      pr: 'https://github.com/embeddings-benchmark/mteb/pull/6327',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'py-pdf/fpdf2',
       logo: 'fpdf2-logo.png',
       org: 'py-pdf',
