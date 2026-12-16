@@ -47,9 +47,9 @@
   {}{0em}{}
   [\vspace{1pt}\color{rule}{\titlerule[0.5pt]}]
 
-\titlespacing{\section}{0pt}{9pt}{3pt}
+\titlespacing{\section}{0pt}{11pt}{4pt}
 
-\newcommand{\resumeitem}[1]{\item\small{#1}}
+\newcommand{\resumeitem}[1]{\item{#1}}
 
 \newcommand{\jobheading}[4]{%
   \noindent
@@ -63,8 +63,8 @@
 \setlist[jobitems]{
   label=\textbullet,
   leftmargin=1.2em,
-  itemsep=1.5pt,
-  topsep=1.5pt,
+  itemsep=3pt,
+  topsep=2.5pt,
   parsep=0pt,
   after=\vspace{1.5pt}
 }
@@ -110,26 +110,28 @@
 \jobheading{<<employer>>}{<<roleTitle>>, <<focus>>}{<<since>> -- Present}{<<city>>}
 
 \begin{jobitems}
-\resumeitem{Building agentic AI capabilities on an enterprise agent platform used for engineering and security workflows.}
+\resumeitem{Work in the Cyber team, building AI agents for engineering and security teams on an enterprise agent platform.}
 \resumeitem{Focused on fitting agents into existing workflows, making them reliable, and adopting AI securely.}
 \end{jobitems}
 
 \jobheading{Infosys --- Bank of America}{Senior Software Engineer}{Nov 2025 -- Sep 2026}{Pune}
 
 \begin{jobitems}
-\resumeitem{Improved system efficiency by 40\% in a regulated banking environment by integrating LLM APIs into Spring Boot services and building event-driven AI microservices on Kafka.}
+\resumeitem{Integrated LLM APIs into Spring Boot services to automate banking workflows, improving system efficiency by 40\% in a regulated environment.}
+\resumeitem{Built event-driven AI microservices on Kafka.}
 \end{jobitems}
 
 \jobheading{Nexsys --- Accelya}{Software Engineer}{Dec 2023 -- Oct 2025}{Mumbai}
 
 \begin{jobitems}
-\resumeitem{Handled 500K+ transactions a day by building and scaling Java microservices for airline systems.}
+\resumeitem{Built and scaled Java microservices for airline systems, handling 500K+ transactions a day.}
+\resumeitem{Delivered real-time data pipelines and REST services.}
 \end{jobitems}
 
 \jobheading{Texala}{Software Engineer}{May 2023 -- Dec 2023}{Pune}
 
 \begin{jobitems}
-\resumeitem{Built production microservices and enterprise REST APIs.}
+\resumeitem{Built production microservices and enterprise REST APIs in Java and Spring Boot.}
 \end{jobitems}
 
 \jobheading{Flyboard Ventures}{Software Engineer}{Aug 2022 -- May 2023}{Chandigarh}
@@ -138,21 +140,51 @@
 \resumeitem{Shipped e-commerce, healthcare and e-learning products end to end, including APIs serving thousands of concurrent users.}
 \end{jobitems}
 
+\section{Education}
+
+<<education>>
+
+\section{Teaching and community}
+
+\begin{projectitems}
+\resumeitem{\href{<<youtubeUrl>>}{\textbf{AI with Rav}} on YouTube and Instagram: teaching AI engineering in public.}
+\resumeitem{Public repos: \href{https://github.com/RavSinghChandan/rust-for-java-developers}{rust-for-java-developers} (31 lessons, 30 tested examples), \href{https://github.com/RavSinghChandan/fde-interview-playbook}{fde-interview-playbook}, \href{https://github.com/RavSinghChandan/universal-cv-maker}{universal-cv-maker}.}
+\end{projectitems}
+
+\clearpage
+
 \section{AI projects \textnormal{\small\color{subtle}--- each scoped, built, shipped and run solo}}
 
 \noindent\href{https://aurawithrav.com}{\textbf{AstroIntel (Aura with Rav)}} \hfill \textit{\small\color{subtle}Live $\cdot$ LangGraph, FastAPI, Angular, PostgreSQL, Docker}
 
 \begin{projectitems}
-\resumeitem{Multi-tenant AI product: LangGraph runs five domain agents in parallel and merges them into consensus insights; prompt-injection, hallucination and PII checks, and a human approves each insight before a report is generated.}
-\resumeitem{Every task stored with status, latency, tokens, retries and cost $\rightarrow$ success rate and \textbf{cost per successful task} dashboard; agent permission matrix (read / write / human approval, default deny) enforced in code.}
+\resumeitem{Multi-tenant AI product: LangGraph runs five domain agents in parallel and merges them into consensus insights; reports in <<langAura>> Indian languages.}
+\resumeitem{Five guardrail layers, incl. rate limit, prompt-injection detection, PII filter and a faithfulness gate, and a human approval before any report is generated; agent permission matrix (read / write / human approval, default deny) enforced in code.}
+\resumeitem{Every task stored with status, latency, tokens, retries and cost $\rightarrow$ success rate and \textbf{cost per successful task} dashboard; <<testsAura>> tests that run in seconds against a mock LLM.}
 \resumeitem{Reproducible model comparison on the production prompt: deepseek-chat matched deepseek-reasoner (6/6 cases, incl. fear-inducing and absolute claims) at about 14$\times$ lower cost.}
+\end{projectitems}
+
+\noindent\href{https://aaina-ai.vercel.app}{\textbf{Aaina}} \textbar{} \textit{\small AI salon consultation} \hfill \textit{\small\color{subtle}Live $\cdot$ FastAPI, Angular, MediaPipe, Docker}
+
+\begin{projectitems}
+\resumeitem{Seven agents run as a YAML-defined DAG with schema checks and rule-based fallbacks; face shape is measured on the phone with MediaPipe and the photo is never stored.}
+\resumeitem{Multi-tenant: owner approval, HMAC-signed tenant keys, daily caps, fails closed. Live in <<langAaina>> languages.}
+\resumeitem{Live evals found the model ignoring a customer's dislikes in 3 of 15 consultations; the rule is now enforced in code and every check passes at 100\% on each build.}
+\end{projectitems}
+
+\noindent\href{https://poultry-360.vercel.app}{\textbf{Poultry 360}} \textbar{} \textit{\small AI farm assistant} \hfill \textit{\small\color{subtle}Live $\cdot$ FastAPI, Angular, YOLO11 ONNX, Docker}
+
+\begin{projectitems}
+\resumeitem{YOLO11 model exported to ONNX counts birds from a photo or video on the CPU, in one 630~MB image; every bird is boxed as clear or uncertain and the farmer confirms the count.}
+\resumeitem{Feed numbers come only from published NRC and BIS tables with the source shown; the LLM explains them and never originates one. <<langPoultry>> Indian languages with read-aloud.}
+\resumeitem{A router eval on English, Hindi and Hinglish questions runs in CI; it caught sick-flock reports sent to the wrong path (5 of 13 correct) and took them to 100\%.}
 \end{projectitems}
 
 \noindent\href{https://github.com/RavSinghChandan/ai-engineer/tree/main/bench-resource-optimizer}{\textbf{Bench Resource Optimizer}} \textbar{} \textit{\small enterprise staffing} \hfill \textit{\small\color{subtle}Hybrid RAG, multi-agent, FastAPI, Angular}
 
 \begin{projectitems}
-\resumeitem{Matches bench engineers to project roles: a CV-parsing agent, hybrid RAG (FAISS + BM25 + RRF, HyDE, cross-encoder rerank), match \% with skill gaps, then a day-by-day upskilling plan.}
-\resumeitem{Semantic cache, circuit breakers, PII filter and evals (incl. a prompt-injection CV); the outcome ledger exposed under-reported plan cost (tokens lost in worker threads), now fixed and tracked per task.}
+\resumeitem{Matches bench engineers to project roles: a CV-parsing agent, hybrid RAG (FAISS + BM25 + RRF, HyDE, CRAG, cross-encoder rerank), match \% with skill gaps, then a day-by-day upskilling plan.}
+\resumeitem{Semantic cache, circuit breakers, PII filter and evals (incl. a prompt-injection CV); the outcome ledger exposed under-reported plan cost (tokens lost in worker threads), now fixed and tracked per task. <<testsBench>> tests.}
 \end{projectitems}
 
 \section{Open source}
@@ -160,15 +192,8 @@
 \noindent<<ossHeadline>>, each a bug fix with a regression test, merged by maintainers. \hfill \href{<<mergedPRsUrl>>}{See~all}
 
 \begin{projectitems}
-\resumeitem{\textbf{pypdf} (<<oss.py-pdf/pypdf>>): hardened PDF parsing against malformed files: crash fixes, text extraction and image decoding.}
-\resumeitem{\textbf{Pillow} (13.9k$\star$): \href{https://github.com/python-pillow/Pillow/pull/10174}{invert, posterize and solarize for palette images} in ImageOps, previously ``coming soon''.}
-\resumeitem{\textbf{txtai} (13k$\star$): \href{https://github.com/neuml/txtai/pull/1422}{lists} and \href{https://github.com/neuml/txtai/pull/1408}{paragraphs} inside blockquotes kept intact in HTML-to-Markdown.}
-\resumeitem{\textbf{kornia} (11.4k$\star$): \href{https://github.com/kornia/kornia/pull/5946}{unsharp\_mask works on uint8 images} $\cdot$ \textbf{tox} (4k$\star$): \href{https://github.com/tox-dev/tox/pull/4161}{env files accept \texttt{export KEY=value}}, like dotenv.}
-\resumeitem{\textbf{fontTools} (<<oss.fonttools/fonttools>>), \textbf{fpdf2} (<<oss.py-pdf/fpdf2>>), \textbf{trafilatura}, \textbf{Authlib}, \textbf{Joblib}, \textbf{pydantic-extra-types}: clear errors for malformed fonts, browser-matching HTML/SVG rendering, input validation.}
+\resumeitem{\textbf{pypdf} (<<oss.py-pdf/pypdf>>), \textbf{fpdf2} (<<oss.py-pdf/fpdf2>>), \textbf{svglib} (<<oss.deeplook/svglib>>), \textbf{doctr} (<<oss.mindee/doctr>>), \textbf{marko} (<<oss.frostming/marko>>), \textbf{fontTools} (<<oss.fonttools/fonttools>>): PDF, SVG and OCR parsing hardened against malformed input, browser-matching rendering, clear errors.}
+<<ossHighlights>>
 \end{projectitems}
-
-\section{Education}
-
-<<education>>
 
 \end{document}

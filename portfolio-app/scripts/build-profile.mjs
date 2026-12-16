@@ -22,6 +22,7 @@ const APP = join(ROOT, 'src/app');
 const BASE_DIR = resolve(ROOT, '../cv-tailor/backend/app/base');
 const args = new Set(process.argv.slice(2));
 const CHECK = args.has('--check');
+const MIN_FILL = 92; // percent of the text area that each page of the UK / Europe CVs must use
 
 const profile = JSON.parse(readFileSync(join(APP, 'profile.json'), 'utf8'));
 
@@ -31,6 +32,8 @@ const start = appTs.indexOf('\n  openSource = [');
 if (start < 0) fail('could not find the openSource array in app.ts');
 const end = appTs.indexOf('\n  ];', start);
 const repos = [...appTs.slice(start, end).matchAll(/^ {6}repo: '([^']+)'/gm)].map(m => m[1]);
+const ossEntries = [...appTs.slice(start, end).matchAll(/repo: '([^']+)',[\s\S]*?stars: '([^']*)',\s*title: '((?:[^'\\]|\\.)*)',[\s\S]*?pr: '([^']+)'/g)]
+  .map(m => ({ repo: m[1], stars: m[2], title: m[3].replace(/\\'/g, "'"), pr: m[4] }));
 const perRepo = {};
 for (const r of repos) perRepo[r] = (perRepo[r] ?? 0) + 1;
 const oss = { prs: repos.length, libs: Object.keys(perRepo).length };
@@ -161,10 +164,11 @@ const eduBlock =
   `\\vspace{2pt}\n` +
   `\\jobheading{${tex(profile.education.undergraduate.institution)}}{${tex(profile.education.undergraduate.degree)}}{${tex(profile.education.undergraduate.start)} -- ${tex(profile.education.undergraduate.end)}}{CGPA: ${tex(profile.education.undergraduate.cgpa)}}`;
 
-function skills(first) {
-  const keys = Object.keys(profile.skills);
+function skills(first, extra = {}) {
+  const all = { ...profile.skills, ...extra };
+  const keys = Object.keys(all);
   if (first) keys.sort((a, b) => (a === first ? -1 : b === first ? 1 : 0));
-  return keys.map((k, i) => `\\textbf{${tex(k)}} & ${tex(profile.skills[k])} \\\\${i < keys.length - 1 ? '[1pt]' : ''}`).join('\n');
+  return keys.map((k, i) => `\\textbf{${tex(k)}} & ${tex(all[k])} \\\\${i < keys.length - 1 ? '[1pt]' : ''}`).join('\n');
 }
 
 // Europe CV only (Europass layout). The default and the UK CV never use these tokens.
@@ -179,6 +183,17 @@ const europeSkills = Object.entries(profile.skills).map(([k, v]) => entry(`\\tex
 const europeLanguages = (variants.europe?.languages ?? [])
   .map(l => entry(`\\textbf{${tex(l.name)}}`, `${tex(l.level)}${l.note ? ` --- ${tex(l.note)}` : ''}`)).join('\n');
 
+// Curated merged PRs for the UK / Europe CVs. Each URL must exist in the openSource array.
+const highlightEntries = (variants.ossHighlights ?? []).map(url => {
+  const e = ossEntries.find(x => x.pr === url);
+  if (!e) fail(`cvVariants.ossHighlights: ${url} is not in the openSource array`);
+  return { lib: e.repo.split('/')[1], stars: e.stars.replace('\u2605', '').trim(), title: e.title, url };
+});
+const codeTokens = t => tex(t).replace(/--([a-z][\w-]*)/g, '\\texttt{-{}-$1}');
+const highlightLine = h => `\\textbf{${tex(h.lib)}} (${tex(h.stars)}$\\star$): \\href{${h.url}}{${codeTokens(h.title)}}`;
+const ossHighlights = highlightEntries.map(h => `\\resumeitem{${highlightLine(h)}}`).join('\n');
+const europeHighlights = `\\entry{\\textbf{Selected fixes}}{\\begin{projectitems}\n${highlightEntries.slice(0, 16).map(h => `\\resumeitem{${highlightLine(h)}}`).join('\n')}\n\\end{projectitems}}`;
+
 function render(templateName, outName, extra) {
   const tplPath = join(BASE_DIR, templateName);
   let t = readFileSync(tplPath, 'utf8');
@@ -192,7 +207,10 @@ function render(templateName, outName, extra) {
     city: tex(profile.role.location.split(',')[0]),
     ossHeadline: `\\textbf{${tex(claimPRs)} merged pull requests across ${tex(claimLibs)} libraries}`,
     mergedPRsUrl: profile.links.mergedPRs.replace(/%/g, '\\%'),
-    skills: skills(extra.skillsFirst),
+    skills: skills(extra.skillsFirst, extra.extraSkills),
+    ossHighlights, europeHighlights, youtubeUrl: profile.links.youtube,
+    langAura: String(profile.facts.languages.aura), langAaina: String(profile.facts.languages.aaina), langPoultry: String(profile.facts.languages.poultry),
+    testsAura: String(profile.facts.tests.aura), testsBench: String(profile.facts.tests.bench),
     europeEducation, europeSkills, languages: europeLanguages,
   };
   t = t.replace(/<<([\w./-]+)>>/g, (_m, k) => {
@@ -216,7 +234,7 @@ if (existsSync(BASE_DIR) && existsSync(join(BASE_DIR, 'base_cv.template.tex'))) 
   // "cvVariants" block in profile.json (or without their templates) only the default is built.
   const variantTargets = Object.values(variants).filter(v => existsSync(join(BASE_DIR, `${v.template}.template.tex`)));
   for (const v of variantTargets) {
-    texFiles.push(render(`${v.template}.template.tex`, `${v.template}.tex`, { headline: profile.resume.headline }));
+    texFiles.push(render(`${v.template}.template.tex`, `${v.template}.tex`, { headline: profile.resume.headline, extraSkills: variants.extraSkills }));
   }
 
   // ── 4. compile + copy PDFs ─────────────────────────────────────────────────────────────
@@ -229,6 +247,17 @@ if (existsSync(BASE_DIR) && existsSync(join(BASE_DIR, 'base_cv.template.tex'))) 
       const built = join(out, texPath.split('/').pop().replace(/\.tex$/, '.pdf'));
       const pages = Number(execFileSync('pdfinfo', [built], { encoding: 'utf8' }).match(/Pages:\s+(\d+)/)[1]);
       if (pages > 2) fail(`${pdfName} is ${pages} pages; the limit is 2`);
+      // The UK and Europe CVs are two-pagers: both pages must be filled, never a nearly empty second page.
+      if (pdfName !== profile.resume.pdf) {
+        if (pages !== 2) fail(`${pdfName} is ${pages} page(s); the UK and Europe CVs must be exactly 2`);
+        for (let pg = 1; pg <= 2; pg++) {
+          const boxes = execFileSync('pdftotext', ['-bbox', '-f', String(pg), '-l', String(pg), built, '-'], { encoding: 'utf8' });
+          const bottoms = [...boxes.matchAll(/yMax="([\d.]+)"/g)].map(m => Number(m[1]));
+          const fill = Math.round(((Math.max(...bottoms) - 43.2) / (841.89 - 86.4)) * 100); // 0.6in margins on A4
+          if (fill < MIN_FILL) fail(`${pdfName} page ${pg} is only ${fill}% filled (minimum ${MIN_FILL}%): add real content or rebalance`);
+          console.log(`  ${pdfName} page ${pg}: ${fill}% filled`);
+        }
+      }
       const text = execFileSync('pdftotext', [built, '-'], { encoding: 'utf8' }).replace(/ﬁ/g, 'fi').replace(/ﬂ/g, 'fl').replace(/\s+/g, ' ');
       const isDefault = pdfName === profile.resume.pdf;
       for (const needle of isDefault ? [claimPRs, claimLibs, g.status, g.institutionShort] : [claimPRs, claimLibs, profile.person.name, profile.person.email]) {

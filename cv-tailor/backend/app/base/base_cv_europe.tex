@@ -48,7 +48,7 @@
   {}{0em}{}
   [\vspace{1pt}\color{accent}{\titlerule[0.8pt]}]
 
-\titlespacing{\section}{0pt}{10pt}{5pt}
+\titlespacing{\section}{0pt}{8pt}{4pt}
 
 \newcommand{\resumeitem}[1]{\item\small{#1}}
 
@@ -67,7 +67,7 @@
     \setlength{\labelsep}{0.03\textwidth}\setlength{\itemsep}{0pt}\setlength{\topsep}{0pt}%
     \setlength{\parsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\rightmargin}{0pt}}
   \item[{\small\color{subtle}#1}\hfill] #2
-  \end{list}\vspace{4pt}}
+  \end{list}\vspace{2pt}}
 
 \newlist{jobitems}{itemize}{1}
 \setlist[jobitems]{
@@ -99,9 +99,8 @@
 \section{Personal information}
 
 \entry{\textbf{Location}}{Bengaluru, India}
-\entry{\textbf{Email}}{\href{mailto:ravchandan15@gmail.com}{ravchandan15@gmail.com}}
-\entry{\textbf{Phone}}{\href{tel:+916290909518}{+91 62909 09518}}
-\entry{\textbf{Web}}{\href{https://chandankumar-engineer.vercel.app/}{Portfolio} \quad \href{https://github.com/RavSinghChandan}{GitHub: RavSinghChandan} \quad \href{https://www.linkedin.com/in/rav-chandan-kumar-singh-767374315/}{LinkedIn}}
+\entry{\textbf{Contact}}{\href{mailto:ravchandan15@gmail.com}{ravchandan15@gmail.com} \quad \href{tel:+916290909518}{+91 62909 09518}}
+\entry{\textbf{Web}}{\href{https://chandankumar-engineer.vercel.app/}{Portfolio} \quad \href{https://github.com/RavSinghChandan}{GitHub: RavSinghChandan} \quad \href{https://www.linkedin.com/in/rav-chandan-kumar-singh-767374315/}{LinkedIn} \quad \href{https://www.youtube.com/@aiwithrav}{YouTube}}
 \entry{\textbf{Profile}}{Engineer who takes a messy, real-world problem from first conversation to a product people use. \textbf{4+ years} building backend and distributed systems for banking and aviation; now on \textbf{Agentic AI and AI Security at Deloitte USI}. Built \textbf{three live AI products} (Aura with Rav, Aaina and Poultry 360) and Bench Resource Optimizer solo, measured on outcomes: success rate, cost per successful task and model evals. \textbf{550+ pull requests merged} across \textbf{43+ open-source AI/ML and document-processing libraries}, such as pypdf and fontTools. \textbf{M.S. in AI \& Cyber Security, IIT Patna}.}
 
 \section{Work experience}
@@ -109,26 +108,28 @@
 \entry{Sep 2026 -- Present}{\textbf{Software Engineer II, Agentic AI \& AI Security}\newline
 {\small\color{subtle}Deloitte USI, Bengaluru}
 \begin{jobitems}
-\resumeitem{Building agentic AI capabilities on an enterprise agent platform used for engineering and security workflows.}
+\resumeitem{Work in the Cyber team, building AI agents for engineering and security teams on an enterprise agent platform.}
 \resumeitem{Focused on fitting agents into existing workflows, making them reliable, and adopting AI securely.}
 \end{jobitems}}
 
 \entry{Nov 2025 -- Sep 2026}{\textbf{Senior Software Engineer}\newline
 {\small\color{subtle}Infosys --- Bank of America, Pune}
 \begin{jobitems}
-\resumeitem{Improved system efficiency by 40\% in a regulated banking environment by integrating LLM APIs into Spring Boot services and building event-driven AI microservices on Kafka.}
+\resumeitem{Integrated LLM APIs into Spring Boot services to automate banking workflows, improving system efficiency by 40\% in a regulated environment.}
+\resumeitem{Built event-driven AI microservices on Kafka.}
 \end{jobitems}}
 
 \entry{Dec 2023 -- Oct 2025}{\textbf{Software Engineer}\newline
 {\small\color{subtle}Nexsys --- Accelya, Mumbai}
 \begin{jobitems}
-\resumeitem{Handled 500K+ transactions a day by building and scaling Java microservices for airline systems.}
+\resumeitem{Built and scaled Java microservices for airline systems, handling 500K+ transactions a day.}
+\resumeitem{Delivered real-time data pipelines and REST services.}
 \end{jobitems}}
 
 \entry{May 2023 -- Dec 2023}{\textbf{Software Engineer}\newline
 {\small\color{subtle}Texala, Pune}
 \begin{jobitems}
-\resumeitem{Built production microservices and enterprise REST APIs.}
+\resumeitem{Built production microservices and enterprise REST APIs in Java and Spring Boot.}
 \end{jobitems}}
 
 \entry{Aug 2022 -- May 2023}{\textbf{Software Engineer}\newline
@@ -152,36 +153,71 @@
 \entry{\textbf{Cloud \& Ops}}{Docker, Kubernetes, AWS, Vercel, Render, CI/CD, observability}
 \entry{\textbf{AI Security}}{Prompt-injection defence, PII protection, output validation, guardrails, multi-tenant auth (JWT / RBAC)}
 
-\section{Languages}
+\section{Languages \textnormal{\small\color{subtle}--- CEFR levels, A1 to C2}}
 
 \entry{\textbf{Hindi}}{C2 --- Mother tongue}
 \entry{\textbf{English}}{C1 --- Professional working proficiency}
-\entry{}{\small\color{subtle}Levels follow the Common European Framework of Reference (CEFR): A1 to C2.}
+
+\clearpage
 
 \section{Projects \textnormal{\small\color{subtle}--- each scoped, built, shipped and run solo}}
 
 \entry{Live}{\href{https://aurawithrav.com}{\textbf{AstroIntel (Aura with Rav)}}\newline
 {\small\color{subtle}LangGraph, FastAPI, Angular, PostgreSQL, Docker}
 \begin{projectitems}
-\resumeitem{Multi-tenant AI product: LangGraph runs five domain agents in parallel and merges them into consensus insights; prompt-injection, hallucination and PII checks, and a human approves each insight before a report is generated.}
-\resumeitem{Every task stored with status, latency, tokens, retries and cost $\rightarrow$ success rate and \textbf{cost per successful task} dashboard; agent permission matrix (read / write / human approval, default deny) enforced in code.}
-\resumeitem{Reproducible model comparison on the production prompt: deepseek-chat matched deepseek-reasoner (6/6 cases, incl. fear-inducing and absolute claims) at about 14$\times$ lower cost.}
+\resumeitem{Multi-tenant AI product: LangGraph runs five domain agents in parallel and merges them into consensus insights; reports in 23 Indian languages.}
+\resumeitem{Five guardrail layers, incl. rate limit, prompt-injection detection, PII filter and a faithfulness gate, and a human approval before any report is generated; agent permission matrix (default deny) enforced in code.}
+\resumeitem{Every task stored with status, latency, tokens, retries and cost $\rightarrow$ \textbf{cost per successful task} dashboard; 415 tests that run in seconds against a mock LLM.}
+\end{projectitems}}
+
+\entry{Live}{\href{https://aaina-ai.vercel.app}{\textbf{Aaina}} --- AI salon consultation\newline
+{\small\color{subtle}FastAPI, Angular, MediaPipe, Docker}
+\begin{projectitems}
+\resumeitem{Seven agents run as a YAML-defined DAG with schema checks and rule-based fallbacks; face shape is measured on the phone with MediaPipe and the photo is never stored.}
+\resumeitem{Live evals found the model ignoring a customer's dislikes in 3 of 15 consultations; the rule is now enforced in code and passes at 100\% on each build.}
+\end{projectitems}}
+
+\entry{Live}{\href{https://poultry-360.vercel.app}{\textbf{Poultry 360}} --- AI farm assistant\newline
+{\small\color{subtle}FastAPI, Angular, YOLO11 ONNX, Docker}
+\begin{projectitems}
+\resumeitem{YOLO11 model exported to ONNX counts birds from a photo or video on the CPU, in one 630~MB image; every bird is boxed as clear or uncertain and the farmer confirms the count.}
+\resumeitem{Feed numbers come only from published NRC and BIS tables with the source shown; the LLM explains them and never originates one. 13 Indian languages with read-aloud.}
+\resumeitem{Router eval on English, Hindi and Hinglish questions runs in CI; it caught sick-flock reports sent to the wrong path (5 of 13 correct) and took them to 100\%.}
 \end{projectitems}}
 
 \entry{Enterprise staffing}{\href{https://github.com/RavSinghChandan/ai-engineer/tree/main/bench-resource-optimizer}{\textbf{Bench Resource Optimizer}}\newline
 {\small\color{subtle}Hybrid RAG, multi-agent, FastAPI, Angular}
 \begin{projectitems}
-\resumeitem{Matches bench engineers to project roles: a CV-parsing agent, hybrid RAG (FAISS + BM25 + RRF, HyDE, cross-encoder rerank), match \% with skill gaps, then a day-by-day upskilling plan.}
-\resumeitem{Semantic cache, circuit breakers, PII filter and evals (incl. a prompt-injection CV); the outcome ledger exposed under-reported plan cost (tokens lost in worker threads), now fixed and tracked per task.}
+\resumeitem{Matches bench engineers to project roles: CV-parsing agent, hybrid RAG (FAISS + BM25 + RRF, HyDE, CRAG, cross-encoder rerank), match \% with skill gaps, then a day-by-day upskilling plan.}
+\resumeitem{Semantic cache, circuit breakers, PII filter and evals (incl. a prompt-injection CV); the outcome ledger exposed under-reported plan cost, now fixed and tracked per task. 222 tests.}
 \end{projectitems}}
 
 \section{Open source}
 
 \entry{Summary}{\textbf{550+ merged pull requests across 43+ libraries}, each a bug fix with a regression test, merged by maintainers. \href{https://github.com/pulls?q=is\%3Apr+author\%3ARavSinghChandan+is\%3Amerged}{See~all}}
-\entry{\textbf{pypdf}}{90 merged: hardened PDF parsing against malformed files: crash fixes, text extraction and image decoding.}
-\entry{\textbf{Pillow}}{13.9k$\star$: \href{https://github.com/python-pillow/Pillow/pull/10174}{invert, posterize and solarize for palette images} in ImageOps, previously ``coming soon''.}
-\entry{\textbf{txtai}}{13k$\star$: \href{https://github.com/neuml/txtai/pull/1422}{lists} and \href{https://github.com/neuml/txtai/pull/1408}{paragraphs} inside blockquotes kept intact in HTML-to-Markdown.}
-\entry{\textbf{kornia, tox}}{kornia (11.4k$\star$): \href{https://github.com/kornia/kornia/pull/5946}{unsharp\_mask works on uint8 images}. tox (4k$\star$): \href{https://github.com/tox-dev/tox/pull/4161}{env files accept \texttt{export KEY=value}}, like dotenv.}
-\entry{\textbf{Others}}{fontTools (7), fpdf2 (143), trafilatura, Authlib, Joblib, pydantic-extra-types: clear errors for malformed fonts, browser-matching HTML/SVG rendering, input validation.}
+\entry{\textbf{Most merged}}{pypdf (90), fpdf2 (145), svglib (86), doctr (45), marko (40), fontTools (7).}
+\entry{\textbf{Selected fixes}}{\begin{projectitems}
+\resumeitem{\textbf{pypdf} (10.1k$\star$): \href{https://github.com/py-pdf/pypdf/pull/4020}{Do not crash when the destination tree is not a dictionary}}
+\resumeitem{\textbf{fpdf2} (1.6k$\star$): \href{https://github.com/py-pdf/fpdf2/pull/2261}{SVG: read transform numbers that have no separator between them}}
+\resumeitem{\textbf{doctr} (6.4k$\star$): \href{https://github.com/mindee/doctr/pull/2187}{Resolve the geometry of a document block that only has artefacts}}
+\resumeitem{\textbf{mteb} (3.5k$\star$): \href{https://github.com/embeddings-benchmark/mteb/pull/6008}{Raise TypeError when a task filter is a single string}}
+\resumeitem{\textbf{sentencepiece} (12.2k$\star$): \href{https://github.com/google/sentencepiece/pull/1393}{Accept path-like objects for model\_file and rule\_tsv in the Python wrapper}}
+\resumeitem{\textbf{OCRmyPDF} (35.4k$\star$): \href{https://github.com/ocrmypdf/OCRmyPDF/pull/1785}{Warn when \texttt{-{}-pages} names pages beyond the end of the document}}
+\resumeitem{\textbf{PyMuPDF} (11.1k$\star$): \href{https://github.com/pymupdf/PyMuPDF/pull/5264}{Continue letter page labels with AA, BB, ... after Z, as the PDF spec says}}
+\resumeitem{\textbf{Pillow} (13.9k$\star$): \href{https://github.com/python-pillow/Pillow/pull/10174}{Support invert, posterize and solarize on P images in ImageOps}}
+\resumeitem{\textbf{txtai} (13k$\star$): \href{https://github.com/neuml/txtai/pull/1422}{Keep lists inside a blockquote as Markdown lists in HTMLToMarkdown}}
+\resumeitem{\textbf{kornia} (11.4k$\star$): \href{https://github.com/kornia/kornia/pull/5946}{Sharpen integer images in float32 in unsharp\_mask}}
+\resumeitem{\textbf{umap} (8.3k$\star$): \href{https://github.com/lmcinnes/umap/pull/1369}{Accept scipy sparse arrays as input}}
+\resumeitem{\textbf{fonttools} (5.3k$\star$): \href{https://github.com/fonttools/fonttools/pull/4253}{Read CFF font names as latin-1, like the compiler writes them}}
+\resumeitem{\textbf{camelot} (3.9k$\star$): \href{https://github.com/camelot-dev/camelot/pull/866}{Reject page numbers outside the PDF in the pages spec}}
+\resumeitem{\textbf{trafilatura} (7.0k$\star$): \href{https://github.com/adbar/trafilatura/pull/984}{Indent a list nested in a numbered item to the item text in Markdown output}}
+\resumeitem{\textbf{tox} (4k$\star$): \href{https://github.com/tox-dev/tox/pull/4161}{Accept export in set\_env env files}}
+\resumeitem{\textbf{marko} (470$\star$): \href{https://github.com/frostming/marko/pull/302}{Keep the quote markers on blank lines when re-rendering Markdown}}
+\end{projectitems}}
+
+\section{Teaching and community}
+
+\entry{\href{https://www.youtube.com/@aiwithrav}{\textbf{AI with Rav}}}{Teaching AI engineering in public on YouTube and Instagram.}
+\entry{\textbf{Public repos}}{\href{https://github.com/RavSinghChandan/rust-for-java-developers}{rust-for-java-developers} (31 lessons, 30 tested examples), \href{https://github.com/RavSinghChandan/fde-interview-playbook}{fde-interview-playbook}, \href{https://github.com/RavSinghChandan/universal-cv-maker}{universal-cv-maker}.}
 
 \end{document}

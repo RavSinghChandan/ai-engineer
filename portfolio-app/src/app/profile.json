@@ -120,15 +120,56 @@
   },
   "cvVariants": {
     "_help": "Extra CVs next to the default (India) one in resume.pdf. Optional: the default CV never reads this block. uk reuses the default schema; europe may add its own fields (languages).",
-    "uk": { "label": "UK", "pdf": "Chandan_Kumar_UK_CV.pdf", "template": "base_cv_uk" },
+    "uk": {
+      "label": "UK",
+      "pdf": "Chandan_Kumar_UK_CV.pdf",
+      "template": "base_cv_uk"
+    },
     "europe": {
       "label": "Europe",
       "pdf": "Chandan_Kumar_Europe_CV.pdf",
       "template": "base_cv_europe",
       "languages": [
-        { "name": "Hindi", "level": "C2", "note": "Mother tongue" },
-        { "name": "English", "level": "C1", "note": "Professional working proficiency" }
+        {
+          "name": "Hindi",
+          "level": "C2",
+          "note": "Mother tongue"
+        },
+        {
+          "name": "English",
+          "level": "C1",
+          "note": "Professional working proficiency"
+        }
       ]
+    },
+    "ossHighlights": [
+      "https://github.com/py-pdf/pypdf/pull/4020",
+      "https://github.com/py-pdf/fpdf2/pull/2261",
+      "https://github.com/mindee/doctr/pull/2187",
+      "https://github.com/embeddings-benchmark/mteb/pull/6008",
+      "https://github.com/google/sentencepiece/pull/1393",
+      "https://github.com/ocrmypdf/OCRmyPDF/pull/1785",
+      "https://github.com/pymupdf/PyMuPDF/pull/5264",
+      "https://github.com/python-pillow/Pillow/pull/10174",
+      "https://github.com/neuml/txtai/pull/1422",
+      "https://github.com/kornia/kornia/pull/5946",
+      "https://github.com/lmcinnes/umap/pull/1369",
+      "https://github.com/fonttools/fonttools/pull/4253",
+      "https://github.com/camelot-dev/camelot/pull/866",
+      "https://github.com/adbar/trafilatura/pull/984",
+      "https://github.com/tox-dev/tox/pull/4161",
+      "https://github.com/frostming/marko/pull/302",
+      "https://github.com/deeplook/svglib/pull/647",
+      "https://github.com/BrianPugh/cyclopts/pull/1097",
+      "https://github.com/pypa/distlib/pull/292",
+      "https://github.com/pikepdf/pikepdf/pull/750",
+      "https://github.com/py-pdf/fpdf2/pull/2245",
+      "https://github.com/python-pillow/Pillow/pull/10146"
+    ],
+    "extraSkills": {
+      "Testing & Evals": "Pytest, mock-LLM test suites, evals in CI, regression tests, prompt-injection test sets",
+      "Retrieval & Data": "FAISS, BM25, reciprocal rank fusion, HyDE, reranking, semantic caching, SQLite",
+      "Computer Vision": "YOLO11, ONNX, MediaPipe, OCR and PDF / SVG document processing"
     }
   },
   "skills": {
