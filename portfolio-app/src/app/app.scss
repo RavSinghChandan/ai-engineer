@@ -120,7 +120,6 @@ nav[aria-label="Main navigation"] {
   display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text2); transition: all 0.2s;
   &:hover { border-color: var(--border2); color: var(--text); }
 }
-.nav-hire { @media (max-width: 480px) { display: none; } }
 .hamburger-btn {
   display: none; width: 38px; height: 38px; border-radius: 8px; background: transparent;
   border: 1px solid var(--border); align-items: center; justify-content: center;
