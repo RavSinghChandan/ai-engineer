@@ -10,9 +10,7 @@
     "siteUrl": "https://chandankumar-engineer.vercel.app/",
     "photo": "chandan-photo.jpg",
     "journeyPhotos": [
-      { "src": "journey-1.jpg", "alt": "Chandan in a suit" },
       { "src": "journey-2.jpg", "alt": "Chandan in a blue polo" },
-      { "src": "journey-3.jpg", "alt": "Chandan in a black polo" },
       { "src": "journey-4.jpg", "alt": "Chandan in a white kurta" }
     ]
   },
