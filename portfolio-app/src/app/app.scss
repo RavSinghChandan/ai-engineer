@@ -3314,22 +3314,34 @@ footer.ft { position: relative; overflow: hidden; padding: clamp(2.5rem, 6vw, 4.
 }
 .ft-mail-tag { padding: 0.28rem 0.75rem; border-radius: 999px; background: #6EC63A; color: #000; font: 700 0.68rem 'Fira Code', monospace; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.2s; &.is-done { background: #fff; } }
 
-/* the name, drawn as an outline with a slow light sweep */
+/* the name: an outline, with my transformation photos showing through the letters, one after another */
 .ft-mark {
-  display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 0 0.3em; margin: clamp(1.6rem, 4.5vw, 3rem) 0 clamp(1.6rem, 4vw, 2.4rem);
-  font-weight: 900; letter-spacing: -0.045em; line-height: 0.95; text-transform: uppercase; user-select: none;
-  font-size: clamp(2.2rem, 7.3vw, 7.2rem);
-  @media (max-width: 900px) { flex-wrap: wrap; justify-content: flex-start; font-size: 14vw; }
+  position: relative; margin: clamp(1.6rem, 4.5vw, 3rem) 0 clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 900; letter-spacing: -0.045em; line-height: 0.8; text-transform: uppercase; user-select: none;
+  font-size: clamp(2.8rem, 13.6vw, 12.4rem);
   @media (max-width: 640px) { font-size: 17vw; }
-  span {
-    color: transparent; -webkit-text-stroke: 1.5px rgba(110, 198, 58, 0.6);
-    background: linear-gradient(100deg, transparent 0 40%, rgba(154, 219, 107, 0.95) 50%, transparent 60% 100%) 150% 0 / 260% 100% no-repeat;
-    -webkit-background-clip: text; background-clip: text; transition: -webkit-text-stroke-color 0.3s;
-  }
-  &:hover span { -webkit-text-stroke-color: #9ADB6B; animation: ft-sheen 2.2s ease-in-out 1; }
-  span:nth-child(2) { animation-delay: 0.6s; }
 }
-@keyframes ft-sheen { 0%, 12% { background-position: 150% 0; } 60%, 100% { background-position: -60% 0; } }
+.ft-mark-line { display: block; margin: 0; padding: 0; white-space: nowrap; > span { display: block; } }
+.ft-mark-base { color: transparent; -webkit-text-stroke: 1.5px rgba(110, 198, 58, 0.55); }
+.ft-mark-photo {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 2.4s ease;
+  color: transparent; -webkit-text-stroke: 1.5px rgba(154, 219, 107, 0.75);
+  background: var(--img, none) 50% 40% / 100% auto no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  &.on { opacity: 1; }
+}
+.ft-mark.is-playing .ft-mark-photo.on { animation: ft-pan 9s ease-in-out forwards; }
+/* a slow push-in on the face while the photo is on screen */
+@keyframes ft-pan { from { background-size: 100% auto; } to { background-size: 112% auto; } }
+.ft-mark-cap {
+  position: absolute; right: 0; bottom: 0.25em; margin: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 0.55rem;
+  font-size: 1rem; letter-spacing: 0; text-transform: none; line-height: 1.2;
+}
+.ft-mark-title { font: 600 0.78rem 'Fira Code', monospace; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.ft-mark-dots { display: flex; gap: 0.45rem; i { width: 22px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.18); transition: background 0.6s, width 0.6s; &.on { width: 38px; background: #6EC63A; } } }
+@media (max-width: 760px) {
+  .ft-mark-cap { position: static; flex-direction: row; justify-content: space-between; align-items: center; width: 100%; margin-top: 0.9rem; }
+}
 
 .ft-grid { display: grid; grid-template-columns: 1.25fr 1fr auto; gap: 1.75rem 2.5rem; align-items: center; padding: 1.6rem 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
 .ft-id { display: flex; align-items: center; gap: 0.95rem; min-width: 0; }
@@ -3381,7 +3393,8 @@ footer.ft { position: relative; overflow: hidden; padding: clamp(2.5rem, 6vw, 4.
   .ft-tip { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ft-aurora, .ft-pulse, .ft-mark span { animation: none; }
+  .ft-aurora, .ft-pulse, .ft-mark-photo { animation: none !important; }
+  .ft-mark-photo { transition: none; }
   .ft-tile, .ft-tip { transition: none; }
 }
 

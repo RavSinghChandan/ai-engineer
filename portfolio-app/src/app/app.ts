@@ -7535,6 +7535,7 @@ export class App implements OnInit, AfterViewInit {
     }, { threshold: 0.08 });
     this.fadeEls.forEach(el => observer.observe(el.nativeElement));
     this.initHowLive();
+    this.initFooterJourney();
 
     // Section diagrams animate only while their section is on screen.
     if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
@@ -7649,6 +7650,31 @@ export class App implements OnInit, AfterViewInit {
 
   // ── Footer: live local time, copy-email, and the links (all from profile.json / the page's own sections) ──
   readonly year = new Date().getFullYear();
+  // Footer name: the transformation photos show through the letters, one after another.
+  readonly journeyPhotos = PROFILE.person.journeyPhotos;
+  readonly journeyIdx = signal(0);
+  readonly journeyLive = signal(false);     // photos are fetched only once the footer is near the screen
+  readonly journeyPlaying = signal(false);  // and they move only while it is on screen
+  private journeyTimer?: ReturnType<typeof setInterval>;
+  private initFooterJourney() {
+    const el = document.querySelector('footer.ft');
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const stop = () => { clearInterval(this.journeyTimer); this.journeyTimer = undefined; this.journeyPlaying.set(false); };
+    new IntersectionObserver(entries => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          this.journeyLive.set(true);
+          if (still) { this.journeyIdx.set(this.journeyPhotos.length - 1); continue; }
+          if (!this.journeyTimer) {
+            this.journeyPlaying.set(true);
+            this.journeyTimer = setInterval(() => this.journeyIdx.update(i => (i + 1) % this.journeyPhotos.length), 6500);
+          }
+        } else stop();
+      }
+    }, { rootMargin: '300px 0px', threshold: 0 }).observe(el);
+  }
+
   readonly istTime = signal('');
   readonly emailCopied = signal(false);
   readonly footerNav = [

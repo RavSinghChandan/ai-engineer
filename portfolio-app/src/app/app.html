@@ -1882,8 +1882,17 @@
       </button>
     </div>
 
-    <div class="ft-mark" aria-hidden="true">
-      @for (w of profile.person.name.split(' '); track w) { <span>{{ w }}</span> }
+    <div class="ft-mark" role="img" [attr.aria-label]="profile.person.name + ', my transformation journey in photos'" [class.is-live]="journeyLive()" [class.is-playing]="journeyPlaying()">
+      <!-- outline: always readable, even before the photos load -->
+      <span class="ft-mark-line ft-mark-base" aria-hidden="true">@for (w of profile.person.name.split(' '); track w) { <span>{{ w }}</span> }</span>
+      <!-- the photos, one at a time, shown only through the letters -->
+      @for (p of journeyPhotos; track p.src; let i = $index) {
+        <span class="ft-mark-line ft-mark-photo" aria-hidden="true" [class.on]="journeyIdx() === i" [style.--img]="journeyLive() ? 'url(' + p.src + ')' : null">@for (w of profile.person.name.split(' '); track w) { <span>{{ w }}</span> }</span>
+      }
+      <p class="ft-mark-cap" aria-hidden="true">
+        <span class="ft-mark-title">My transformation journey</span>
+        <span class="ft-mark-dots">@for (p of journeyPhotos; track p.src; let i = $index) { <i [class.on]="journeyIdx() === i"></i> }</span>
+      </p>
     </div>
 
     <div class="ft-grid">
