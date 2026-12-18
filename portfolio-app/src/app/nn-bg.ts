@@ -119,7 +119,9 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
   let signals: Signal[] = [];
   const mouse = { x: -9999, y: -9999, tx: 0, ty: 0 };
   let progress = 0, progressT = 0, lastScroll = window.scrollY, kick = 0, onScreen = false, raf = 0, t0 = performance.now();
-  let spawnClock = 0, charX = 60;
+  let spawnClock = 0, charX = 60, level = 0, levelT = 0;
+  const tabs = ['projects', 'by-numbers', 'experience', 'skills', 'opensource', 'story', 'graph', 'contact']
+    .map(id => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
 
   const readTheme = () => {
     dark = document.documentElement.getAttribute('data-theme') !== 'light';
@@ -136,8 +138,10 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
 
   const resize = () => {
     W = window.innerWidth; H = window.innerHeight;
-    const cont = document.querySelector('.container');
-    charX = Math.max(42, Math.min(W * 0.3, (cont ? cont.getBoundingClientRect().left : 0) / 2));
+    // the empty margin left of the page content (container box plus its padding)
+    const cont = (document.querySelector('#projects .container') || document.querySelector('.container')) as HTMLElement | null;
+    const contentLeft = cont ? cont.getBoundingClientRect().left + (parseFloat(getComputedStyle(cont).paddingLeft) || 0) : 0;
+    charX = Math.max(42, Math.min(W * 0.3, contentLeft / 2));
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   };
@@ -197,6 +201,16 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
     kick = Math.min(1, kick * 0.92 + Math.min(1, Math.abs(sy - lastScroll) / 60) * 0.35);
     lastScroll = sy;
     progress += (progressT - progress) * Math.min(1, dt * 4);
+    // which tab are we in? each section passed is one level for the team
+    {
+      let idx = 0, frac = 0;
+      for (let i = 0; i < tabs.length; i++) {
+        const r = tabs[i].getBoundingClientRect();
+        if (r.top < H * 0.5) { idx = i + 1; frac = Math.min(1, Math.max(0, (H * 0.5 - r.top) / Math.max(1, r.height))); }
+      }
+      levelT = idx === 0 ? 0 : Math.min(8, idx - 1 + frac);      // 0 in the hero, 8 at the end of Contact
+    }
+    level += (levelT - level) * Math.min(1, dt * 3);
     mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 8);
     mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 8);
 
@@ -336,7 +350,7 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
       const sd = dark || inFooter;
       const shade = sd ? 1 : 0.8;
       story.draw({
-        ctx, W, H, p: progress, time: now, scroll: window.scrollY, dark: sd, small, charX,
+        ctx, W, H, p: progress, time: now, scroll: window.scrollY, dark: sd, small, charX, level,
         fade: 1 - 0.5 * Math.min(1, Math.max(0, (H - fr.top) / (H * 0.7))),
         pal: (u: number) => { const c = paletteAt(u); return `${Math.round(c[0] * shade)},${Math.round(c[1] * shade)},${Math.round(c[2] * shade)}`; },
       });
