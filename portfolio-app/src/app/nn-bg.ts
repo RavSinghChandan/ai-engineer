@@ -1,16 +1,15 @@
 /**
- * Neural-network backdrop for the part of the page between Projects and Contact.
+ * Neural-network backdrop for the whole page, from the hero to the footer.
  *
  * One fixed canvas behind the content. It draws a layered feed-forward network
- * in 3D, in pure black and white (white ink on the dark theme, black ink on the
- * light one). Scrolling is the forward pass: the camera travels along the layers
+ * in 3D, in the site colours (a green-teal-blue-violet-pink-amber loop that drifts along the
+ * layers and over time, deeper on the white theme). Scrolling is the forward pass: the camera travels along the layers
  * from input to output while the whole structure turns, so the page feels like
  * you are moving through the model. Signals fire along the edges and cascade
  * from layer to layer; the cursor wakes the neurons it passes.
  *
  * Readability comes first: edges stay faint, the canvas is masked softer behind
- * the text column, and it is clipped to the Projects..Contact range so the hero
- * and footer are untouched.
+ * the text column and turned down further behind the hero and the footer name.
  */
 
 interface Neuron { x: number; y: number; z: number; layer: number; }
@@ -21,10 +20,30 @@ const LAYERS = 16;
 const SPAN = 2.5;            // world x runs from -SPAN to +SPAN
 const MAX_SIGNALS = 110;
 
+// The site's own colours, in a loop. Hue runs along the layers (input to output)
+// and slowly drifts with time and scroll, so the network is colourful without
+// any one colour sitting still behind a piece of text.
+const PALETTE: [number, number, number][] = [
+  [110, 198, 58],   // green
+  [0, 171, 171],    // teal
+  [59, 140, 246],   // blue
+  [139, 92, 246],   // violet
+  [236, 72, 153],   // pink
+  [237, 139, 0],    // amber
+];
+function paletteAt(u: number): [number, number, number] {
+  const n = PALETTE.length;
+  const x = ((u % 1) + 1) % 1 * n;
+  const i = Math.floor(x), f = x - i;
+  const a = PALETTE[i % n], b = PALETTE[(i + 1) % n];
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+}
+
 export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
   const ctx = canvas.getContext('2d');
-  const first = document.getElementById('projects');
-  const last = document.getElementById('contact');
+  // the network runs behind the whole page: from the hero to the end of the footer
+  const first = document.querySelector('.hero') as HTMLElement | null;
+  const last = document.querySelector('footer.ft') as HTMLElement | null;
   if (!ctx || !first || !last) return () => {};
 
   const still = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -81,11 +100,14 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
   }
 
   // ── state ──
-  let W = 0, H = 0, ink = '255,255,255', dark = true, halo: HTMLCanvasElement | null = null;
+  let W = 0, H = 0, dark = true;
+  const lc: string[] = new Array(LAYERS).fill('255,255,255');   // layer colours this frame
   const px = new Float32Array(neurons.length), py = new Float32Array(neurons.length);
   const pd = new Float32Array(neurons.length);        // depth 0 (far) .. 1 (near)
   const ps = new Float32Array(neurons.length);        // perspective scale
   const ebucket = new Uint8Array(edges.length);
+  const edgesByLayer: number[][] = Array.from({ length: LAYERS }, () => []);
+  edges.forEach((e, k) => edgesByLayer[neurons[e.a].layer].push(k));
   const fire = new Float32Array(neurons.length);
   const cool = new Float32Array(neurons.length);
   let signals: Signal[] = [];
@@ -93,25 +115,16 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
   let progress = 0, progressT = 0, lastScroll = window.scrollY, kick = 0, onScreen = false, raf = 0, t0 = performance.now();
   let spawnClock = 0;
 
-  const makeHalo = () => {
-    const c = document.createElement('canvas');
-    c.width = c.height = 64;
-    const g = c.getContext('2d')!;
-    const grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, `rgba(${ink},0.55)`);
-    grad.addColorStop(0.35, `rgba(${ink},0.14)`);
-    grad.addColorStop(1, `rgba(${ink},0)`);
-    g.fillStyle = grad;
-    g.fillRect(0, 0, 64, 64);
-    halo = c;
+  const readTheme = () => {
+    dark = document.documentElement.getAttribute('data-theme') !== 'light';
   };
 
-  const readTheme = () => {
-    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-    if (isDark !== dark || !halo) {
-      dark = isDark;
-      ink = dark ? '255,255,255' : '0,0,0';
-      makeHalo();
+  const colourLayers = (time: number) => {
+    const shade = dark ? 1 : 0.8;     // a touch deeper on the white theme so it stays visible
+    const phase = time * 0.000012 + progress * 0.3;
+    for (let l = 0; l < LAYERS; l++) {
+      const c = paletteAt(l / (LAYERS * 1.15) + phase);
+      lc[l] = `${Math.round(c[0] * shade)},${Math.round(c[1] * shade)},${Math.round(c[2] * shade)}`;
     }
   };
 
@@ -179,28 +192,31 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
     mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 8);
     mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 8);
 
+    colourLayers(now);
     project(now);
     ctx.clearRect(0, 0, W, H);
 
     // soft fade near the top/bottom edge of the viewport keeps text areas calm
     const vis = (x: number, y: number) => x > -80 && x < W + 80 && y > -80 && y < H + 80;
 
-    // ── edges: three depth buckets, one stroke each ──
+    // ── edges: one stroke per (layer, depth bucket), coloured by layer ──
     for (let k = 0; k < edges.length; k++) {
       const e = edges[k], d = (pd[e.a] + pd[e.b]) * 0.5;
       ebucket[k] = !vis(px[e.a], py[e.a]) && !vis(px[e.b], py[e.b]) ? 9 : d < 0.34 ? 0 : d < 0.62 ? 1 : 2;
     }
-    const edgeA = dark ? 0.36 : 0.3;
-    for (let bucket = 0; bucket < 3; bucket++) {
-      ctx.beginPath();
-      for (let k = 0; k < edges.length; k++) {
-        const e = edges[k];
-        if (ebucket[k] !== bucket) continue;
-        ctx.moveTo(px[e.a], py[e.a]); ctx.lineTo(px[e.b], py[e.b]);
+    const edgeA = dark ? 0.4 : 0.46;
+    for (let l = 0; l < LAYERS - 1; l++) {
+      for (let bucket = 0; bucket < 3; bucket++) {
+        ctx.beginPath();
+        for (const k of edgesByLayer[l]) {
+          if (ebucket[k] !== bucket) continue;
+          const e = edges[k];
+          ctx.moveTo(px[e.a], py[e.a]); ctx.lineTo(px[e.b], py[e.b]);
+        }
+        ctx.strokeStyle = `rgba(${lc[l]},${(edgeA * (0.28 + bucket * 0.36)).toFixed(3)})`;
+        ctx.lineWidth = 0.5 + bucket * 0.3;
+        ctx.stroke();
       }
-      ctx.strokeStyle = `rgba(${ink},${(edgeA * (0.28 + bucket * 0.36)).toFixed(3)})`;
-      ctx.lineWidth = 0.5 + bucket * 0.3;
-      ctx.stroke();
     }
 
     // ── signals ──
@@ -245,38 +261,73 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
       const x0 = px[e.a] + (px[e.b] - px[e.a]) * t0_, y0 = py[e.a] + (py[e.b] - py[e.a]) * t0_;
       if (!vis(x1, y1)) continue;
       const d = (pd[e.a] + pd[e.b]) * 0.5;
-      ctx.strokeStyle = `rgba(${ink},${(0.2 + d * 0.22).toFixed(2)})`;
-      ctx.lineWidth = 0.8 + d * 0.9;
+      const col = lc[neurons[e.a].layer];
+      ctx.strokeStyle = `rgba(${col},${(0.3 + d * 0.28).toFixed(2)})`;
+      ctx.lineWidth = 0.9 + d * 1.0;
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      ctx.fillStyle = `rgba(${ink},${(0.4 + d * 0.3).toFixed(2)})`;
-      ctx.beginPath(); ctx.arc(x1, y1, 1 + d * 1.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(${col},${(0.55 + d * 0.3).toFixed(2)})`;
+      ctx.beginPath(); ctx.arc(x1, y1, 1.1 + d * 1.3, 0, Math.PI * 2); ctx.fill();
     }
 
     // ── neurons ──
     for (let i = 0; i < neurons.length; i++) {
       const x = px[i], y = py[i];
       if (!vis(x, y)) continue;
-      const d = pd[i], f = fire[i];
+      const d = pd[i], f = fire[i], col = lc[neurons[i].layer];
       const r = (1.2 + d * 2.0) * ps[i] * (1 + f * 0.9);
-      if (f > 0.04 && halo) {
-        ctx.globalAlpha = f * (dark ? 0.55 : 0.42);
+      if (f > 0.04) {
+        // soft coloured glow that fades as the neuron settles
         const hr = r * 7;
-        ctx.drawImage(halo, x - hr, y - hr, hr * 2, hr * 2);
-        ctx.globalAlpha = 1;
+        const g = ctx.createRadialGradient(x, y, 0, x, y, hr);
+        g.addColorStop(0, `rgba(${col},${(f * (dark ? 0.5 : 0.4)).toFixed(3)})`);
+        g.addColorStop(1, `rgba(${col},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, hr, 0, Math.PI * 2); ctx.fill();
         // ring that opens as the neuron fires
-        ctx.strokeStyle = `rgba(${ink},${(f * 0.22).toFixed(3)})`;
-        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = `rgba(${col},${(f * 0.3).toFixed(3)})`;
+        ctx.lineWidth = 0.9;
         ctx.beginPath(); ctx.arc(x, y, r + (1 - f) * 16, 0, Math.PI * 2); ctx.stroke();
       }
-      ctx.fillStyle = `rgba(${ink},${(0.3 + d * 0.38 + f * 0.3).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${col},${(0.42 + d * 0.36 + f * 0.2).toFixed(3)})`;
       ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      // a bright core while firing
+      if (f > 0.3 && dark) {
+        ctx.fillStyle = `rgba(255,255,255,${(f * 0.5).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x, y, r * 0.45, 0, Math.PI * 2); ctx.fill();
+      }
       // hollow core on the nearest neurons: reads as a node, not a dot
       if (d > 0.6 && f < 0.2) {
-        ctx.strokeStyle = `rgba(${ink},${(0.26 * d).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(${col},${(0.34 * d).toFixed(3)})`;
         ctx.lineWidth = 0.7;
         ctx.beginPath(); ctx.arc(x, y, r + 2.4, 0, Math.PI * 2); ctx.stroke();
       }
     }
+
+    // Behind the hero (name, photo, live panel) and the footer name the network
+    // is turned down, so it frames them instead of competing with them.
+    const hr = first.getBoundingClientRect(), fr = last.getBoundingClientRect();
+    ctx.globalCompositeOperation = 'destination-out';
+    if (W >= 760) {
+      // softer behind the middle text column, full strength at the sides
+      const side = ctx.createLinearGradient(0, 0, W, 0);
+      side.addColorStop(0, 'rgba(0,0,0,0)');
+      side.addColorStop(0.24, 'rgba(0,0,0,0.38)');
+      side.addColorStop(0.76, 'rgba(0,0,0,0.38)');
+      side.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = side;
+      ctx.fillRect(0, 0, W, H);
+    }
+    ctx.fillStyle = 'rgba(0,0,0,0.5)';
+    ctx.fillRect(0, hr.top, W, hr.height);
+    ctx.fillStyle = 'rgba(0,0,0,0.42)';
+    ctx.fillRect(0, fr.top, W, fr.height);
+    if (!dark) {
+      // the footer is a black band in both themes; the canvas paints that black
+      ctx.globalCompositeOperation = 'destination-over';
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, fr.top - 1, W, fr.height + 2);
+    }
+    ctx.globalCompositeOperation = 'source-over';
   };
 
   const onMove = (e: PointerEvent) => { if (e.pointerType === 'mouse') { mouse.tx = e.clientX; mouse.ty = e.clientY; } };
