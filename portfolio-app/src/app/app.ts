@@ -1,3 +1,4 @@
+import { initNeuralBackdrop } from './nn-bg';
 import { Component, OnInit, signal, computed, HostListener, ElementRef, QueryList, ViewChildren, AfterViewInit, PLATFORM_ID, Inject, ViewChild, inject } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7546,6 +7547,8 @@ export class App implements OnInit, AfterViewInit {
     this.fadeEls.forEach(el => observer.observe(el.nativeElement));
     this.initHowLive();
     this.initFooterJourney();
+    const nnCanvas = document.getElementById('nn-bg') as HTMLCanvasElement | null;
+    if (nnCanvas) initNeuralBackdrop(nnCanvas);
 
     // Section diagrams animate only while their section is on screen.
     if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
