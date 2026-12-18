@@ -215,7 +215,6 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
       levelT = idx === 0 ? 0 : Math.min(8, idx - 1 + frac);      // 0 in the hero, 8 at the end of Contact
     }
     level += (levelT - level) * Math.min(1, dt * 3);
-    storyWord.update(level, onScreen, dark);
     mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 8);
     mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 8);
 
@@ -367,6 +366,7 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
       ctx.fillRect(0, fr.top - 1, W, fr.height + 2);
     }
     ctx.globalCompositeOperation = 'source-over';
+    storyWord.update(level, story.anchor, W, onScreen, dark);
   };
 
   const onMove = (e: PointerEvent) => { if (e.pointerType === 'mouse') { mouse.tx = e.clientX; mouse.ty = e.clientY; } };

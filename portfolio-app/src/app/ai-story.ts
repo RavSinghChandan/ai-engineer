@@ -254,6 +254,8 @@ export class AiStory {
   // ───────────────────────── the team ─────────────────────────
   private lastFloor = -1;
   private burstT = -1e9;
+  /** where the captions beside the two groups go (read by nn-bg.ts every frame) */
+  anchor = { lx: 0, rx: 0, y: 0 };
 
   /** Five small AIs in the empty left margin. They talk in symbols, and every
    *  section of the page makes each of them bigger and better than before. */
@@ -273,6 +275,7 @@ export class AiStory {
     const pop = bt > 0 && bt < 1 ? 1 + 0.17 * Math.sin(bt * Math.PI) : 1;
     const hov = g(lv, 6, 7), wow = g(lv, 7.3, 8);
     const sync = wow * Math.abs(Math.sin(time * 0.005)) * 7;
+    this.anchor = { lx: charX, rx: e.W - charX, y: ground - 62 * grow * pop - (e.rowMode ? 78 : 96) };
 
     // who is who: [kind, x offset in margins, row (0 = back), colour]
     const TEAM: [number, number, number, number, number][] = [
@@ -328,6 +331,19 @@ export class AiStory {
           const a = q * 1.047 + b.i, r0 = 14 * b.s + bt * 38 * b.s;
           ctx.beginPath(); ctx.moveTo(b.x + Math.cos(a) * r0, b.y - 28 * b.s + Math.sin(a) * r0); ctx.lineTo(b.x + Math.cos(a) * (r0 + 6), b.y - 28 * b.s + Math.sin(a) * (r0 + 6)); ctx.stroke();
         }
+      }
+    }
+
+    // what each one is: the role of whoever is speaking, written under their feet
+    {
+      const b = pos[speaker];
+      if (pops > 0.02) {
+        const ROLES = ['Agents', 'Code', 'Security', 'Data', 'Voice', 'Vision'];
+        ctx.save(); ctx.globalAlpha = Math.min(1, pops * 1.4) * (e.rowMode ? 0.95 : 1);
+        ctx.font = `800 ${e.rowMode ? 10 : 11.5}px system-ui, -apple-system, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = `rgba(${pal(b.u)},1)`;
+        ctx.fillText(ROLES[b.kind].toUpperCase().split('').join(String.fromCharCode(8202)), b.x, ground + (e.rowMode ? 11 : 15));
+        ctx.restore();
       }
     }
 
