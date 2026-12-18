@@ -8,9 +8,14 @@
  * you are moving through the model. Signals fire along the edges and cascade
  * from layer to layer; the cursor wakes the neurons it passes.
  *
+ * A wordless story of AI growing up is drawn along the bottom edge (ai-story.ts),
+ * played by the same scroll progress.
+ *
  * Readability comes first: edges stay faint, the canvas is masked softer behind
  * the text column and turned down further behind the hero and the footer name.
  */
+
+import { AiStory } from './ai-story';
 
 interface Neuron { x: number; y: number; z: number; layer: number; }
 interface Edge { a: number; b: number; }
@@ -105,6 +110,7 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
   const px = new Float32Array(neurons.length), py = new Float32Array(neurons.length);
   const pd = new Float32Array(neurons.length);        // depth 0 (far) .. 1 (near)
   const ps = new Float32Array(neurons.length);        // perspective scale
+  const story = new AiStory();
   const ebucket = new Uint8Array(edges.length);
   const edgesByLayer: number[][] = Array.from({ length: LAYERS }, () => []);
   edges.forEach((e, k) => edgesByLayer[neurons[e.a].layer].push(k));
@@ -113,7 +119,7 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
   let signals: Signal[] = [];
   const mouse = { x: -9999, y: -9999, tx: 0, ty: 0 };
   let progress = 0, progressT = 0, lastScroll = window.scrollY, kick = 0, onScreen = false, raf = 0, t0 = performance.now();
-  let spawnClock = 0;
+  let spawnClock = 0, charX = 60;
 
   const readTheme = () => {
     dark = document.documentElement.getAttribute('data-theme') !== 'light';
@@ -130,6 +136,8 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
 
   const resize = () => {
     W = window.innerWidth; H = window.innerHeight;
+    const cont = document.querySelector('.container');
+    charX = Math.max(42, Math.min(W * 0.3, (cont ? cont.getBoundingClientRect().left : 0) / 2));
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   };
@@ -321,6 +329,18 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
     ctx.fillRect(0, hr.top, W, hr.height);
     ctx.fillStyle = 'rgba(0,0,0,0.42)';
     ctx.fillRect(0, fr.top, W, fr.height);
+    // the wordless story along the bottom edge: scrolling plays it
+    ctx.globalCompositeOperation = 'source-over';
+    {
+      const inFooter = fr.top < H - 120;          // the footer (black in both themes) fills the bottom
+      const sd = dark || inFooter;
+      const shade = sd ? 1 : 0.8;
+      story.draw({
+        ctx, W, H, p: progress, time: now, scroll: window.scrollY, dark: sd, small, charX,
+        fade: 1 - 0.5 * Math.min(1, Math.max(0, (H - fr.top) / (H * 0.7))),
+        pal: (u: number) => { const c = paletteAt(u); return `${Math.round(c[0] * shade)},${Math.round(c[1] * shade)},${Math.round(c[2] * shade)}`; },
+      });
+    }
     if (!dark) {
       // the footer is a black band in both themes; the canvas paints that black
       ctx.globalCompositeOperation = 'destination-over';
