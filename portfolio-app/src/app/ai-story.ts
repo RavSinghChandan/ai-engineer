@@ -81,7 +81,7 @@ export class AiStory {
 
     // ── sun: rises as the story goes on ──
     {
-      const sx = W - e.charX, sy = base - bandH * (0.08 + 0.7 * g(p, 0, 0.92));
+      const sx = W * 0.62, sy = base - bandH * (0.08 + 0.7 * g(p, 0, 0.92));
       const r = (14 + 8 * g(p, 0, 1)) * u * 1.4, c = pal(0.92 + p * 0.06);
       const gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 4.2);
       gr.addColorStop(0, `rgba(${c},${dark ? 0.3 : 0.26})`); gr.addColorStop(1, `rgba(${c},0)`);
@@ -264,8 +264,9 @@ export class AiStory {
     this.lastFloor = floor;
 
     const marginW = charX * 2;
-    const sStart = 0.5 * k;
-    const sEnd = Math.max(sStart * 1.25, Math.min(2.0 * k, marginW / 135));
+    // big from the start: three of them share the left margin, two the right one
+    const sEnd = Math.max(0.9 * k, Math.min(2.9 * k, marginW / 88));
+    const sStart = sEnd * 0.38;
     const grow = sStart * Math.pow(sEnd / sStart, lv / 8);      // exponential, section by section
     const bt = (time - this.burstT) / 1000;
     const pop = bt > 0 && bt < 1 ? 1 + 0.17 * Math.sin(bt * Math.PI) : 1;
@@ -273,18 +274,19 @@ export class AiStory {
     const sync = wow * Math.abs(Math.sin(time * 0.005)) * 7;
 
     // who is who: [kind, x offset in margins, row (0 = back), colour]
-    const TEAM: [number, number, number, number][] = [
-      [1, -0.34, 1, 0.33], [0, -0.17, 0, 0.17], [2, 0.0, 1, 0.0], [4, 0.17, 0, 0.67], [3, 0.34, 1, 0.5],
+    const TEAM: [number, number, number, number, number][] = [
+      [1, 0, -0.28, 1, 0.33], [0, 0, 0.0, 0, 0.17], [2, 0, 0.28, 1, 0.0],
+      [4, 1, -0.2, 1, 0.67], [3, 1, 0.2, 0, 0.5],
     ];
-    const order = [1, 3, 0, 4, 2];                                   // turn-taking
+    const order = [1, 3, 0, 4, 2];   // they answer each other across the page                                   // turn-taking
     const turn = Math.floor(time / 2300), tt = (time % 2300) / 2300;
     const speaker = order[turn % 5];
     const pops = smooth(tt / 0.12) * (1 - smooth((tt - 0.82) / 0.14));
     const phase = e.scroll * 0.05;
 
-    const pos = TEAM.map(([kind, dx, row, u], i) => {
+    const pos = TEAM.map(([kind, side, dx, row, u], i) => {
       const s = grow * (row === 0 ? 0.92 : 1) * pop;
-      return { kind, row, u, i, s, x: charX + dx * marginW, y: ground - (row === 0 ? 6 * k : 0) - hov * 12 * s - sync * s * 0.4 + Math.sin(time * 0.003 + i) * 1.4 * hov * s };
+      return { kind, row, u, i, s, x: (side ? e.W - charX : charX) + dx * marginW, side, y: ground - (row === 0 ? 6 * k : 0) - hov * 12 * s - sync * s * 0.4 + Math.sin(time * 0.003 + i) * 1.4 * hov * s };
     });
 
     // the team is connected: light runs between their heads once they have learned enough
@@ -293,6 +295,7 @@ export class AiStory {
       const heads = pos.map(b => [b.x, b.y - 57 * b.s]);
       ctx.lineWidth = 1;
       for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) {
+        if (pos[a].side !== pos[b].side) continue;
         const c = pal(0.17 + (a + b) * 0.1);
         ctx.strokeStyle = `rgba(${c},${0.22 * linkA})`;
         ctx.beginPath(); ctx.moveTo(heads[a][0], heads[a][1]); ctx.lineTo(heads[b][0], heads[b][1]); ctx.stroke();
@@ -302,13 +305,13 @@ export class AiStory {
       }
     }
 
-    // ground rings under the team, brighter as they level up
-    {
-      const a = g(lv, 1, 3) * 0.2 + wow * 0.25;
+    // ground rings under each group, brighter as they level up
+    for (const gx of [charX, e.W - charX]) {
+      const a = g(lv, 1, 3) * 0.22 + wow * 0.28;
       for (let r = 0; r < 2; r++) {
         const t = ((time * 0.0004 + r * 0.5) % 1);
         ctx.strokeStyle = `rgba(${pal(0.4 + r * 0.2)},${a * (1 - t)})`; ctx.lineWidth = 1.2;
-        ctx.beginPath(); ctx.ellipse(charX, ground - 2, marginW * (0.2 + 0.3 * t), 4 + 5 * t, 0, 0, 6.2832); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(gx, ground - 2, marginW * (0.22 + 0.3 * t), 4 + 5 * t, 0, 0, 6.2832); ctx.stroke();
       }
     }
 
@@ -334,9 +337,9 @@ export class AiStory {
         const groups = [['q', 'dots'], ['bulb', 'gear'], ['code', 'chart'], ['shield', 'link', 'gear'], ['star', 'heart', 'spark']];
         const lst = groups[Math.min(4, Math.floor(lv / 1.7))];
         const name = lst[(turn + b.i) % lst.length];
-        const sb = Math.min(1.9, 0.8 + 0.5 * (b.s / k)) * pops;
+        const sb = Math.min(2.6, 0.9 + 0.55 * (b.s / k)) * pops;
         const bw = 32 * sb, bh = 25 * sb, c = pal(b.u);
-        const by = b.y - 60 * b.s - bh * 0.5 - 7, bx = Math.max(bw / 2 + 4, b.x);
+        const by = b.y - 60 * b.s - bh * 0.5 - 7, bx = Math.min(e.W - bw / 2 - 4, Math.max(bw / 2 + 4, b.x));
         ctx.fillStyle = dark ? 'rgba(8,10,8,0.9)' : 'rgba(255,255,255,0.92)';
         ctx.strokeStyle = `rgba(${c},0.85)`; ctx.lineWidth = 1.3;
         ctx.beginPath(); ctx.roundRect(bx - bw / 2, by - bh / 2, bw, bh, 7 * sb); ctx.fill(); ctx.stroke();
@@ -347,7 +350,7 @@ export class AiStory {
 
     // the finale: fireworks over the city they raised
     if (wow > 0.02) {
-      const spots: [number, number, number][] = [[0.3, 0.72, 0], [0.5, 0.9, 0.33], [0.7, 0.66, 0.66], [0.88, 0.85, 0.15]];
+      const spots: [number, number, number][] = [[0.22, 0.9, 0], [0.4, 0.7, 0.33], [0.6, 0.85, 0.66], [0.78, 0.72, 0.15]];
       const bandH = Math.min(e.H * 0.36, 310);
       for (const [fx, fy, off] of spots) {
         const t = ((time * 0.0004 + off) % 1), r = (1 - (1 - t) * (1 - t)) * bandH * 0.62;
@@ -396,9 +399,9 @@ export class AiStory {
     if (body < 0.98) {
       const o = 1 - body, pulse = 1 + 0.12 * Math.sin(time * 0.006 + kind);
       const gg = ctx.createRadialGradient(0, -9, 0, 0, -9, 20 * pulse);
-      gg.addColorStop(0, `rgba(${c},${0.55 * o})`); gg.addColorStop(1, `rgba(${c},0)`);
-      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, -9, 20 * pulse, 0, 6.2832); ctx.fill();
-      ctx.fillStyle = `rgba(${c},${0.9 * o})`; ctx.beginPath(); ctx.arc(0, -9, 6.5, 0, 6.2832); ctx.fill();
+      gg.addColorStop(0, `rgba(${c},${0.7 * o})`); gg.addColorStop(1, `rgba(${c},0)`);
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, -9, 26 * pulse, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = `rgba(${c},${0.95 * o})`; ctx.beginPath(); ctx.arc(0, -9, 8, 0, 6.2832); ctx.fill();
       ctx.fillStyle = `rgba(0,0,0,${0.7 * o})`; ctx.beginPath(); ctx.arc(-2.2, -9.6, 1.1, 0, 6.2832); ctx.arc(2.2, -9.6, 1.1, 0, 6.2832); ctx.fill();
     }
     if (body > 0.02) {

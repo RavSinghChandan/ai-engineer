@@ -3587,3 +3587,21 @@ section h2, section h2.kg-h, section h2.oss-h, section h2.story-headline {
 /* hero, stack band and footer keep their gradients; only the solid base goes transparent.
    The footer's black band is painted by the canvas on the white theme (nn-bg.ts). */
 .hero, .stack-band, footer.ft { background-color: transparent !important; }
+
+/* ── See-through cards ──
+   Between Projects and Contact the card surfaces are translucent, so the network
+   and the story show through them. A light blur keeps the text crisp. */
+#projects, #by-numbers, #experience, #skills, #opensource, #story, #graph, #contact {
+  --card: rgba(11, 12, 11, 0.5);
+  --card-hi: rgba(18, 20, 18, 0.56);
+  --surface: rgba(14, 15, 14, 0.46);
+}
+:host-context(html[data-theme="light"]) :is(#projects, #by-numbers, #experience, #skills, #opensource, #story, #graph, #contact) {
+  --card: rgba(255, 255, 255, 0.58);
+  --card-hi: rgba(255, 255, 255, 0.64);
+  --surface: rgba(244, 244, 242, 0.5);
+}
+.oss-card, .skill-card, .proof-card, .project-card, .tl-body, .projects-constellation, .tag-filter-bar,
+.skills-orbit-wrap, .oss-review, .contact-dialogue, .exp-rocket-strip {
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
