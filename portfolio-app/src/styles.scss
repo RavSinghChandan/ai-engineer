@@ -653,3 +653,7 @@ html[data-theme="light"] .ck-spark::before { filter: drop-shadow(0 0 1px rgba(0,
   0%, 18%, 30%, 100% { opacity: 0; scale: 0.15; rotate: 0deg; }
   23%                { opacity: 1; scale: 1; rotate: 45deg; }
 }
+
+/* the live monitor sits over the neural-network backdrop: see-through, like the other cards (nn-bg.ts) */
+live-map .lm { background-color: transparent !important; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+@media (max-width: 760px) { live-map .lm { -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px); } }

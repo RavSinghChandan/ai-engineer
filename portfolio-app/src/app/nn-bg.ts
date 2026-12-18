@@ -119,7 +119,7 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
   let signals: Signal[] = [];
   const mouse = { x: -9999, y: -9999, tx: 0, ty: 0 };
   let progress = 0, progressT = 0, lastScroll = window.scrollY, kick = 0, onScreen = false, raf = 0, t0 = performance.now();
-  let spawnClock = 0, charX = 60, level = 0, levelT = 0;
+  let spawnClock = 0, charX = 60, level = 0, levelT = 0, rowMode = false;
   const tabs = ['projects', 'by-numbers', 'experience', 'skills', 'opensource', 'story', 'graph', 'contact']
     .map(id => document.getElementById(id)).filter((x): x is HTMLElement => !!x);
 
@@ -142,6 +142,9 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
     const cont = (document.querySelector('#projects .container') || document.querySelector('.container')) as HTMLElement | null;
     const contentLeft = cont ? cont.getBoundingClientRect().left + (parseFloat(getComputedStyle(cont).paddingLeft) || 0) : 0;
     charX = Math.max(42, Math.min(W * 0.3, contentLeft / 2));
+    // no empty margin (phones, tablets): the team stands along the bottom edge, three on the left, two on the right
+    rowMode = contentLeft / 2 < 56;
+    if (rowMode) charX = W * 0.25;
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   };
@@ -350,7 +353,7 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
       const sd = dark || inFooter;
       const shade = sd ? 1 : 0.8;
       story.draw({
-        ctx, W, H, p: progress, time: now, scroll: window.scrollY, dark: sd, small, charX, level,
+        ctx, W, H, p: progress, time: now, scroll: window.scrollY, dark: sd, small, charX, rowMode, level,
         fade: 1 - 0.5 * Math.min(1, Math.max(0, (H - fr.top) / (H * 0.7))),
         pal: (u: number) => { const c = paletteAt(u); return `${Math.round(c[0] * shade)},${Math.round(c[1] * shade)},${Math.round(c[2] * shade)}`; },
       });

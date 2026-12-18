@@ -19,6 +19,7 @@ export interface StoryEnv {
   dark: boolean;
   small: boolean;
   level: number;        // 0..8: how many sections the visitor has scrolled through (fractional)
+  rowMode: boolean;     // no side margins: the team stands along the bottom edge instead
   charX: number;        // where the character stands: the empty margin left of the content
   fade: number;         // 1 normally, lower over the footer text
   pal: (u: number) => string;   // "r,g,b" from the site palette
@@ -245,7 +246,7 @@ export class AiStory {
 
     // ── the team: five AIs that talk, level up with every section, and end in a finale ──
     // (phones have no empty margin for them, so there they stay out of the way)
-    if (!small && e.charX >= 56) this.team(e, base, u, dark ? 1 : 0.92, ink);   // the margin is empty, so no footer fade here
+    if (e.charX >= 56) this.team(e, base, u, (dark ? 1 : 0.92) * (e.rowMode ? 0.4 + 1.2 * (e.fade - 0.5) : 1), ink);   // along the bottom edge it steps back over the footer links   // the margin is empty, so no footer fade here
 
     ctx.restore();
   }
@@ -265,8 +266,8 @@ export class AiStory {
 
     const marginW = charX * 2;
     // big from the start: three of them share the left margin, two the right one
-    const sEnd = Math.max(0.9 * k, Math.min(2.9 * k, marginW / 88));
-    const sStart = sEnd * 0.38;
+    const sEnd = e.rowMode ? Math.max(0.9 * k, Math.min(1.6, e.W / 250, 2.9 * k)) : Math.max(0.9 * k, Math.min(2.9 * k, marginW / 88));
+    const sStart = sEnd * (e.rowMode ? 0.5 : 0.38);
     const grow = sStart * Math.pow(sEnd / sStart, lv / 8);      // exponential, section by section
     const bt = (time - this.burstT) / 1000;
     const pop = bt > 0 && bt < 1 ? 1 + 0.17 * Math.sin(bt * Math.PI) : 1;
@@ -276,11 +277,11 @@ export class AiStory {
     // who is who: [kind, x offset in margins, row (0 = back), colour]
     const TEAM: [number, number, number, number, number][] = [
       [1, 0, -0.28, 1, 0.33], [0, 0, 0.0, 0, 0.17], [2, 0, 0.28, 1, 0.0],
-      [4, 1, -0.2, 1, 0.67], [3, 1, 0.2, 0, 0.5],
+      [4, 1, -0.28, 1, 0.67], [3, 1, 0.0, 0, 0.5], [5, 1, 0.28, 1, 0.83],
     ];
-    const order = [1, 3, 0, 4, 2];   // they answer each other across the page                                   // turn-taking
+    const order = [1, 3, 0, 4, 2, 5];   // they answer each other across the page                                   // turn-taking
     const turn = Math.floor(time / 2300), tt = (time % 2300) / 2300;
-    const speaker = order[turn % 5];
+    const speaker = order[turn % order.length];
     const pops = smooth(tt / 0.12) * (1 - smooth((tt - 0.82) / 0.14));
     const phase = e.scroll * 0.05;
 
@@ -294,7 +295,7 @@ export class AiStory {
     if (linkA > 0.02) {
       const heads = pos.map(b => [b.x, b.y - 57 * b.s]);
       ctx.lineWidth = 1;
-      for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) {
+      for (let a = 0; a < pos.length; a++) for (let b = a + 1; b < pos.length; b++) {
         if (pos[a].side !== pos[b].side) continue;
         const c = pal(0.17 + (a + b) * 0.1);
         ctx.strokeStyle = `rgba(${c},${0.22 * linkA})`;
@@ -445,6 +446,7 @@ export class AiStory {
         if (kind === 0) { ctx.arc(0, -22.5, 3.4, 0, 6.2832); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -22.5, 1.2, 0, 6.2832); ctx.fill(); }
         else if (kind === 1) { ctx.moveTo(-1.8, -26); ctx.lineTo(-4.4, -22.5); ctx.lineTo(-1.8, -19); ctx.moveTo(1.8, -26); ctx.lineTo(4.4, -22.5); ctx.lineTo(1.8, -19); ctx.stroke(); }
         else if (kind === 2) { ctx.moveTo(0, -28.5); ctx.lineTo(4, -26.5); ctx.lineTo(3.2, -21); ctx.lineTo(0, -18.8); ctx.lineTo(-3.2, -21); ctx.lineTo(-4, -26.5); ctx.closePath(); ctx.stroke(); }
+        else if (kind === 5) { ctx.ellipse(0, -22.5, 4.6, 2.8, 0, 0, 6.2832); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -22.5, 1.3, 0, 6.2832); ctx.fill(); }
         else if (kind === 3) { ctx.rect(-4, -21, 2, 3.5); ctx.rect(-1, -24, 2, 6.5); ctx.rect(2, -27, 2, 9.5); ctx.fill(); }
         else { const t = time * 0.012; for (let i = -2; i <= 2; i++) { const hgt = 2 + 3 * Math.abs(Math.sin(t * (talk > 0.05 ? 1 : 0.2) + i * 1.3)); ctx.moveTo(i * 2.2, -22.5 - hgt); ctx.lineTo(i * 2.2, -22.5 + hgt); } ctx.stroke(); }
         ctx.globalAlpha = master * body;
@@ -462,6 +464,7 @@ export class AiStory {
       ctx.fillStyle = `rgba(${c},1)`; ctx.strokeStyle = `rgba(${c},1)`;
       const ex = look * 1.1;
       if (kind === 1) { ctx.fillRect(-6.5 + ex, -41.5, 13, 3 * blink + 0.4); }
+      else if (kind === 5) { ctx.beginPath(); ctx.arc(ex, -40.5, 4.6, 0, 6.2832); ctx.stroke(); ctx.beginPath(); ctx.arc(ex * 1.6, -40.5, 2.3 * (0.4 + 0.6 * blink), 0, 6.2832); ctx.fill(); }
       else { ctx.beginPath(); ctx.ellipse(-3.6 + ex, -40.5, 2, 2 * blink, 0, 0, 6.2832); ctx.ellipse(3.6 + ex, -40.5, 2, 2 * blink, 0, 0, 6.2832); ctx.fill(); }
       ctx.strokeStyle = line;
       if (kind === 0 || kind === 3) {                                // antenna
@@ -474,6 +477,12 @@ export class AiStory {
         ctx.fillStyle = `rgba(${c},1)`; ctx.beginPath(); if (kind === 3) ctx.rect(-2, ty - 2, 4, 4); else ctx.arc(0, ty, 2.1, 0, 6.2832); ctx.fill();
       } else if (kind === 2) { ctx.beginPath(); ctx.moveTo(0, -51); ctx.lineTo(0, -58); ctx.lineTo(4, -51); ctx.stroke(); }
       else if (kind === 1) { ctx.strokeRect(-11.5, -43, 2.5, 5); ctx.strokeRect(9, -43, 2.5, 5); }
+      else if (kind === 5) {                                         // a scanning dish
+        const sw = Math.sin(time * 0.004) * 0.5;
+        ctx.beginPath(); ctx.moveTo(0, -48); ctx.lineTo(0, -52); ctx.stroke();
+        ctx.strokeStyle = `rgba(${c},0.95)`; ctx.beginPath(); ctx.arc(0, -53, 5, Math.PI * 1.1 + sw, Math.PI * 1.9 + sw); ctx.stroke();
+        ctx.fillStyle = `rgba(${c},1)`; ctx.beginPath(); ctx.arc(0, -53, 1.4, 0, 6.2832); ctx.fill();
+      }
       else if (kind === 4) {                                         // headset
         ctx.strokeStyle = `rgba(${c},0.95)`; ctx.beginPath(); ctx.arc(0, -42, 11, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
         ctx.fillStyle = `rgba(${c},0.95)`; ctx.beginPath(); ctx.arc(-10.5, -41, 2.2, 0, 6.2832); ctx.arc(10.5, -41, 2.2, 0, 6.2832); ctx.fill();
