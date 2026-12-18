@@ -16,6 +16,7 @@
  */
 
 import { AiStory } from './ai-story';
+import { createStoryWord } from './story-word';
 
 interface Neuron { x: number; y: number; z: number; layer: number; }
 interface Edge { a: number; b: number; }
@@ -214,6 +215,7 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
       levelT = idx === 0 ? 0 : Math.min(8, idx - 1 + frac);      // 0 in the hero, 8 at the end of Contact
     }
     level += (levelT - level) * Math.min(1, dt * 3);
+    storyWord.update(level, onScreen, dark);
     mouse.x += (mouse.tx - mouse.x) * Math.min(1, dt * 8);
     mouse.y += (mouse.ty - mouse.y) * Math.min(1, dt * 8);
 
@@ -371,6 +373,7 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
   const onLeave = () => { mouse.tx = -9999; mouse.ty = -9999; };
   const onResize = () => { resize(); measure(); if (still) frame(performance.now()); };
 
+  const storyWord = createStoryWord();
   resize();
   readTheme();
   measure();
@@ -391,6 +394,7 @@ export function initNeuralBackdrop(canvas: HTMLCanvasElement): () => void {
 
   return () => {
     cancelAnimationFrame(raf);
+    storyWord.destroy();
     window.removeEventListener('pointermove', onMove);
     document.removeEventListener('pointerleave', onLeave);
     window.removeEventListener('resize', onResize);
