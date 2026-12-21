@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'google/textfsm',
+      logo: 'textfsm-logo.jpg',
+      org: 'google',
+      stars: '1.3k★',
+      title: 'fix: accept a list of template names in CliTable.ParseCmd',
+      desc: 'The docstring of ParseCmd says templates is a string list, but a list or tuple fails with AttributeError: \'list\' object has no attribute \'split\', because the names are always split on \':\'. Merged by harro.',
+      pr: 'https://github.com/google/textfsm/pull/164',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'facebookresearch/nevergrad',
       logo: 'nevergrad-logo.jpg',
       org: 'facebookresearch',
