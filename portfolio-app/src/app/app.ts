@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'ocrmypdf/OCRmyPDF',
+      logo: 'ocrmypdf-logo.png',
+      org: 'ocrmypdf',
+      stars: '35.6k★',
+      title: 'Treat --jobs 0 as all the CPU cores, as without --jobs',
+      desc: 'ocrmypdf --jobs 0 in.pdf out.pdf fails with AssertionError: Not multithreadable (exit code 15), while --jobs 0 is accepted by the option (the range is 0 to 256) and the rest of the pipeline already reads 0 as all the CPU cores (options.jobs or availablecpucount()). Merged by jbarlow83.',
+      pr: 'https://github.com/ocrmypdf/OCRmyPDF/pull/1796',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'google/textfsm',
       logo: 'textfsm-logo.jpg',
       org: 'google',
