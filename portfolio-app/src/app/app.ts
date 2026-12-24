@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'Clamp the out-of-range channels of an SVG rgb() color with commas ins…',
+      desc: 'fill="rgb(300, 0, 0)" or rgb(-5, 0, 255) made the whole SVG fail with ValueError: 1.176 not in range [0.0, 1.0]. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2285',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'ocrmypdf/OCRmyPDF',
       logo: 'ocrmypdf-logo.png',
       org: 'ocrmypdf',
