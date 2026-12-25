@@ -203,6 +203,7 @@ def cmd_run(a):
     months_txt = ", ".join(f'("{m}", {n})' for m, n in counts.items())
     g = g.replace(mm.group(0), f"MONTHS = [{months_txt}]", 1)
     open(GEN, "w").write(g)
+    sh(["python3", "tools/refresh_bigtech.py"], cwd=PROFILE, quiet=True)
     sh(["python3", "tools/gen_profile_extra.py"], cwd=PROFILE, quiet=True)
     alt = f"{merged} merged pull requests across {libs} libraries, per month: " + ", ".join(
         f"{m} {n}" for m, n in counts.items())
@@ -223,7 +224,8 @@ def cmd_run(a):
     sh(["git", "add"] + files, cwd=ROOT)
     sh(["git", "commit", "-q", "-m", f"portfolio: {merged} merged ({repos})"], cwd=ROOT)
     sh(["git", "push", "origin", "light-ui"], cwd=ROOT, quiet=True)
-    sh(["git", "add", "README.md", "assets/oss-stats.svg", "tools/gen_profile_extra.py"], cwd=PROFILE)
+    sh(["git", "add", "README.md", "assets/oss-stats.svg", "assets/bigtech.svg", "tools/gen_profile_extra.py",
+        "tools/refresh_bigtech.py", "tools/bigtech.json"], cwd=PROFILE)
     sh(["git", "commit", "-q", "-m", f"stats: {merged} merged across {libs} libraries"], cwd=PROFILE)
     sh(["git", "push", "origin", "HEAD"], cwd=PROFILE, quiet=True)
     print("== committed and pushed (portfolio light-ui, profile main)")
