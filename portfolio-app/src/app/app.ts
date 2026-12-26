@@ -13,7 +13,7 @@ import { HeroBlueprint } from './hero-blueprint';
 import { DesignMode } from './design-mode';
 import { CityLights, CycleRows, ScrollFill } from './motion';
 import { ProjectReel } from './project-reel';
-import { LiveStatus } from './live-status.service';
+import { BIG_TECH_OWNERS, LiveStatus } from './live-status.service';
 import { PROFILE, FACTS, CLAIMS, makeProfile } from './profile';
 
 /** The live products come from profile.json, so a URL is written in one place. */
@@ -664,6 +664,36 @@ export class App implements OnInit, AfterViewInit {
   // ── Open Source: merged PRs into major libraries. Append a new entry per merge; the
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
+    {
+      repo: 'thewh1teagle/kokoro-onnx',
+      logo: 'kokoro-onnx-logo.jpg',
+      org: 'thewh1teagle',
+      stars: '3k★',
+      title: 'Allow Python 3.14 (bump requires-python upper bound)',
+      desc: 'Allow Python 3.14 (bump requires-python upper bound). Merged by thewh1teagle.',
+      pr: 'https://github.com/thewh1teagle/kokoro-onnx/pull/195',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'Make the line break tests set their own font',
+      desc: 'Four tests of testlinebreak.py only passed because an earlier test had set a font on the shared gsnormal graphics state: testtwowordstwolinesbreakbyspacejustify, testfourwordstwolinesbreakbyspace, testfourwordstwolinesbreakbyspacejustify and testlinebreaknoinitialnewline. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2298',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'Sort the names of the embedded files in the name tree',
+      desc: 'ISO 32000-1 7.9.6 requires the keys of a name tree to be sorted, but /EmbeddedFiles listed the files in the order they were added, so a reader doing a binary search may not find one. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2297',
+      merged: 'Dec 2026',
+    },
     {
       repo: 'py-pdf/fpdf2',
       logo: 'fpdf2-logo.png',
@@ -6324,7 +6354,36 @@ export class App implements OnInit, AfterViewInit {
   ossSort = signal<'newest' | 'oldest' | 'stars' | 'library'>('newest');
   ossPage = signal(1);
 
-  /** Library tabs with counts, biggest first. */
+  /** The two big-tech companies the work is shown under, in this order. Same owners as the
+   *  GitHub profile README (github-profile/tools/refresh_bigtech.py), so the numbers agree. */
+  private readonly bigTechCompanies = [
+    { key: 'google', name: 'Google', logo: 'google-g.svg', owners: BIG_TECH_OWNERS['google'] },
+    { key: 'meta', name: 'Meta', logo: 'meta-logo.svg', owners: BIG_TECH_OWNERS['meta'] },
+  ];
+  private bigTechOf(repo: string): string {
+    const owner = repo.split('/')[0].toLowerCase();
+    return this.bigTechCompanies.find(c => c.owners.includes(owner))?.key ?? '';
+  }
+
+  /** Merged and under-review counts per big-tech company: the merged side comes from the cards on this
+   *  page, the under-review side is an exact count from the live GitHub read (shown only once it has arrived). */
+  readonly bigTech = computed(() => {
+    const open = this.live.openBigTech();
+    return this.bigTechCompanies.map(c => {
+      const merged = new Map<string, number>();
+      for (const o of this.openSource) if (this.bigTechOf(o.repo) === c.key) merged.set(o.repo, (merged.get(o.repo) ?? 0) + 1);
+      const repos = [...merged.entries()].map(([repo, n]) => ({ repo, name: repo.split('/')[1], n })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+      return {
+        key: c.key, name: c.name, logo: c.logo,
+        merged: repos.reduce((t, r) => t + r.n, 0),
+        repos,
+        underReview: open[c.key] ?? 0,
+        url: 'https://github.com/pulls?q=' + encodeURIComponent('is:pr author:RavSinghChandan is:merged ' + c.owners.map(w => `org:${w}`).join(' ')),
+      };
+    }).filter(c => c.merged > 0);
+  });
+
+  /** Library tiles with counts: Google, then Meta, then the rest, biggest first. */
   readonly ossLibraries = computed(() => {
     const counts = new Map<string, { org: string; logo: string; n: number }>();
     for (const o of this.openSource) {
@@ -6332,6 +6391,7 @@ export class App implements OnInit, AfterViewInit {
       e.n++;
       counts.set(o.repo, e);
     }
+    const rank = (bt: string) => { const i = this.bigTechCompanies.findIndex(c => c.key === bt); return i < 0 ? 99 : i; };
     return [...counts.entries()]
       .map(([repo, v]) => ({
         repo,
@@ -6339,8 +6399,10 @@ export class App implements OnInit, AfterViewInit {
         // Slug from the repo name: the `org` field is free text
         // ('Hugging Face', 'NLTK'), so it cannot key a CSS selector.
         slug: repo.split('/')[1].toLowerCase(),
+        bt: this.bigTechOf(repo),
+        btName: this.bigTechCompanies.find(c => c.key === this.bigTechOf(repo))?.name ?? '',
       }))
-      .sort((a, b) => b.n - a.n);
+      .sort((a, b) => rank(a.bt) - rank(b.bt) || b.n - a.n);
   });
 
   private starValue(s: string): number {
@@ -6398,6 +6460,12 @@ export class App implements OnInit, AfterViewInit {
   setOssLibrary(repo: string): void {
     this.ossLibrary.set(repo);
     this.ossPage.set(1);
+  }
+
+  /** From the Google / Meta panel: show that library's merged PRs and bring the list into view. */
+  showOssLibrary(repo: string): void {
+    this.setOssLibrary(repo);
+    setTimeout(() => document.querySelector('.oss-controls')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
 
   setOssSort(sort: 'newest' | 'oldest' | 'stars' | 'library'): void {
