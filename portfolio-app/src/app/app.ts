@@ -665,6 +665,36 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'pygments/pygments',
+      logo: 'pygments-logo.jpg',
+      org: 'pygments',
+      stars: '2.2k★',
+      title: 'R console: keep a prompt line without any code',
+      desc: 'R console: keep a prompt line without any code. Merged by birkenfeld.',
+      pr: 'https://github.com/pygments/pygments/pull/3460',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'TableOfContents: use its own text style for a level without a section…',
+      desc: 'TableOfContents(usesectiontitlestyles=True) raises KeyError when pdf.sectiontitlestyles has no entry for the level of a section, for example when setsectiontitlestyles() was never called. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2303',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'thewh1teagle/kokoro-onnx',
+      logo: 'kokoro-onnx-logo.jpg',
+      org: 'thewh1teagle',
+      stars: '3k★',
+      title: 'fix: treat a quote or bracket after a mark as part of the sentence',
+      desc: 'The pause after a batch is chosen from its last character. Merged by thewh1teagle.',
+      pr: 'https://github.com/thewh1teagle/kokoro-onnx/pull/235',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'thewh1teagle/kokoro-onnx',
       logo: 'kokoro-onnx-logo.jpg',
       org: 'thewh1teagle',
