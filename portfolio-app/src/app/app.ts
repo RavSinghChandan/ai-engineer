@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'Template: skip the byte order mark of a UTF-8 CSV or JSON file',
+      desc: 'Excel writes a byte order mark in "CSV UTF-8" files. parsecsv() kept it in the name of the first element, so tmpl["company"] = ... Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2296',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'camelot-dev/camelot',
       logo: 'camelot-logo.png',
       org: 'camelot-dev',
