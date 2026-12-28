@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: '0xabu/pdfannots',
+      logo: 'pdfannots-logo.svg',
+      org: '0xabu',
+      stars: '677★',
+      title: 'Read outlines whose destination is /Fit, /FitH, /FitR and the other types',
+      desc: 'getoutlines() only reads destinations of the form [page /XYZ left top zoom]. Merged by 0xabu.',
+      pr: 'https://github.com/0xabu/pdfannots/pull/130',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'jax-ml/jax',
       logo: 'jax-logo.jpg',
       org: 'jax-ml',
