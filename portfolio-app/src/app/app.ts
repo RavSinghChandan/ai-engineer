@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'agronholm/typeguard',
+      logo: 'typeguard-logo.svg',
+      org: 'agronholm',
+      stars: '1.8k★',
+      title: 'Accept None in type[...] annotations',
+      desc: 'Accept None in type[...] annotations. Merged by eldertek.',
+      pr: 'https://github.com/agronholm/typeguard/pull/647',
+      merged: 'Dec 2026',
+    },
+    {
       repo: '0xabu/pdfannots',
       logo: 'pdfannots-logo.svg',
       org: '0xabu',
