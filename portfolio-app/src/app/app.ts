@@ -665,6 +665,36 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'SVG: resolve percentages in shapes against the viewport',
+      desc: 'A percentage in the size or position of a <rect>, <circle>, <ellipse> or <line> is a percentage of the viewport in SVG. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2208',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'SVG: draw the stroke under the fill for paint-order stroke',
+      desc: 'Inkscape writes paint-order="markers stroke fill" on shapes whose stroke should be drawn under the fill, as in the pyproj logo. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2203',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'SVG: apply CSS rules with id, compound and descendant selectors',
+      desc: 'Mermaid styles flowcharts with rules such as #mermaid-svg .node rect { fill: #ECECFF; stroke: #9370DB }. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2201',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'Breakthrough/PySceneDetect',
       logo: 'pyscenedetect-logo.jpg',
       org: 'Breakthrough',
