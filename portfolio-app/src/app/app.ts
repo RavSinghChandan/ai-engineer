@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: '0xabu/pdfannots',
+      logo: 'pdfannots-logo.svg',
+      org: '0xabu',
+      stars: '677★',
+      title: ' Capture the highlighted text on rotated pages and pages whose MediaBox is offset',
+      desc: ' Capture the highlighted text on rotated pages and pages whose MediaBox is offset. Merged by 0xabu.',
+      pr: 'https://github.com/0xabu/pdfannots/pull/134',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'py-pdf/fpdf2',
       logo: 'fpdf2-logo.png',
       org: 'py-pdf',
