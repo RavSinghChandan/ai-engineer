@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'SVG: keep the hard edge of gradient stops with the same offset',
+      desc: 'In SVG, a stop whose offset is lower than the previous one is clamped up to it, and two stops at the same offset make a hard edge. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2279',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'agronholm/typeguard',
       logo: 'typeguard-logo.svg',
       org: 'agronholm',
