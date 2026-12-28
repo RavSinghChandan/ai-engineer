@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'jax-ml/jax',
+      logo: 'jax-logo.jpg',
+      org: 'jax-ml',
+      stars: '36.9k★',
+      title: 'Add missing f prefix to three error messages',
+      desc: 'Three error messages were missing the f prefix, so they printed placeholders such as {platform} instead of the value: in jax2tf/calltf.py, sparse/transform.py and sparse/bcoo.py. Merged by copybara-service[bot].',
+      pr: 'https://github.com/jax-ml/jax/pull/43777',
+      merged: 'Dec 2026',
+    },
+    {
       repo: '0xabu/pdfannots',
       logo: 'pdfannots-logo.svg',
       org: '0xabu',
