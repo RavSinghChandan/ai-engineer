@@ -7264,7 +7264,7 @@ export class App implements OnInit, AfterViewInit {
       what: 'Turn an unclear request into a clear, well-reasoned plan before writing any code.',
       evidence: 'Each main project is written up as Problem → Constraint → Decision → Result. RunbookAI dropped RAG after I found the real risk: a made-up command during an outage.',
       labels: ['Problem framing','System design','Trade-off analysis','Build vs buy','Risk mapping'] },
-    { title: 'Agentic AI Engineering', color: 'purple', items: ['python','pytorch','fastapi'],
+    { title: 'Cyber AI Engineering', color: 'purple', items: ['python','pytorch','fastapi'],
       what: 'AI agents that plan, use tools and recover from mistakes. Not just chat.',
       evidence: `${FACTS.agents.production}+ agents in production-ready systems, with ${FACTS.agents.inGraph} working together in one LangGraph graph, plus hybrid RAG with HyDE, CRAG and reranking.`,
       labels: ['LangGraph','LangChain','Multi-agent','Tool calling','RAG','AI evaluation','Prompt engineering'] },
@@ -7282,7 +7282,7 @@ export class App implements OnInit, AfterViewInit {
       labels: ['Testing','Caching','Circuit breakers','Observability','Cost control','Docker','Kubernetes','AWS','CI/CD'] },
     { title: 'AI Security', color: 'red', items: ['regex','linux','python'],
       what: 'AI agents that a security team will approve.',
-      evidence: 'G1–G5 guardrails: rate limiting, injection detection, PII filtering, a faithfulness check and output validation. I now use this in my Agentic AI and Security work at Deloitte USI.',
+      evidence: 'G1–G5 guardrails: rate limiting, injection detection, PII filtering, a faithfulness check and output validation. I now use this in my Cyber AI and Security work at Deloitte USI.',
       labels: ['Prompt-injection defense','PII protection','Output validation','Secure tool use','Threat modeling'] },
     { title: 'Communication & Ownership', color: 'cyan', items: ['github','md','linkedin'],
       what: 'Explain the system to engineers, leaders and reviewers, and own the result.',
@@ -7290,7 +7290,7 @@ export class App implements OnInit, AfterViewInit {
       labels: ['Technical writing','Demos','Stakeholder updates','Code review','Teaching'] },
   ];
   /** The skill cards on the page: the four that set me apart. The stack strip and the five steps cover the rest. */
-  readonly skillsShown = this.skills.filter(k => ['Agentic AI Engineering', 'AI Security', 'Enterprise Integration', 'Production Engineering'].includes(k.title));
+  readonly skillsShown = this.skills.filter(k => ['Cyber AI Engineering', 'AI Security', 'Enterprise Integration', 'Production Engineering'].includes(k.title));
 
 
   experience = [

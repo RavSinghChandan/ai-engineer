@@ -18,14 +18,14 @@
     "title": "Software Engineer II",
     "employer": "Deloitte USI",
     "team": "Cyber Team",
-    "focus": "Agentic AI & AI Security",
+    "focus": "Cyber AI & AI Security",
     "since": "Sep 2026",
     "location": "Bengaluru, India",
-    "displayRole": "Agentic AI Engineer",
+    "displayRole": "Cyber AI Engineer",
     "yearsExperience": "4+"
   },
   "positioning": [
-    "Agentic AI Engineering",
+    "Cyber AI Engineering",
     "AI Security and Cybersecurity",
     "Applied AI and multi-agent systems",
     "Production-ready AI applications",
@@ -120,7 +120,7 @@
   },
   "resume": {
     "pdf": "Chandan_Kumar_Forward_Deployed_Engineer_Resume.pdf",
-    "headline": "Forward Deployed AI Engineer | Agentic AI · Full-Stack · AI Security"
+    "headline": "Forward Deployed AI Engineer | Cyber AI · Full-Stack · AI Security"
   },
   "cvVariants": {
     "_help": "Extra CVs next to the default (India) one in resume.pdf. Optional: the default CV never reads this block. uk reuses the default schema; europe may add its own fields (languages).",
@@ -186,11 +186,11 @@
   "seo": {
     "title": "{{name}} — {{roleTitle}}, {{employer}} | M.S. AI & Cyber Security, {{institutionShort}}",
     "shortTitle": "{{name}} — {{roleTitle}}, {{employer}} · M.S. AI & Cyber Security, {{institutionShort}}",
-    "description": "{{roleTitle}} at {{employer}} (Agentic AI, AI Security), working on the cyber team. {{liveProductsWord}} live AI products ({{productNames}}), {{claimPRs}} merged open-source pull requests across {{claimLibs}} AI/ML and document-processing libraries, and {{years}} years building LLM-powered multi-agent systems. {{academicSentence}}",
-    "social": "Agentic AI engineer on the {{employer}} cyber team, with {{liveProductsWord}} AI products live in production and {{claimPRs}} merged open-source PRs across {{claimLibs}} libraries. {{academicShort}}. LangGraph · RAG · FastAPI · Angular.",
-    "keywords": "Agentic AI, AI Security, Cybersecurity, Software Engineer II, Deloitte USI, Forward Deployed Engineer, Multi-Agent Systems, LangGraph, RAG, FastAPI, Angular, LangChain, Python, Open Source, IIT Patna, Chandan Kumar",
+    "description": "{{roleTitle}} at {{employer}} (Cyber AI, AI Security), working on the cyber team. {{liveProductsWord}} live AI products ({{productNames}}), {{claimPRs}} merged open-source pull requests across {{claimLibs}} AI/ML and document-processing libraries, and {{years}} years building LLM-powered multi-agent systems. {{academicSentence}}",
+    "social": "Cyber AI engineer on the {{employer}} cyber team, with {{liveProductsWord}} AI products live in production and {{claimPRs}} merged open-source PRs across {{claimLibs}} libraries. {{academicShort}}. LangGraph · RAG · FastAPI · Angular.",
+    "keywords": "Cyber AI, AI Security, Cybersecurity, Software Engineer II, Deloitte USI, Forward Deployed Engineer, Multi-Agent Systems, LangGraph, RAG, FastAPI, Angular, LangChain, Python, Open Source, IIT Patna, Chandan Kumar",
     "knowsAbout": [
-      "Agentic AI",
+      "Cyber AI",
       "AI Security",
       "Cybersecurity",
       "LangGraph",
