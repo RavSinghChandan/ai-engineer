@@ -172,11 +172,10 @@ def cmd_run(a):
         sys.exit("Nothing new: the portfolio already lists every merged PR. Stopping.")
     if sh("git status --short portfolio-app/src/app/app.ts", cwd=ROOT, quiet=True).strip():
         print("WARNING: app.ts already has uncommitted edits; they will be committed with this update.")
-    blocks, logos, months = "", [], {}
+    blocks, logos = "", []
     for _c, repo, num, url in new:
-        b, logo, mon = entry_for(url)
+        b, logo, _mon = entry_for(url)
         blocks += b
-        months[mon] = months.get(mon, 0) + 1
         if logo:
             logos.append(logo)
         print(f"+ {repo}#{num}")
@@ -197,9 +196,10 @@ def cmd_run(a):
     g = open(GEN).read()
     g = re.sub(r"MERGED, LIBS = \d+, \d+", f"MERGED, LIBS = {merged}, {libs}", g)
     mm = re.search(r"MONTHS = \[(.*?)\]", g)
-    counts = {m: int(n) for m, n in re.findall(r'\("(\w+)", (\d+)\)', mm.group(1))}
-    for mon, add in months.items():
-        counts[mon] = counts.get(mon, 0) + add
+    # Count from the list itself: adding to the old totals let them drift.
+    listed = re.findall(r"merged: '(\w{3} \d{4})'", open(APP_TS).read())
+    ordered = sorted(set(listed), key=lambda k: dt.datetime.strptime(k, "%b %Y"))
+    counts = {k.split()[0]: listed.count(k) for k in ordered}
     months_txt = ", ".join(f'("{m}", {n})' for m, n in counts.items())
     g = g.replace(mm.group(0), f"MONTHS = [{months_txt}]", 1)
     open(GEN, "w").write(g)

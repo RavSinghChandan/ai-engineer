@@ -1373,6 +1373,43 @@
         <p class="oss-sub"><b>{{ pf.ctx['claimPRs'] }} merged contributions</b> to libraries that Python and AI developers use every day: pypdf · fontTools · Pillow · fpdf2 · trafilatura · pydantic-extra-types · txtai · kornia · tox · mistune · Docling · docTR · Joblib · Sentence Transformers · NLTK · Authlib.</p>
       </div>
     </div>
+    <!-- Google and Meta first: the biggest names, shown before the long list -->
+    @if (bigTech().length) {
+      <section class="bt" aria-labelledby="bt-h">
+        <p class="bt-eyebrow" id="bt-h">Merged into Google and Meta open source</p>
+        <div class="bt-grid">
+          @for (c of bigTech(); track c.key) {
+            <article class="bt-card" [attr.data-co]="c.key">
+              <div class="bt-co">
+                <img class="bt-logo" [src]="c.logo" [alt]="c.name + ' logo'" height="40" />
+                <span class="bt-name">{{ c.name }}</span>
+              </div>
+              <div class="bt-body">
+                <div class="bt-count">
+                  <b class="bt-n">{{ c.merged }}</b>
+                  <span class="bt-n-label">merged pull request{{ c.merged === 1 ? '' : 's' }}</span>
+                  <span class="bt-n-sub">in {{ c.name }} repositories</span>
+                </div>
+                <div class="bt-repos">
+                  <span class="bt-repos-label">Merged in</span>
+                  <ul>
+                    @for (r of c.repos; track r.repo) {
+                      <li><button type="button" (click)="showOssLibrary(r.repo)" [attr.aria-label]="'Show my ' + r.n + ' merged pull requests in ' + r.name">
+                        <i aria-hidden="true"></i>{{ r.name }}@if (r.n > 1) { <em>x{{ r.n }}</em> }
+                      </button></li>
+                    }
+                  </ul>
+                </div>
+              </div>
+              <div class="bt-foot">
+                @if (c.underReview) { <span>{{ c.underReview }} more under review</span> }
+                <a [href]="c.url" target="_blank" rel="noopener">See them on GitHub ↗</a>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+    }
     <!-- Community recognition: NeuML's txtai v9.15.0 release announcement -->
     <article class="rec-card" aria-labelledby="rec-h">
       <div class="rec-copy">
@@ -1469,12 +1506,16 @@
         @for (lib of ossLibraries(); track lib.repo) {
           <button type="button" role="tab" class="oss-chip"
                   [attr.data-lib]="lib.slug"
+                  [attr.data-bt]="lib.bt || null"
                   [style.--chip]="libColor(lib.repo)"
                   [class.is-active]="ossLibrary() === lib.repo"
                   [attr.aria-selected]="ossLibrary() === lib.repo"
+                  [attr.title]="lib.bt ? lib.btName + ' · ' + lib.repo : lib.repo"
                   (click)="setOssLibrary(lib.repo)">
             <img class="oss-chip-logo" [src]="lib.logo" [alt]="" aria-hidden="true" />
-            {{ lib.repo.split('/')[1] }} <span class="oss-chip-n">{{ lib.n }}</span>
+            {{ lib.repo.split('/')[1] }}
+            @if (lib.bt) { <span class="oss-chip-bt">{{ lib.btName }}</span> }
+            <span class="oss-chip-n">{{ lib.n }}</span>
           </button>
         }
       </div>

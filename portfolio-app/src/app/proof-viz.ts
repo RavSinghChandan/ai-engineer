@@ -179,7 +179,7 @@ export const REPO_COLOR: Record<string, string> = {
             </div>
           }
         </div>
-        <span class="pv-cap">merged PRs per month, colored by library</span>
+        <span class="pv-cap">{{ prs().length }} merged PRs in total · each bar is one month, colored by library</span>
       }
       @case ('TENURE') {
         @if (tenure(); as t) {

@@ -39,8 +39,14 @@ export const MANUALLY_MERGED = [
   'facelessuser/soupsieve#362', // facelessuser: "I manually merged your fix locally and pushed it"
   'pikepdf/pikepdf#749',        // jbarlow83: "merged to main as 6beda634"
   'pikepdf/pikepdf#750',        // jbarlow83: "merged to main as 65519f80"
+  'JoshData/python-email-validator#183', // landed as commit 4ac100e; the repo has since disabled PRs
 ];
-const CACHE_KEY = 'live-proof-v11';
+/** GitHub owners counted as Google and Meta. Same list as github-profile/tools/refresh_bigtech.py. */
+export const BIG_TECH_OWNERS: Record<string, string[]> = {
+  google: ['google', 'google-deepmind', 'google-research', 'googleapis', 'googlecloudplatform', 'jax-ml', 'abseil', 'tensorflow'],
+  meta: ['facebookresearch', 'facebook', 'meta-llama', 'meta-pytorch', 'meta'],
+};
+const CACHE_KEY = 'live-proof-v12';
 const CACHE_MS = 15 * 60_000;
 
 @Injectable({ providedIn: 'root' })
@@ -55,6 +61,8 @@ export class LiveStatus {
   readonly lastPush = signal<{ repo: string; at: string } | null>(null);
   readonly openCount = signal<number | null>(null);
   readonly openPrs = signal<OpenPr[]>([]);
+  /** Exact count of my open PRs in Google and in Meta repositories (the list above holds only the newest 12). */
+  readonly openBigTech = signal<Record<string, number>>({});
   readonly checkedAt = signal<number | null>(null);
   readonly busy = signal(false);
   readonly apiLog = signal<RequestLog | null>(null);
@@ -176,10 +184,12 @@ export class LiveStatus {
       } catch { /* storage unavailable */ }
     }
     const h = { headers: { Accept: 'application/vnd.github+json' } };
-    const [search, events, open] = await Promise.all([
+    const btKeys = Object.keys(BIG_TECH_OWNERS);
+    const [search, events, open, ...btOpen] = await Promise.all([
       this.timed(`https://api.github.com/search/issues?q=${encodeURIComponent(this.query)}&sort=updated&per_page=20`, h),
       this.timed('https://api.github.com/users/RavSinghChandan/events/public?per_page=30', h),
       this.timed(`https://api.github.com/search/issues?q=${encodeURIComponent(OPEN_QUERY)}&sort=created&order=desc&per_page=12`, h),
+      ...btKeys.map(k => this.timed(`https://api.github.com/search/issues?q=${encodeURIComponent(OPEN_QUERY + ' ' + BIG_TECH_OWNERS[k].map(w => `org:${w}`).join(' '))}&per_page=1`, h)),
     ]);
     this.searchLog.set({ label: 'GET api.github.com/search/issues', status: search.r ? search.r.status : 'error', ms: search.ms });
     this.eventsLog.set({ label: 'GET api.github.com/users/…/events', status: events.r ? events.r.status : 'error', ms: events.ms });
@@ -195,6 +205,11 @@ export class LiveStatus {
       const ev: any[] = events.r?.ok ? await events.r.json() : [];
       const push = ev.find(e => e.type === 'PushEvent');
       const o = open.r?.ok ? await open.r.json() : null;
+      const openBigTech: Record<string, number> = { ...(cached?.openBigTech ?? {}) };
+      for (let i = 0; i < btKeys.length; i++) {
+        const r = btOpen[i].r;
+        if (r?.ok) openBigTech[btKeys[i]] = (await r.json()).total_count as number;
+      }
       const data = {
         t: Date.now(),
         q: this.query,
@@ -209,6 +224,7 @@ export class LiveStatus {
           title: i.title.replace(/^[A-Z]{2,5}:\s*/, ''), repo: i.repository_url.split('/').slice(-2).join('/'),
           number: i.number, url: i.html_url, at: i.created_at,
         })) : (cached?.openPrs ?? []),
+        openBigTech,
       };
       this.apply(data);
       this.ghState.set('ok');
@@ -218,16 +234,17 @@ export class LiveStatus {
     }
   }
 
-  private readCache(): { t: number; q?: string; count: number; latest: Merge | null; push: { repo: string; at: string } | null; openCount?: number | null; openPrs?: OpenPr[] } | null {
+  private readCache(): { t: number; q?: string; count: number; latest: Merge | null; push: { repo: string; at: string } | null; openCount?: number | null; openPrs?: OpenPr[]; openBigTech?: Record<string, number> } | null {
     try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch { return null; }
   }
 
-  private apply(d: { count: number; latest: Merge | null; push: { repo: string; at: string } | null; openCount?: number | null; openPrs?: OpenPr[] }) {
+  private apply(d: { count: number; latest: Merge | null; push: { repo: string; at: string } | null; openCount?: number | null; openPrs?: OpenPr[]; openBigTech?: Record<string, number> }) {
     this.liveCount.set(d.count);
     this.latest.set(d.latest);
     this.lastPush.set(d.push);
     this.openCount.set(d.openCount ?? null);
     this.openPrs.set(d.openPrs ?? []);
+    this.openBigTech.set(d.openBigTech ?? {});
   }
 
   /** GitHub's own list of my open PRs in other people's repositories. */
