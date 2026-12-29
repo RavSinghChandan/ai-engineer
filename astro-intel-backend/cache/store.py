@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import re
 import time
+from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
 # ── config ────────────────────────────────────────────────────────────────────
@@ -57,7 +58,8 @@ def make_profile_key(profile: dict) -> str:
     ])
     hashed = hashlib.sha256(blob.encode()).hexdigest()[:20]
     name_slug = re.sub(r"[^a-z0-9]", "", _normalize(profile.get("full_name") or "anon"))[:12]
-    return f"profile__{name_slug}__{hashed}"
+    # The month is part of the key: timing written last month may now lie in the past.
+    return f"profile__{name_slug}__{hashed}__{date.today():%Y%m}"
 
 
 RESPONSE_SCHEMA = "v2-sources"

@@ -19,6 +19,8 @@ labels and renders each with a distinct coloured left-border.
 from __future__ import annotations
 from typing import List
 
+from utils import time_anchor
+
 
 _STORY_SYSTEM = """You are Chandan Kumar — the founder of Aura with Rav, a master numerologist
 and a gifted storyteller.
@@ -105,19 +107,20 @@ def numerology_story(
             f"no icons, just natural advice. Make the language simple and easy — clear everyday English."
         )
 
-        result = ds_call(
-            system=_STORY_SYSTEM,
-            user=user_prompt,
-            temperature=0.30,
-            max_tokens=600,
-        )
+        def _ask(extra: str = "") -> str:
+            return (ds_call(
+                system=_STORY_SYSTEM + time_anchor.prompt_note(),
+                user=user_prompt + extra,
+                temperature=0.30,
+                max_tokens=600,
+            ) or "").strip()
 
-        story = (result or "").strip()
+        story = time_anchor.enforce(_ask(), _ask)
         # Validate: must contain at least the [HOOK] label
         if len(story) > 120 and "[HOOK]" in story:
             return story
 
-        return bullets[0]
+        return time_anchor.drop_past(bullets[0]) or bullets[0]
 
     except Exception:
-        return bullets[0]
+        return time_anchor.drop_past(bullets[0]) or bullets[0]

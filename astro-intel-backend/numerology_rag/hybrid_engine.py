@@ -15,6 +15,8 @@ from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutTimeout
 from datetime import date
 from typing import Any
 
+from utils import time_anchor
+
 # ── Personal Year computation ─────────────────────────────────────────────────
 
 def _personal_year(dob: str, year: int | None = None) -> int:
@@ -112,20 +114,23 @@ def hybrid_numerology_answer(
     )
     if rag_context:
         user_prompt += f"\n{rag_context}\n"
+    system += time_anchor.prompt_note()
     user_prompt += f"\nWrite the detailed {tradition} reading now (4-5 sentences, all numbers named, tradition-specific remedy included):"
 
     try:
         from utils.deepseek_client import call as ds_call
-        with ThreadPoolExecutor(max_workers=1) as _ex:
-            _fut = _ex.submit(ds_call,
-                system=system, user=user_prompt,
-                temperature=0.20, max_tokens=530,
-            )
-            result = _fut.result(timeout=timeout_seconds)
-        answer = (result or "").strip()
+        def _ask(extra: str = "") -> str:
+            with ThreadPoolExecutor(max_workers=1) as _ex:
+                _fut = _ex.submit(ds_call,
+                    system=system, user=user_prompt + extra,
+                    temperature=0.20, max_tokens=530,
+                )
+                return (_fut.result(timeout=timeout_seconds) or "").strip()
+
+        answer = time_anchor.enforce(_ask(), _ask)
         if len(answer) > 80:
             return answer
     except (FutTimeout, Exception):
         pass
 
-    return static_fallback
+    return time_anchor.drop_past(static_fallback) or static_fallback
