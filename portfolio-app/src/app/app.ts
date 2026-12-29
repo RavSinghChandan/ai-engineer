@@ -665,6 +665,36 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'Keep the bold, italic and underline of the font after write_html()',
+      desc: 'writehtml() dropped the bold, italic, underline and strikethrough of the current font, so text written after it had none of them. They are now restored. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2408',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'GoogleCloudPlatform/professional-services-data-validator',
+      logo: 'professional-services-data-validator-logo.jpg',
+      org: 'GoogleCloudPlatform',
+      stars: '540★',
+      title: 'fix: show the file name when --allow-list-file cannot be found',
+      desc: '## Description of changes The ValueError raised for a missing --allow-list-file printed {allowlistfile} instead of the file name, because the string was missing its f prefix. Merged by nj1973.',
+      pr: 'https://github.com/GoogleCloudPlatform/professional-services-data-validator/pull/1962',
+      merged: 'Dec 2026',
+    },
+    {
+      repo: 'GoogleCloudPlatform/cluster-toolkit',
+      logo: 'cluster-toolkit-logo.jpg',
+      org: 'GoogleCloudPlatform',
+      stars: '373★',
+      title: 'OFE: show the path in the blob download Not Found log',
+      desc: 'gcsfetchfile logged Attempt failed (Not Found) to download {path} literally, so the log did not say which object was missing. The path is now passed as a logging argument. Merged by Neelabh94.',
+      pr: 'https://github.com/GoogleCloudPlatform/cluster-toolkit/pull/6954',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'meta/ThreatExchange',
       logo: 'threatexchange-logo.jpg',
       org: 'meta',
