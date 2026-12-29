@@ -6919,6 +6919,8 @@ export class App implements OnInit, AfterViewInit {
   private readonly bigTechCompanies = [
     { key: 'google', name: 'Google', logo: 'google-g.svg', owners: BIG_TECH_OWNERS['google'] },
     { key: 'meta', name: 'Meta', logo: 'meta-logo.svg', owners: BIG_TECH_OWNERS['meta'] },
+    { key: 'aws', name: 'AWS', logo: 'aws-parallelcluster-logo.jpg', owners: BIG_TECH_OWNERS['aws'] },
+    { key: 'huggingface', name: 'Hugging Face', logo: 'huggingface-logo.svg', owners: BIG_TECH_OWNERS['huggingface'] },
   ];
   private bigTechOf(repo: string): string {
     const owner = repo.split('/')[0].toLowerCase();

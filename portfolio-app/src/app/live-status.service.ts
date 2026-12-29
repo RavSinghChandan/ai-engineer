@@ -41,12 +41,14 @@ export const MANUALLY_MERGED = [
   'pikepdf/pikepdf#750',        // jbarlow83: "merged to main as 65519f80"
   'JoshData/python-email-validator#183', // landed as commit 4ac100e; the repo has since disabled PRs
 ];
-/** GitHub owners counted as Google and Meta. Same list as github-profile/tools/refresh_bigtech.py. */
+/** GitHub owners counted as Google, Meta, AWS and Hugging Face. Same list as github-profile/tools/refresh_bigtech.py. */
 export const BIG_TECH_OWNERS: Record<string, string[]> = {
   google: ['google', 'google-deepmind', 'google-research', 'googleapis', 'googlecloudplatform', 'jax-ml', 'abseil', 'tensorflow'],
   meta: ['facebookresearch', 'facebook', 'meta-llama', 'meta-pytorch', 'meta'],
+  aws: ['aws', 'awslabs', 'aws-samples', 'amazon-science', 'boto'],
+  huggingface: ['huggingface'],
 };
-const CACHE_KEY = 'live-proof-v12';
+const CACHE_KEY = 'live-proof-v13';
 const CACHE_MS = 15 * 60_000;
 
 @Injectable({ providedIn: 'root' })
