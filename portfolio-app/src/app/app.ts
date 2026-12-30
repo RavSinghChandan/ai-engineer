@@ -7134,10 +7134,11 @@ export class App implements OnInit, AfterViewInit {
   ossSort = signal<'newest' | 'oldest' | 'stars' | 'library'>('newest');
   ossPage = signal(1);
 
-  /** The two big-tech companies the work is shown under, in this order. Same owners as the
+  /** The big-tech names the work is shown under, in this order. Same owners as the
    *  GitHub profile README (github-profile/tools/refresh_bigtech.py), so the numbers agree. */
   private readonly bigTechCompanies = [
     { key: 'google', name: 'Google', logo: 'google-g.svg', owners: BIG_TECH_OWNERS['google'] },
+    { key: 'googlecloud', name: 'Google Cloud', logo: 'google-cloud.svg', owners: BIG_TECH_OWNERS['googlecloud'] },
     { key: 'meta', name: 'Meta', logo: 'meta-logo.svg', owners: BIG_TECH_OWNERS['meta'] },
     { key: 'aws', name: 'AWS', logo: 'aws-parallelcluster-logo.jpg', owners: BIG_TECH_OWNERS['aws'] },
     { key: 'huggingface', name: 'Hugging Face', logo: 'huggingface-logo.svg', owners: BIG_TECH_OWNERS['huggingface'] },
@@ -7154,7 +7155,7 @@ export class App implements OnInit, AfterViewInit {
     return this.bigTechCompanies.map(c => {
       const merged = new Map<string, number>();
       for (const o of this.openSource) if (this.bigTechOf(o.repo) === c.key) merged.set(o.repo, (merged.get(o.repo) ?? 0) + 1);
-      const repos = [...merged.entries()].map(([repo, n]) => ({ repo, name: repo.split('/')[1], n })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+      const repos = [...merged.entries()].map(([repo, n]) => ({ repo, name: repo.split('/')[1].replace('professional-services-', ''), n })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
       return {
         key: c.key, name: c.name, logo: c.logo,
         merged: repos.reduce((t, r) => t + r.n, 0),
