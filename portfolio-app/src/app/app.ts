@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'elastic/apm-agent-python',
+      logo: 'apm-agent-python-logo.jpg',
+      org: 'elastic',
+      stars: '431★',
+      title: 'Pass the missing arguments to three Django debug logs',
+      desc: '## What does this pull request do? Merged by xrmx.',
+      pr: 'https://github.com/elastic/apm-agent-python/pull/2819',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'py-pdf/fpdf2',
       logo: 'fpdf2-logo.png',
       org: 'py-pdf',
