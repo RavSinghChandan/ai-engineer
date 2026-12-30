@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'getsentry/sentry-python',
+      logo: 'sentry-python-logo.jpg',
+      org: 'getsentry',
+      stars: '2.2k★',
+      title: 'fix(dsn): Handle IPv6 hosts and secret keys when rendering a DSN',
+      desc: 'fix(dsn): Handle IPv6 hosts and secret keys when rendering a DSN. Merged by alexander-alderman-webb.',
+      pr: 'https://github.com/getsentry/sentry-python/pull/8626',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'elastic/apm-agent-python',
       logo: 'apm-agent-python-logo.jpg',
       org: 'elastic',
