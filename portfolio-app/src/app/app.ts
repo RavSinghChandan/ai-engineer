@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'weblyzard/inscriptis',
+      logo: 'inscriptis-logo.png',
+      org: 'weblyzard',
+      stars: '345★',
+      title: 'fix: read the top and bottom margin of the CSS margin shorthand',
+      desc: 'style="margin: 0" was ignored: only margin-top and margin-bottom were read. A browser renders <p style="margin:0"> with no gap, but inscriptis kept the default blank lines around it. Merged by AlbertWeichselbraun.',
+      pr: 'https://github.com/weblyzard/inscriptis/pull/162',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'py-pdf/fpdf2',
       logo: 'fpdf2-logo.png',
       org: 'py-pdf',
