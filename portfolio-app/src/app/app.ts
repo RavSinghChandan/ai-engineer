@@ -665,6 +665,16 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'agronholm/typeguard',
+      logo: 'typeguard-logo.svg',
+      org: 'agronholm',
+      stars: '1.8k★',
+      title: 'Fix protocol checks crashing on methods stored on the object',
+      desc: 'Checking a value against a protocol raised AttributeError or TypeError when a method was stored on the object itself: a function in a module, an instance attribute, a slot or getattr. Merged by eldertek.',
+      pr: 'https://github.com/agronholm/typeguard/pull/691',
+      merged: 'Dec 2026',
+    },
+    {
       repo: 'weblyzard/inscriptis',
       logo: 'inscriptis-logo.png',
       org: 'weblyzard',
