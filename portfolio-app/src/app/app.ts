@@ -665,6 +665,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'yukinarit/pyserde',
+      logo: 'pyserde-logo.jpg',
+      org: 'yukinarit',
+      stars: '857★',
+      title: 'Read NewType dict keys from JSON as the type they are made of',
+      desc: 'With UserId = NewType("UserId", int), a dict[UserId, str] could be written to JSON but not read back: the key stayed the string "1", so fromjson failed the type check (at the top level it silently returned string keys). Merged by yukinarit.',
+      pr: 'https://github.com/yukinarit/pyserde/pull/885',
+      merged: 'Jan 2027',
+    },
+    {
+      repo: 'meta/ThreatExchange',
+      logo: 'threatexchange-logo.jpg',
+      org: 'meta',
+      stars: '1.4k★',
+      title: '[pytx] Keep a later "://" when normalizing a URL without a scheme',
+      desc: '[pytx] Keep a later "://" when normalizing a URL without a scheme. Merged by Dcallies.',
+      pr: 'https://github.com/meta/ThreatExchange/pull/2185',
+      merged: 'Jan 2027',
+    },
+    {
       repo: 'py-pdf/fpdf2',
       logo: 'fpdf2-logo.png',
       org: 'py-pdf',
