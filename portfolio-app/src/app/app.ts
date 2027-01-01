@@ -665,6 +665,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'Recognize SVG data starting with a comment or DOCTYPE in FPDF.image()',
+      desc: 'FPDF.image() failed with PIL.UnidentifiedImageError for SVG given as bytes or BytesIO that starts with a comment or <!DOCTYPE svg>, as many exported files do. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2471',
+      merged: 'Jan 2027',
+    },
+    {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'FlexTemplate: treat a None font, align or wrapmode as absent',
+      desc: 'A FlexTemplate element with font, align or wrapmode set to None (for example null in JSON) crashed render() or splitmulticell() with AttributeError or TypeError. None now behaves like a missing key. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2470',
+      merged: 'Jan 2027',
+    },
+    {
       repo: 'yukinarit/pyserde',
       logo: 'pyserde-logo.jpg',
       org: 'yukinarit',
