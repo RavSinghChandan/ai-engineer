@@ -135,7 +135,9 @@ write(indexPath, html);
 
 // ── 3. CV templates -> .tex ──────────────────────────────────────────────────────────────
 const TEX = { '&': '\\&', '%': '\\%', '$': '\\$', '#': '\\#', '_': '\\_', '{': '\\{', '}': '\\}', '~': '\\textasciitilde{}', '^': '\\textasciicircum{}' };
+// Site and GitHub say "Cyber AI"; Chandan keeps the CVs on "Agentic AI" (2026-12-29).
 const tex = s => String(s)
+  .replace(/Cyber AI/g, 'Agentic AI')
   .replace(/[\\&%$#_{}~^]/g, c => (c === '\\' ? '\\textbackslash{}' : TEX[c]))
   .replace(/ · /g, ' $\\cdot$ ').replace(/·/g, '$\\cdot$')
   .replace(/ \| /g, ' \\,\\textbar\\, ').replace(/—/g, '---').replace(/–/g, '--');
