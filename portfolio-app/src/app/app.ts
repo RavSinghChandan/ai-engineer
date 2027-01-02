@@ -665,6 +665,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'write_html: apply style declarations marked !important',
+      desc: 'writehtml() ignored a style declaration marked !important, such as line-height: 2 !important, color: #00f!important or break-before: page !important. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2517',
+      merged: 'Jan 2027',
+    },
+    {
+      repo: 'meta/ThreatExchange',
+      logo: 'threatexchange-logo.jpg',
+      org: 'meta',
+      stars: '1.4k★',
+      title: '[pytx] Match ThreatExchange indicator tags exactly',
+      desc: 'mergerecordforsignaltype used t in tag, a substring test, so an opinion tagged video counted as mediatypevideo. It now checks tag in o.tags. Merged by Dcallies.',
+      pr: 'https://github.com/meta/ThreatExchange/pull/2200',
+      merged: 'Jan 2027',
+    },
+    {
       repo: 'meta/ThreatExchange',
       logo: 'threatexchange-logo.jpg',
       org: 'meta',
