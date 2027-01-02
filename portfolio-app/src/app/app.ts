@@ -665,6 +665,26 @@ export class App implements OnInit, AfterViewInit {
   //    portfolio auto-counts and renders them (scales as more get merged over time). ──
   openSource = [
     {
+      repo: 'meta/ThreatExchange',
+      logo: 'threatexchange-logo.jpg',
+      org: 'meta',
+      stars: '1.4k★',
+      title: '[pytx] Fix TypeError converting URL indicators from ThreatExchange',
+      desc: '[pytx] Fix TypeError converting URL indicators from ThreatExchange. Merged by Dcallies.',
+      pr: 'https://github.com/meta/ThreatExchange/pull/2197',
+      merged: 'Jan 2027',
+    },
+    {
+      repo: 'py-pdf/fpdf2',
+      logo: 'fpdf2-logo.png',
+      org: 'py-pdf',
+      stars: '1.6k★',
+      title: 'SVG: reject a negative length in stroke-dasharray',
+      desc: 'stroke-dasharray="-1" wrote [-1] 0 d into the PDF, which is not a valid dash array. It now raises a ValueError, like a negative stroke-width. Merged by andersonhc.',
+      pr: 'https://github.com/py-pdf/fpdf2/pull/2518',
+      merged: 'Jan 2027',
+    },
+    {
       repo: 'py-pdf/fpdf2',
       logo: 'fpdf2-logo.png',
       org: 'py-pdf',
